@@ -34,9 +34,12 @@ propriétaire, avec le plan de test plus bas.
   `.\M-Flasher.exe firmware .\openvalive-smk37-elite-0.1.0.fwsc --board smk37 --restart --yes` (le nom du paquet
   que tu installes ; `-pro-` pour le Pro). Rien à l'écran : ce firmware n'a pas de mode mise à jour, utilise
   `FLASH-SMK37.bat` plus bas.
-- **OpenVALive lui-même n'a pas SEQ + REC** (depuis la 0.1.0) : avec, le firmware ne savait plus se mettre à jour par
+- **OpenVALive lui-même n'a pas SEQ + REC** (depuis la 0.1.0) : testé à l'allumage, il empêchait la mise à jour par
   MIDI. Une fois OpenVALive installé, chaque mise à jour passe par **`FLASH-SMK37.bat`** (par MIDI) : garde-le, il
-  installe aussi un autre firmware depuis OpenVALive, ou depuis n'importe quel firmware sans SEQ + REC.
+  installe aussi un autre firmware depuis OpenVALive, ou depuis n'importe quel firmware sans SEQ + REC. Pour
+  **M-Flasher** (une sauvegarde, une restauration) : **OPTION CONTROL → M-FLASHER MODE**, PRESETS tourné deux fois en
+  3 s : « UPDATE MODE » s'affiche et la puce attend M-Flasher ; éteindre et rallumer pour revenir. Où est quoi dans la
+  mémoire : [doc 23](23-carte-memoire.md).
 - **S'il ne démarre plus du tout** : [jieli-usbkey-unbrick](https://github.com/Tom-Rfid/jieli-usbkey-unbrick) atteint
   le chargeur USB de la puce depuis un Raspberry Pi, puis M-Flasher.
 

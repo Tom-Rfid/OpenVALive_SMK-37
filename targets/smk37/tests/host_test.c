@@ -26,6 +26,8 @@ int fm1_midi_send_port(unsigned port, const uint8_t *m, size_t n)
     return 0;
 }
 uint32_t fm1_flash_size(void) { return 536576u; }
+static int recovery_asked;
+void fm1_device_recovery(void) { recovery_asked++; }   /* the chip's update mode (it restarts there) */
 int fm1_flash_read(uint32_t off, void *d, size_t n) { memcpy(d, flash + off, n); return 0; }
 int fm1_flash_erase(uint32_t off) { memset(flash + off, 0xFF, 4096); return 0; }
 int fm1_flash_write(uint32_t off, const void *d, size_t n)
@@ -127,6 +129,14 @@ int main(void)
     run_ms(200);
     CHECK(render_fn != 0, "the render is installed");
     CHECK(live.track[3].kind == OLS_KIND_DRUM, "track 4 is the drums");
+    CHECK(recovery_asked == 0, "no update mode at power-on (SEQ + REC is not checked any more)");
+    /* OPTION CONTROL's M-FLASHER MODE: turned once it asks, turned again within 3 s the chip's update mode */
+    conf_turn(CONF_UPDATE, 1);
+    CHECK(recovery_asked == 0 && !strcmp(conf_text(CONF_UPDATE), "TURN AGAIN"), "M-FLASHER MODE turned once: it asks");
+    conf_turn(CONF_UPDATE, 1);
+    CHECK(recovery_asked == 1, "...turned again: the chip's update mode (for M-Flasher)");
+    mapui.update_armed = 0;
+    ui.redraw = 1;
 
     /* the boot screen: a light goes round clockwise (top row left to right, then the bottom row back), its trail
      * fading on the three pads behind */

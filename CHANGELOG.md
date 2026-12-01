@@ -1,5 +1,17 @@
 # Changelog
 
+
+# Next (dev)
+
+## 2 December 2026 — M-FLASHER MODE in OPTION CONTROL; the firmware may grow to 0x73000; doc 23 (the memory)
+
+- OPTION CONTROL → M-FLASHER MODE (CORE 35cbe75): PRESETS turned twice within 3 s, the chip's update mode for
+  M-Flasher (backup, restore); nothing at power-on.
+- `FLASH_MAX_FOR_MIDI_UPDATE` 0x73000 (the whole room): every size from 0x51000 to 0x73000 updated over MIDI on the
+  keyboard, each from the one before and back; what stopped it before was SEQ + REC at power-on.
+- Doc 23 (EN/FR): the flash map (boot head, firmware, VM, BTIF, USER area with OpenVALive's settings and the factory
+  calibration, key_mac), the RAM, what was taken out (Bluetooth, SEQ + REC), the FM-1 beside it.
+
 # v0.1.2 — 27 November 2026
 
 - The package identity is now `SMK-37 Elite_037` / `SMK-37 Pro_037`: the model and The Firmware Hub's number, three

@@ -31,9 +31,11 @@ has run on a real SMK-37 yet**: the first test is on the owner's Elite, with the
   `.\M-Flasher.exe firmware .\openvalive-smk37-elite-0.1.0.fwsc --board smk37 --restart --yes` (the name of the
   package you install; `-pro-` for the Pro). Nothing on the screen: the firmware has no update mode, use
   `FLASH-SMK37.bat` below.
-- **OpenVALive itself has no SEQ + REC** (from 0.1.0): with it, the firmware could not update itself over MIDI. Once
+- **OpenVALive itself has no SEQ + REC** (from 0.1.0): checked at power-on, it stopped the MIDI update. Once
   OpenVALive is in, every update goes through **`FLASH-SMK37.bat`** (over MIDI): keep it, it also installs another
-  firmware from OpenVALive, or from any firmware without SEQ + REC.
+  firmware from OpenVALive, or from any firmware without SEQ + REC. For **M-Flasher** (a backup, a restore): **OPTION
+  CONTROL → M-FLASHER MODE**, PRESETS turned twice within 3 s: "UPDATE MODE" shows and the chip waits for M-Flasher;
+  switch off and on to come back. Where everything sits in the memory: [doc 23](23-flash-map.md).
 - **If it does not start at all**: [jieli-usbkey-unbrick](https://github.com/Tom-Rfid/jieli-usbkey-unbrick) reaches
   the chip's USB loader from a Raspberry Pi, then M-Flasher.
 
