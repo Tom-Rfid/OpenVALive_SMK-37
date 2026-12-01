@@ -396,6 +396,8 @@ def build(args, gen):
     digest.update(product.encode())
     head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     digest.update(head.encode())                # every commit its own build id: the keyboard refuses the same one again
+    pad_to = int(os.environ.get("SMK_FLASH_PAD_TO", "0"), 0)   # a test: the image padded to this flash size
+    digest.update(str(pad_to).encode())
     ident = obj / "build_identity.c"
     ident.write_text('#include "layout.h"\n'
                      f"const struct fm1_firmware_layout fm1_layout = {{{USER_BYTES}U,{FAMILY[args.model]}U}};\n"
@@ -461,17 +463,19 @@ def build(args, gen):
         run([objcopy, "-O", "binary", "-j", section, elf, b])
         app += b.read_bytes()
         b.unlink()
+    if pad_to:                                  # (zeros after the app's last section: never read, only stored)
+        app += bytes(pad_to - AREA - APP_DATA - 383 - 64 - len(app))
     try:
         package, image_size, limit = make_package(app, sdk / "sdk/tools/pack", product)
     except SystemExit:
         flash_report(tc / "common/bin/objdump", elf)
         raise
-    if image_size > FLASH_MAX_FOR_MIDI_UPDATE:
+    if image_size > FLASH_MAX_FOR_MIDI_UPDATE and not pad_to:
         flash_report(tc / "common/bin/objdump", elf, top=80)
         raise SystemExit(f"build: the flash image is {image_size} B ({image_size:#x}); it must stay within "
                          f"{FLASH_MAX_FOR_MIDI_UPDATE:#x}: a firmware past it cannot update itself over MIDI (tried on "
                          "the keyboard: 0x51000 updates, 0x52000 and 0x53000 stop when they read the update loader)")
-    name = f"openvalive-smk37-{args.model}-{args.version}.fwsc"
+    name = f"openvalive-smk37-{args.model}-{args.version}" + (f"-flash{pad_to:x}" if pad_to else "") + ".fwsc"
     (out / name).write_bytes(package)
     # the keyboard's firmware takes only a package it is told about (cmd 50: its build id): scripts/smk37_install.py
     (out / name).with_suffix(".build_id").write_text(digest.hexdigest() + "\n")

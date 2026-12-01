@@ -49,6 +49,10 @@ jobs:
         run: |
           V="$(cat VERSION)"
           echo "VERSION=$V" >> "$GITHUB_ENV"
+          for P in 0x51000 0x52000 0x53000 0x54000 0x55000; do
+            SMK_FLASH_PAD_TO=$P python3 targets/smk37/build.py --model elite --version "$V" \
+              --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build-pad
+          done
           for model in elite pro; do
             python3 targets/smk37/build.py --model $model --version "$V" \
               --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build
@@ -64,6 +68,12 @@ jobs:
               "targets/smk37/build/$model/openvalive-smk37-$model-$VERSION.build_id" scripts/smk37_install.py \
               "$HOME/fm1-base/tools/fm1_install.py" "$HOME/fm1-base/tools/fm1ports.py" \
               scripts/windows/flash-smk37.ps1 scripts/windows/FLASH-SMK37.bat scripts/windows/MFLASHER-SMK37.bat COPYING.md LICENSE
+          done
+          for f in targets/smk37/build-pad/elite/*.fwsc; do
+            n=$(basename "$f" .fwsc)
+            zip -qj "dist/OpenVALive-SMK37-Elite-$VERSION-${n##*-}.zip" "$f" "${f%.fwsc}.build_id" scripts/smk37_install.py \
+              "$HOME/fm1-base/tools/fm1_install.py" "$HOME/fm1-base/tools/fm1ports.py" \
+              scripts/windows/flash-smk37.ps1 scripts/windows/FLASH-SMK37.bat COPYING.md LICENSE
           done
           ls -la dist
 
