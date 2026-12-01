@@ -39,7 +39,9 @@ def run(cmd, **kw):
 
 AREA, ENTRY_POINT, APP_DATA = 0x4000, 0x02000120, 0x120
 FLASH_LIMIT, BT_SIZE, MIN_VM = 0xFF000, 4096, 32768
-FLASH_MAX_FOR_MIDI_UPDATE = 0x51000          # a bigger firmware cannot update itself over MIDI (27 Nov 2026)
+FLASH_MAX_FOR_MIDI_UPDATE = 0x55000          # tried on the keyboard (1 Dec 2026): 0x51000 .. 0x55000 update over MIDI,
+                                             # each from the one before and back (the old limit was SEQ + REC at boot);
+                                             # the room itself ends at 0x73000 (VM_END - MIN_VM: make_package)
 PUBLIC_CODE = 0x980F
 
 
@@ -473,8 +475,8 @@ def build(args, gen):
     if image_size > FLASH_MAX_FOR_MIDI_UPDATE and not pad_to:
         flash_report(tc / "common/bin/objdump", elf, top=80)
         raise SystemExit(f"build: the flash image is {image_size} B ({image_size:#x}); it must stay within "
-                         f"{FLASH_MAX_FOR_MIDI_UPDATE:#x}: a firmware past it cannot update itself over MIDI (tried on "
-                         "the keyboard: 0x51000 updates, 0x52000 and 0x53000 stop when they read the update loader)")
+                         f"{FLASH_MAX_FOR_MIDI_UPDATE:#x}, the biggest tried on the keyboard over MIDI (0x51000 .. 0x55000 update, "
+                         "each from the one before and back); raise it once a bigger one is tried")
     name = f"openvalive-smk37-{args.model}-{args.version}" + (f"-flash{pad_to:x}" if pad_to else "") + ".fwsc"
     (out / name).write_bytes(package)
     # the keyboard's firmware takes only a package it is told about (cmd 50: its build id): scripts/smk37_install.py

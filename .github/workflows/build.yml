@@ -49,7 +49,7 @@ jobs:
         run: |
           V="$(cat VERSION)"
           echo "VERSION=$V" >> "$GITHUB_ENV"
-          for P in 0x51000 0x52000 0x53000 0x54000 0x55000; do
+          for P in 0x58000 0x5C000 0x60000 0x68000 0x70000 0x73000; do
             SMK_FLASH_PAD_TO=$P python3 targets/smk37/build.py --model elite --version "$V" \
               --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build-pad
           done
