@@ -102,6 +102,9 @@ Valid on release (let ARP go first).
 | **RAT** | Ratchet |
 | **O-** (red) | Octave − |
 | **O+** (green) | Octave + |
+| **MCL** (red, 1st black key) | MOTION CLEAR: the track's motion lane off |
+
+ARP held + **K1** (encoder 3): the gestures' FORCE (VEL, 0–100 %); ARP held + **K2** (encoder 4), the loop playing: MOTION REC.
 
 ### Home — PATCH held
 
@@ -208,6 +211,14 @@ The notes of the track's loop: POS, LEN, VEL, NOTE. REC deletes the note, EDIT a
 The order of the knob pages in FX's turn (and which are in it), then what each knob of the LIVE, EQ and USER pages controls.
 
 <p><img src="../img/screen-map-1.png" width="240" alt="MAP CONTROL"> <img src="../img/screen-map-2.png" width="240" alt="MAP CONTROL"></p>
+
+### DIST
+
+**Open:** FX, after EQ (a synth line or A)
+
+The line's distortion, each track its own: K1 MODE (TUBE soft, HARD clip, FOLD wavefolder), K2 DRIVE, K3 CRUSH, K4 VOLUME. With DRIVE at 0 the mode changes nothing.
+
+<p><img src="../img/screen-dist.png" width="240" alt="DIST"></p>
 
 ### SOUND EDIT
 

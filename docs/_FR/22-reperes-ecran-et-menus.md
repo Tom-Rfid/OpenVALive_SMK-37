@@ -102,6 +102,9 @@ Validé au relâché (lâcher ARP en premier).
 | **RAT** | Ratchet |
 | **O-** (rouge) | Octave − |
 | **O+** (vert) | Octave + |
+| **MCL** (rouge, 1re touche noire) | MOTION CLEAR : la piste de mouvement de la piste s'arrête |
+
+ARP tenu + **K1** (encodeur 3) : la FORCE des gestes (VEL, 0–100 %) ; ARP tenu + **K2** (encodeur 4), la boucle en lecture : MOTION REC.
 
 ### Home — PATCH tenu
 
@@ -208,6 +211,14 @@ Les notes de la boucle de la piste : POS, LEN, VEL, NOTE. REC efface la note, ED
 L’ordre des pages de boutons dans le tour de FX (et lesquelles en font partie), puis ce que commande chaque bouton rotatif des pages LIVE, EQ et USER.
 
 <p><img src="../img/screen-map-1.png" width="240" alt="MAP CONTROL"> <img src="../img/screen-map-2.png" width="240" alt="MAP CONTROL"></p>
+
+### DIST
+
+**Ouvrir :** FX, après EQ (une piste synthé ou A)
+
+La distorsion de la ligne, chaque piste la sienne : K1 MODE (TUBE doux, HARD écrêtage, FOLD wavefolder), K2 DRIVE, K3 CRUSH, K4 VOLUME. Avec DRIVE à 0, le mode ne change rien.
+
+<p><img src="../img/screen-dist.png" width="240" alt="DIST"></p>
 
 ### SOUND EDIT
 

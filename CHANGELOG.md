@@ -1,5 +1,13 @@
 # Changelog
 
+## 1 December 2026 — branch evo (preview, not released): CORE evo
+
+- OpenVALive CORE evo: the **DIST** page, **motion lanes** (ARP held + encoder 4), the creative **FORCE** (ARP held +
+  encoder 3), CLOCK IN / OUT kept by SAVE ALL and the clock sent while stopped (CORE's CHANGELOG).
+- `APP_DELAY_LEN` 15968 (64 samples shorter: the delays 0.362 s): the SDK's heap 58188 B (CI build), the image
+  within 0x51000.
+- Docs: 02, 21, 22 (MCL, the DIST screen).
+
 # v0.1.2 — 27 November 2026
 
 - The package identity is now `SMK-37 Elite_037` / `SMK-37 Pro_037`: the model and The Firmware Hub's number, three
