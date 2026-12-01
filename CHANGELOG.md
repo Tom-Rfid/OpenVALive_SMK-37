@@ -1,6 +1,13 @@
 # Changelog
 
-# Next (branch dev-quant)
+# Next (branch dev-sounds: TRIBAL, QUANTIZE AUTO and sounds.conf together)
+
+## 1 December 2026 — CORE 4ab02ff: sounds.conf, sound numbers fixed for good, TRIBAL
+
+- CORE's `sounds.conf` sets which sounds are built, PRESET's order, the families' order, the sounds hidden at start and
+  the sounds at start; sound numbers are fixed for good (drum kits from 96, USER from 112): the settings move to them
+  once (OLSH), then never again. TRIBAL (F4 PERC, a hand drum). Doc 20: TRIBAL, sounds.conf.
+
 
 ## 1 December 2026 — CORE 8b5a0d5: QUANTIZE AUTO and its force, in OPTION CONTROL
 
