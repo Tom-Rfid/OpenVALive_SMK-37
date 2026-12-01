@@ -1,5 +1,14 @@
 # Changelog
 
+# Next (branch dev-quant)
+
+## 1 December 2026 — CORE 8b5a0d5: QUANTIZE AUTO and its force, in OPTION CONTROL
+
+- When a take ends, its first note goes on the 16th with the whole take, then each note QUANT FORCE % of the way to
+  its grid line (60 % by default); triplets and pushed notes stay, a flam moves as one; AUTO (default) puts rolls on
+  the 32nd or the 16th triplet. QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE are OPTION CONTROL rows, kept with the
+  settings; SETUP's K3 and SEL's 7th white key (QNT) are free. Docs: the user guide's "Quantize" section, doc 21, 22.
+
 # v0.1.2 — 27 November 2026
 
 - The package identity is now `SMK-37 Elite_037` / `SMK-37 Pro_037`: the model and The Firmware Hub's number, three

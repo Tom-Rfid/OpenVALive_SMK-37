@@ -109,7 +109,7 @@ Si plus rien ne répond, l'atelier web de M-VAVE sait réinstaller un firmware d
 FX (PRESETS en déplace une, PAGE l'affiche / la masque), puis les boutons de MOOD, LIVE, EQ et USER (K1 à K4
 chacune), FADER 1 à 4 (la banque USER) et les molettes PITCH et MOD. **HOME + touche blanche 7 (Si3)** ouvre **OPTION
 CONTROL** : DRUM KEYS (ORIGINAL / GM), **PERC 1–6** (chaque touche ré# / sol# du clavier de batterie, de Ré#3 à Sol#5,
-sa propre percussion), KEYS ON SCREEN, HELP AT START (les pages d'aide après le logo), et pour T1–T4 et A la page qu'amène un nouveau son (SAME PAGE : aucune). Sur une
+sa propre percussion), KEYS ON SCREEN, HELP AT START (les pages d'aide après le logo), **QUANTIZE** et **QUANT FORCE** (plus bas), et pour T1–T4 et A la page qu'amène un nouveau son (SAME PAGE : aucune). Sur une
 ligne **EDIT** remet sa valeur par défaut ; la dernière ligne, MENU, passe à SOUNDS / MAP CONTROL / OPTION CONTROL
 avec PRESETS ou OCT. Gardé à la fermeture, sans SAVE.
 
@@ -131,6 +131,25 @@ Couleurs des pads : effets **bleu** (boucles), **orange** (filtre, delay, drive,
 claire. SELECT : pistes en vert (rouge = coupée). ARP : violet. SAVE : sons gardés en ambre. DRUMS : rouge, le pad s'allume quand on
 frappe. CLIPS : selon le son (rouge batterie, vert acid, rose USER, bleu les autres), vif en lecture, rouge qui clignote
 pendant la prise. MIDI : blanc.
+
+## Quantize : les boucles en place, toujours jouées
+
+À la fin d'une prise (REC éteint, CAPTURE, STOP), ses notes sont recalées sur la grille en deux temps :
+
+1. **Le départ** : la première note de la prise va sur la double-croche la plus proche, et toute la prise bouge
+   avec elle. Les écarts entre tes notes restent tels que tu les as joués.
+2. **La force** : chaque note fait ensuite une partie du chemin vers sa propre double-croche. QUANT FORCE dit
+   jusqu'où : **0 %** laisse ton jeu tel quel, **100 %** met chaque note sur la grille (le son « robot »), **60 %**
+   (par défaut) amène une note jouée 30 ms en retard à 12 ms : en place, et toujours jouée.
+
+Une note à un tiers de double-croche ou plus de la grille (un triolet, une note poussée exprès) reste où elle est ;
+un flam (deux coups à moins de ~25 ms) bouge d'un bloc. **AUTO** (par défaut) trouve aussi les roulements, trois
+coups ou plus bien plus rapprochés qu'une double-croche, et les cale sur la triple-croche (1/32) ou le triolet de
+double-croche, selon leur allure. **1/16** garde la double-croche partout ; **OFF** laisse tout tel que joué. Pendant
+la prise tu l'entends comme tu la joues ; UNDO enlève toute la prise.
+
+QUANTIZE et QUANT FORCE sont des réglages, pas des commandes de live : **OPTION CONTROL** (HOME + touche blanche 7, Si3),
+gardés avec les réglages (ouvrir un live set ne les change pas). EDIT sur l'une des deux lignes : AUTO à 60 %.
 
 ## A, la ligne live
 
