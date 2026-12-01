@@ -19,7 +19,7 @@ Inside the USER area:
 |---|---|---|
 | 0x81000–0x8AFFF (its sectors 5 to 14) | **OpenVALive's settings**: 5 objects, 2 copies each with a CRC: the settings (OPTION CONTROL, SOUNDS, QUANTIZE…), the live set (2 objects), the USER sounds, MAP CONTROL | OpenVALive (SAVE, a setting kept at once) |
 | 0xC1000 | **The factory calibration** (M-VAVE) | **never** |
-| the rest | not used by OpenVALive | — |
+| the rest | not used by OpenVALive. It may still hold what an earlier firmware left there (seen on one keyboard: M-VAVE's open firmware's projects, samples and tunings) | — |
 
 **In M-Flasher** (seen on the keyboard, 2 Dec 2026, through M-FLASHER MODE): its map shows the same layout, with other
 names. Its **SETTINGS 50–7A** is the SDK's VM above, not OpenVALive's settings; OpenVALive's settings (sectors 81 to
@@ -39,7 +39,8 @@ so do the calibration, the pairing and the chip's key.
 - **The VM moves with the firmware's end**: a firmware that grows or shrinks starts the VM elsewhere. Most likely
   (not measured) the SDK then finds nothing there and starts it again, empty: its own records and the calibration
   copies 51–54, if any were made, would be lost, the keys falling back on the board's default curves (M-VAVE's
-  scanner reads those records and keeps its defaults when they are missing). OpenVALive's settings are not in the VM: they
+  scanner reads those records and keeps its defaults when they are missing). On one keyboard read back with M-Flasher
+  (2 Dec 2026), the VM held no record at all, only its two empty headers: nothing to lose there. OpenVALive's settings are not in the VM: they
   stay. To keep the VM still, a firmware should keep its size class (today 0x50000).
 
 ## The RAM

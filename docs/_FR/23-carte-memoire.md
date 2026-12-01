@@ -19,7 +19,7 @@ Dans la zone USER :
 |---|---|---|
 | 0x81000–0x8AFFF (ses secteurs 5 à 14) | **Les réglages d'OpenVALive** : 5 objets, 2 copies chacun avec un CRC : les réglages (OPTION CONTROL, SOUNDS, QUANTIZE…), le live set (2 objets), les sons USER, MAP CONTROL | OpenVALive (SAVE, un réglage gardé tout de suite) |
 | 0xC1000 | **L'étalonnage d'usine** (M-VAVE) | **jamais** |
-| le reste | pas utilisé par OpenVALive | — |
+| le reste | pas utilisé par OpenVALive. Il peut encore contenir ce qu'un firmware précédent y a laissé (vu sur un clavier : les projets, samples et accordages du firmware ouvert de M-VAVE) | — |
 
 **Dans M-Flasher** (vu sur le clavier le 2 déc. 2026, par M-FLASHER MODE) : sa carte montre la même disposition, avec
 d'autres noms. Son **SETTINGS 50–7A**, c'est la VM du SDK ci-dessus, pas les réglages d'OpenVALive ; ceux-ci (secteurs
@@ -40,7 +40,8 @@ tout comme l'étalonnage, l'appairage et la clé de la puce.
 - **La VM bouge avec la fin du firmware** : un firmware qui grandit ou rétrécit fait commencer la VM ailleurs. Très
   probablement (pas mesuré), le SDK n'y trouve alors rien et la recommence vide : ses propres fiches et les copies
   d'étalonnage 51–54, s'il y en a eu, seraient perdues, les touches reprenant les courbes par défaut de la carte (le
-  scanner de M-VAVE lit ces fiches et garde ses valeurs par défaut quand elles manquent). Les
+  scanner de M-VAVE lit ces fiches et garde ses valeurs par défaut quand elles manquent). Sur un clavier relu avec
+  M-Flasher (2 déc. 2026), la VM ne contenait aucune fiche, seulement ses deux en-têtes vides : rien à y perdre. Les
   réglages d'OpenVALive ne sont pas dans la VM : ils restent. Pour garder la VM immobile, un firmware doit garder sa
   classe de taille (aujourd'hui 0x50000).
 
