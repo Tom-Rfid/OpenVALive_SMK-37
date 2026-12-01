@@ -21,6 +21,11 @@ Inside the USER area:
 | 0xC1000 | **The factory calibration** (M-VAVE) | **never** |
 | the rest | not used by OpenVALive | — |
 
+**In M-Flasher** (seen on the keyboard, 2 Dec 2026, through M-FLASHER MODE): its map shows the same layout, with other
+names. Its **SETTINGS 50–7A** is the SDK's VM above, not OpenVALive's settings; OpenVALive's settings (sectors 81 to
+8A) sit in what it marks **free** (7C–C0). FLASH FIRMWARE does not touch them; **RESTORE FULL FLASH** writes them
+back as they were in the backup.
+
 So an update rewrites only 0x00000 to the end of the firmware: **your settings, live sets and USER sounds stay**, and
 so do the calibration, the pairing and the chip's key.
 

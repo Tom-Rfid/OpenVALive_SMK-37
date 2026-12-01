@@ -21,6 +21,11 @@ Dans la zone USER :
 | 0xC1000 | **L'étalonnage d'usine** (M-VAVE) | **jamais** |
 | le reste | pas utilisé par OpenVALive | — |
 
+**Dans M-Flasher** (vu sur le clavier le 2 déc. 2026, par M-FLASHER MODE) : sa carte montre la même disposition, avec
+d'autres noms. Son **SETTINGS 50–7A**, c'est la VM du SDK ci-dessus, pas les réglages d'OpenVALive ; ceux-ci (secteurs
+81 à 8A) sont dans ce qu'il marque **free** (7C–C0). FLASH FIRMWARE n'y touche pas ; **RESTORE FULL FLASH** les remet
+tels qu'ils étaient dans la sauvegarde.
+
 Une mise à jour ne réécrit donc que de 0x00000 à la fin du firmware : **tes réglages, live sets et sons USER restent**,
 tout comme l'étalonnage, l'appairage et la clé de la puce.
 
