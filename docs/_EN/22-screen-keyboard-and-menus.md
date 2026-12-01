@@ -258,7 +258,7 @@ MODE held alone a moment: the mode’s pads on the screen, in place of the scope
 
 ### DRUMS
 
-The pads' own drum kit, out on MIDI channel 10. REC held: the 5 kits on the first 5 pads, REC + pad takes one. Pressing harder makes a roll: 1/8, then 1/16, then 1/32, a step every 1/4 s.
+The pads' own drum kit, out on MIDI channel 10. REC held: the 7 kits on the 7 top pads, REC + pad takes one. Pressing harder makes a roll: 1/8, then 1/16, then 1/32, a step every 1/4 s.
 
 ![DRUMS](../img/pads-drums.png)
 

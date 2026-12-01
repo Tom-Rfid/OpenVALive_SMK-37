@@ -1500,7 +1500,7 @@ static uint32_t pad_colour(uint32_t pad)
     }
     if (smk.pad_mode == PADS_MIDI)                /* MIDI: white while hit, else off */
         return held ? 0xFFFFFF : 0;
-    if ((smk.pad_down >> PAD_REC) & 1u)           /* REC held: the five kits, the pads' one bright */
+    if ((smk.pad_down >> PAD_REC) & 1u)           /* REC held: the kits (7), the pads' one bright */
         return i < DR_KIT_COUNT ? (i == set.pad_kit || smk.rec_target == i ? 0xFF2000 : 0x300800) : 0;
     return held ? 0xFF2000 : 0;                   /* DRUMS: red while hit, else off */
 }

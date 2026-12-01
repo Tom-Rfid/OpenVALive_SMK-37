@@ -466,7 +466,8 @@ int main(void)
     ev(SMK_PAD, PAD_REC, 100);
     ev(SMK_PAD, 2, 100);
     CHECK(set.pad_kit == 2, "REC + pad 3: the pads' kit is the 3rd, at once");
-    CHECK(pad_rgb[2] == 0xFF2000 && pad_rgb[0] == 0x300800 && pad_rgb[6] == 0, "REC held: the five kits on the pads");
+    CHECK(pad_rgb[2] == 0xFF2000 && pad_rgb[0] == 0x300800 && pad_rgb[6] == 0x300800 && pad_rgb[8] == 0,
+          "REC held: the seven kits on the pads");
     ev(SMK_PAD, PAD_REC, 0);
     ev(SMK_PAD, 2, 0);
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1 December 2026 — branch dev-sons (on dev-tribal, with evo)
+
+- CORE dev-sons: 13 new synth sounds (PWM PAD, SYNTH BASS, FAT MONO, FOREST BASS, AIRPORT PAD, BREATH, OB BRASS,
+  HARP, GLASS, DUNGEON, MUSIC BOX, ACID FOLD, LIVING PAD), kits DRUMS 606 and DRUMS PSY: 81 factory sounds; settings
+  OLSH (0.1.x's and dev-tribal's migrate); the level classes (CORE tools/levels, doc 23).
+- REC held on DRUMS pads: the seven kits on the top row; the host test follows. Docs 02, 22, README.
+
 ## 1 December 2026 — branch evo (preview, not released): CORE evo
 
 - OpenVALive CORE evo: the **DIST** page, **motion lanes** (ARP held + encoder 4), the creative **FORCE** (ARP held +

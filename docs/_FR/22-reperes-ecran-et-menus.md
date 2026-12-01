@@ -258,7 +258,7 @@ MODE tenu seul un instant : la carte des pads du mode à l’écran, à la place
 
 ### DRUMS
 
-Le kit propre aux pads, sortie canal MIDI 10. REC tenu : les 5 kits sur les 5 premiers pads, REC + pad le prend. Appuyer plus fort fait un roulement : 1/8, puis 1/16, puis 1/32, un cran tous les 1/4 s.
+Le kit propre aux pads, sortie canal MIDI 10. REC tenu : les 7 kits sur les 7 pads du haut, REC + pad le prend. Appuyer plus fort fait un roulement : 1/8, puis 1/16, puis 1/32, un cran tous les 1/4 s.
 
 ![DRUMS](../img/pads-drums.png)
 
