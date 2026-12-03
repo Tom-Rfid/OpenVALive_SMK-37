@@ -653,12 +653,12 @@ int main(void)
     ols_zero(&vh, sizeof vh);
     vh.magic = SET_MAGIC_VH;
     vh.preset[0] = 3;                                   /* a synth sound: stays */
-    vh.preset[1] = 74;                                  /* DRUMS 808 -> 96 */
-    vh.preset[2] = 80;                                  /* DRUMS PSY (7th kit) -> 102 */
-    vh.preset[3] = 81;                                  /* USER 1 -> 112 */
-    vh.live_sound = 88;                                 /* USER 8 -> 119 */
+    vh.preset[1] = 74;                                  /* DRUMS 808 -> 192 */
+    vh.preset[2] = 80;                                  /* DRUMS PSY (7th kit) -> 198 */
+    vh.preset[3] = 81;                                  /* USER 1 -> 208 */
+    vh.live_sound = 88;                                 /* USER 8 -> 215 */
     vh.drum_gs = 2;
-    vh.hidden[75 >> 3] = (uint8_t)(1u << (75 & 7));     /* DRUMS 909 hidden -> 97 */
+    vh.hidden[75 >> 3] = (uint8_t)(1u << (75 & 7));     /* DRUMS 909 hidden -> 193 */
     vh.hidden[0] = 1u << 3;                             /* synth sound 3 hidden: stays */
     for (uint32_t b = 0; b < EQ_BANDS; b++) {
         vh.eq[b] = 128u;
@@ -667,16 +667,16 @@ int main(void)
     for (int u = 0; u < OLS_USER_SOUNDS; u++) {
         vh.user_from[u] = USER_FROM_NONE;
     }
-    vh.user_from[0] = 79;                               /* DRUMS 606 -> 101 */
+    vh.user_from[0] = 79;                               /* DRUMS 606 -> 197 */
     vh.quant = (uint8_t)(QUANT_SET | OLS_QUANT_AUTO | (7u << 2));
     vh.clock = CLOCK_IN_BIT | CLOCK_OUT_BIT;
     plat_store_save(OBJ_SETTINGS, &vh, sizeof vh);
     settings_load();
-    CHECK(set.magic == SET_MAGIC && set.preset[0] == 3 && set.preset[1] == 96 && set.preset[2] == 102
-          && set.preset[3] == 112 && set.live_sound == 119, "OLSH -> OLSI: kits from 96, USER from 112");
-    CHECK((set.hidden[97 >> 3] >> (97 & 7)) & 1u && (set.hidden[0] >> 3) & 1u && !((set.hidden[75 >> 3] >> (75 & 7)) & 1u),
+    CHECK(set.magic == SET_MAGIC && set.preset[0] == 3 && set.preset[1] == 192 && set.preset[2] == 198
+          && set.preset[3] == 208 && set.live_sound == 215, "OLSH -> OLSI: kits from 192, USER from 208");
+    CHECK((set.hidden[193 >> 3] >> (193 & 7)) & 1u && (set.hidden[0] >> 3) & 1u && !((set.hidden[75 >> 3] >> (75 & 7)) & 1u),
           "OLSH -> OLSI: the hidden sounds move with them");
-    CHECK(set.pad_kit == 6 && set.user_from[0] == 101 && set.quant == vh.quant && set.clock == vh.clock,
+    CHECK(set.pad_kit == 6 && set.user_from[0] == 197 && set.quant == vh.quant && set.clock == vh.clock,
           "OLSH -> OLSI: pad kit, USER origin, QUANT and CLOCK kept");
 
     /* the scanner lost events: everything up */
