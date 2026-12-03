@@ -26,6 +26,8 @@ int fm1_midi_send_port(unsigned port, const uint8_t *m, size_t n)
     return 0;
 }
 uint32_t fm1_flash_size(void) { return 536576u; }
+static int recovery_asked;
+void fm1_device_recovery(void) { recovery_asked++; }   /* the chip's update mode (it restarts there) */
 int fm1_flash_read(uint32_t off, void *d, size_t n) { memcpy(d, flash + off, n); return 0; }
 int fm1_flash_erase(uint32_t off) { memset(flash + off, 0xFF, 4096); return 0; }
 int fm1_flash_write(uint32_t off, const void *d, size_t n)
@@ -127,6 +129,14 @@ int main(void)
     run_ms(200);
     CHECK(render_fn != 0, "the render is installed");
     CHECK(live.track[3].kind == OLS_KIND_DRUM, "track 4 is the drums");
+    CHECK(recovery_asked == 0, "no update mode at power-on (SEQ + REC is not checked any more)");
+    /* OPTION CONTROL's M-FLASHER MODE: turned once it asks, turned again within 3 s the chip's update mode */
+    conf_turn(CONF_UPDATE, 1);
+    CHECK(recovery_asked == 0 && !strcmp(conf_text(CONF_UPDATE), "TURN AGAIN"), "M-FLASHER MODE turned once: it asks");
+    conf_turn(CONF_UPDATE, 1);
+    CHECK(recovery_asked == 1, "...turned again: the chip's update mode (for M-Flasher)");
+    mapui.update_armed = 0;
+    ui.redraw = 1;
 
     /* the boot screen: a light goes round clockwise (top row left to right, then the bottom row back), its trail
      * fading on the three pads behind */
@@ -637,6 +647,37 @@ int main(void)
     ev(SMK_KEY, 1, 0);
     run_ms(1200);
     CHECK(plat_store_load(OBJ_SETTINGS, &back, sizeof back) == (int)sizeof back, "a second save keeps a good copy");
+
+    /* dev-sons' settings ("OLSH": the sounds in a row, kits from 74, USER from 81) read as OLSI's fixed numbers */
+    static settings_vh_t vh;
+    ols_zero(&vh, sizeof vh);
+    vh.magic = SET_MAGIC_VH;
+    vh.preset[0] = 3;                                   /* a synth sound: stays */
+    vh.preset[1] = 74;                                  /* DRUMS 808 -> 96 */
+    vh.preset[2] = 80;                                  /* DRUMS PSY (7th kit) -> 102 */
+    vh.preset[3] = 81;                                  /* USER 1 -> 112 */
+    vh.live_sound = 88;                                 /* USER 8 -> 119 */
+    vh.drum_gs = 2;
+    vh.hidden[75 >> 3] = (uint8_t)(1u << (75 & 7));     /* DRUMS 909 hidden -> 97 */
+    vh.hidden[0] = 1u << 3;                             /* synth sound 3 hidden: stays */
+    for (uint32_t b = 0; b < EQ_BANDS; b++) {
+        vh.eq[b] = 128u;
+    }
+    vh.pad_kit = 6;
+    for (int u = 0; u < OLS_USER_SOUNDS; u++) {
+        vh.user_from[u] = USER_FROM_NONE;
+    }
+    vh.user_from[0] = 79;                               /* DRUMS 606 -> 101 */
+    vh.quant = (uint8_t)(QUANT_SET | OLS_QUANT_AUTO | (7u << 2));
+    vh.clock = CLOCK_IN_BIT | CLOCK_OUT_BIT;
+    plat_store_save(OBJ_SETTINGS, &vh, sizeof vh);
+    settings_load();
+    CHECK(set.magic == SET_MAGIC && set.preset[0] == 3 && set.preset[1] == 96 && set.preset[2] == 102
+          && set.preset[3] == 112 && set.live_sound == 119, "OLSH -> OLSI: kits from 96, USER from 112");
+    CHECK((set.hidden[97 >> 3] >> (97 & 7)) & 1u && (set.hidden[0] >> 3) & 1u && !((set.hidden[75 >> 3] >> (75 & 7)) & 1u),
+          "OLSH -> OLSI: the hidden sounds move with them");
+    CHECK(set.pad_kit == 6 && set.user_from[0] == 101 && set.quant == vh.quant && set.clock == vh.clock,
+          "OLSH -> OLSI: pad kit, USER origin, QUANT and CLOCK kept");
 
     /* the scanner lost events: everything up */
     ev(SMK_KEY, 10, 100);

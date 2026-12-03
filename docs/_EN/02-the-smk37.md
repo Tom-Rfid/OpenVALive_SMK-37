@@ -31,11 +31,20 @@ has run on a real SMK-37 yet**: the first test is on the owner's Elite, with the
   `.\M-Flasher.exe firmware .\openvalive-smk37-elite-0.1.0.fwsc --board smk37 --restart --yes` (the name of the
   package you install; `-pro-` for the Pro). Nothing on the screen: the firmware has no update mode, use
   `FLASH-SMK37.bat` below.
-- **OpenVALive itself has no SEQ + REC** (from 0.1.0): with it, the firmware could not update itself over MIDI. Once
+- **OpenVALive itself has no SEQ + REC** (from 0.1.0): checked at power-on, it stopped the MIDI update. Once
   OpenVALive is in, every update goes through **`FLASH-SMK37.bat`** (over MIDI): keep it, it also installs another
-  firmware from OpenVALive, or from any firmware without SEQ + REC.
+  firmware from OpenVALive, or from any firmware without SEQ + REC. For **M-Flasher** (a backup, a restore): **OPTION
+  CONTROL → M-FLASHER MODE**, PRESETS turned twice within 3 s: "UPDATE MODE" shows and the chip waits for M-Flasher;
+  switch off and on to come back. Where everything sits in the memory: [doc 23](23-flash-map.md).
 - **If it does not start at all**: [jieli-usbkey-unbrick](https://github.com/Tom-Rfid/jieli-usbkey-unbrick) reaches
   the chip's USB loader from a Raspberry Pi, then M-Flasher.
+
+## Installing from the browser (the simplest)
+
+Open <https://tom-rfid.github.io/OpenVALive_SMK-37/install/> in **Chrome or Edge** (Windows, macOS, Linux), plug the
+SMK-37 in over USB (a **data** cable), close any other MIDI app, then **Connect**, pick the firmware (Elite or Pro, or a
+zip from your computer), **Install**. It is the same MIDI update as `FLASH-SMK37.bat`, under the same conditions
+(above), with no script and no Python.
 
 ## Installing (Windows)
 
@@ -106,7 +115,7 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 **Hold the Bluetooth button** (or GLO + SEL): **MAP CONTROL** opens. First the knob pages in FX's order (PRESETS
 moves one up / down, PAGE shows / hides it), then the knobs of MOOD, LIVE, EQ and USER (K1 to K4 each), FADER 1 to 4
 (the USER bank) and the PITCH and MOD wheels. **HOME + white key 7 (B3)** opens **OPTION CONTROL**: DRUM KEYS (ORIGINAL /
-GM), **PERC 1–6** (each D# / G# key of the drum keyboard, D#3 to G#5, its own percussion), KEYS ON SCREEN, HELP AT START (the help pages after the logo), and for
+GM), **PERC 1–6** (each D# / G# key of the drum keyboard, D#3 to G#5, its own percussion), KEYS ON SCREEN, HELP AT START (the help pages after the logo), **QUANTIZE** and **QUANT FORCE** (below), and for
 T1–T4 and A the page a new sound brings (SAME PAGE: none). On a row **EDIT** puts its default back; the last row, MENU,
 goes on to SOUNDS / MAP CONTROL / OPTION CONTROL with PRESETS or OCT. Kept when the page closes, without SAVE.
 
@@ -127,6 +136,25 @@ Pad colours: effects **blue** (loops), **orange** (filter, delay, drive, crush),
 bright = running, medium = latched. GLO: stored scenes in blue, the last one lighter. SELECT: tracks in green (red =
 muted). ARP: purple. SAVE: kept sounds in amber. DRUMS: red, a pad lights while hit. CLIPS: by the sound (red drums,
 green acid, pink USER, blue the others), bright while playing, blinking red while taking. MIDI: white.
+
+## Quantize: the loops in time, still played
+
+When a take ends (REC off, CAPTURE, STOP), its notes are recalled to the grid in two steps:
+
+1. **The start**: the take's first note goes on the nearest 16th, and the whole take moves with it. The gaps between
+   your notes stay as you played them.
+2. **The force**: each note then goes part of the way to its own 16th. QUANT FORCE says how far: **0 %** leaves your
+   playing as it is, **100 %** puts every note on the grid (the "robot" sound), **60 %** (the default) brings a note
+   played 30 ms late to 12 ms late: in time, and still played.
+
+A note a third of a 16th or more from the grid (a triplet, a note pushed on purpose) stays where it is; a flam (two
+hits within ~25 ms) moves as one. **AUTO** (the default) also finds rolls, three hits or more much closer than a
+16th, and puts them on the 32nd or the 16th triplet, whichever their pace is nearer. **1/16** keeps the 16th
+everywhere; **OFF** leaves everything as played. While the take runs you hear it as you play it; UNDO takes the whole
+take back.
+
+QUANTIZE and QUANT FORCE are settings, not live controls: **OPTION CONTROL** (HOME + white key 7, B3), kept with the
+settings (a live set opened does not change them). EDIT on either row: AUTO at 60 %.
 
 ## A, the live line
 

@@ -1,5 +1,47 @@
 # Changelog
 
+
+# Next (dev)
+
+## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
+
+- The sounds' numbers are fixed for good (drum kits from 96, USER from 112); settings "OLSI" read the OLSH of the
+  dev-sons previews and every older format. The host test checks an OLSH (sounds, hidden sounds, pad kit, USER origin,
+  QUANT, CLOCK). dev-sounds is dropped: its settings go back to the defaults.
+
+## 3 December 2026 — install from the browser
+
+- `web/install/` (from the `web-install` branch): Chrome or Edge, Web MIDI, the same update as FLASH-SMK37.bat, now
+  on the site at `/install/` and linked from the home page; what to do when it does not work in an orange box at the
+  end. Its test runs in CI against a simulated SMK-37. Guide (doc 02): "Installing from the browser".
+
+## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
+
+- The take keeps the track's own length and grows by it when played past the point it started from (an 8th after
+  it: the phrase's end on the "1"); silent there, it plays itself back, a note reopens it, a round untouched ends it.
+  The line orange while it grows, its bars on the right. Loops up to 12 bars.
+
+## 3 December 2026 — CORE 4264873: LOOP REC and the punch, the track's old loop goes quiet
+
+- From EDIT (GLOBE on the SMK-37) pressed to the take's end, the selected track's old loop is silent: only the keys
+  and the take sound, the other tracks play on. Another line selected ends the take on its own track.
+
+## 2 December 2026 — M-FLASHER MODE in OPTION CONTROL; the firmware may grow to 0x73000; doc 23 (the memory)
+
+- OPTION CONTROL → M-FLASHER MODE (CORE 35cbe75): PRESETS turned twice within 3 s, the chip's update mode for
+  M-Flasher (backup, restore); nothing at power-on.
+- `FLASH_MAX_FOR_MIDI_UPDATE` 0x73000 (the whole room): every size from 0x51000 to 0x73000 updated over MIDI on the
+  keyboard, each from the one before and back; what stopped it before was SEQ + REC at power-on.
+- Doc 23 (EN/FR): the flash map (boot head, firmware, VM, BTIF, USER area with OpenVALive's settings and the factory
+  calibration, key_mac), the RAM, what was taken out (Bluetooth, SEQ + REC), the FM-1 beside it.
+
+## 1 December 2026 — QUANTIZE AUTO and its force, in OPTION CONTROL (CORE 1497892; tried on the keyboard 2 Dec: it works)
+
+- When a take ends, its first note goes on the 16th with the whole take, then each note QUANT FORCE % of the way to
+  its grid line (60 % by default); triplets and pushed notes stay, a flam moves as one; AUTO (default) puts rolls on
+  the 32nd or the 16th triplet. QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE are OPTION CONTROL rows, kept with the
+  settings; SETUP's K3 and SEL's 7th white key (QNT) are free. Docs: the user guide's "Quantize" section, doc 21, 22.
+
 ## 1 December 2026 — branch dev-sons (on dev-tribal, with evo)
 
 - CORE dev-sons: 13 new synth sounds (PWM PAD, SYNTH BASS, FAT MONO, FOREST BASS, AIRPORT PAD, BREATH, OB BRASS,

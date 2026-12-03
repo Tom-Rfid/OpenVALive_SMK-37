@@ -1557,6 +1557,23 @@ static void smk_render(int32_t *lr, uint32_t frames, uint32_t master_q12)
         app_overload();
 }
 
+/* OPTION CONTROL's M-FLASHER MODE (CORE control_map.c, APP_UPDATE_MODE): the chip's update mode (its ROM's USB
+ * loader, "download mode"): M-Flasher then backs up, restores or writes a firmware from any computer. The SDK's
+ * fm1_device_recovery() restarts there and does not come back; off and on again returns to the firmware. Only on
+ * demand: SEQ + REC checked at power-on (the same call) stopped the MIDI update (27 Nov 2026). */
+void fm1_device_recovery(void);                 /* the SDK (fm1_device.h) */
+
+void app_update_mode(void)
+{
+    lcd_fill(0, 0, 240, 240, C_BLACK);
+    cv_begin(240, 64, C_BLACK);
+    cv_text(120 - text_w(&FONT_B, "UPDATE MODE") / 2, 4, &FONT_B, "UPDATE MODE", RGB(238, 90, 36));
+    cv_text(120 - text_w(&FONT_XS, "M-FLASHER NOW") / 2, 28, &FONT_XS, "M-FLASHER NOW", C_WHITE);
+    cv_text(120 - text_w(&FONT_XS, "THEN OFF / ON") / 2, 44, &FONT_XS, "THEN OFF / ON", C_WHITE);
+    cv_blit(0, 88);
+    fm1_device_recovery();
+}
+
 void smk_app_boot(void)
 {
     if (smk.booted)

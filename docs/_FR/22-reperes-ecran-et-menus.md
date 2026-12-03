@@ -36,7 +36,6 @@ Les mutes agissent tout de suite ; le reste est validé au relâché (lâcher NO
 |---|---|
 | **M1–M4** | Mute / unmute des pistes 1 à 4 |
 | **AV** | Blanche 6 : A VOL, les niveaux ramenés ensemble |
-| **QNT** | QUANTIZE |
 | **CKI** | CLOCK IN : suit l’horloge MIDI externe |
 | **CKO** | CLOCK OUT : envoie l’horloge MIDI |
 | **E3–E5** (jaune) | Euclide 3, 4, 5 coups |
@@ -184,7 +183,7 @@ Sur chacun, HOME (PATCH sur le SMK-37) ou la ligne MENU en bas ramène à l’é
 
 **Ouvrir :** PATCH + blanche 7
 
-PLAY MODE (LIVE / FULL MIDI), DRUM KEYS, les percussions des ré# / sol#, KEYS ON SCREEN, HELP AT START, la page qu’amène un nouveau son sur T1–T4 et A. SELECT choisit la ligne, PRESET ou ALGO change la valeur, EDIT remet la valeur par défaut.
+PLAY MODE (LIVE / FULL MIDI), DRUM KEYS, les percussions des ré# / sol#, KEYS ON SCREEN, HELP AT START, QUANTIZE (OFF / 1/16 / AUTO) et QUANT FORCE (jusqu’où les notes d’une prise vont vers la grille, 60 % par défaut), la page qu’amène un nouveau son sur T1–T4 et A. SELECT choisit la ligne, PRESET ou ALGO change la valeur, EDIT remet la valeur par défaut.
 
 <p><img src="../img/screen-option-1.png" width="240" alt="OPTION CONTROL"> <img src="../img/screen-option-2.png" width="240" alt="OPTION CONTROL"></p>
 
