@@ -67,6 +67,9 @@ jobs:
           done
           ls -la dist
 
+      - name: Browser installer against a simulated SMK-37
+        run: for model in Elite Pro; do node tests/web_install_test.mjs "dist/OpenVALive-SMK37-$model-$VERSION.zip"; done
+
       - uses: actions/upload-artifact@v4
         with:
           name: openvalive-smk37-${{ env.VERSION }}

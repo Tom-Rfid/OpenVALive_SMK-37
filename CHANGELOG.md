@@ -3,6 +3,12 @@
 
 # Next (dev)
 
+## 3 December 2026 — install from the browser
+
+- `web/install/` (from the `web-install` branch): Chrome or Edge, Web MIDI, the same update as FLASH-SMK37.bat, now
+  on the site at `/install/` and linked from the home page; what to do when it does not work in an orange box at the
+  end. Its test runs in CI against a simulated SMK-37. Guide (doc 02): "Installing from the browser".
+
 ## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
 
 - The take keeps the track's own length and grows by it when played past the point it started from (an 8th after

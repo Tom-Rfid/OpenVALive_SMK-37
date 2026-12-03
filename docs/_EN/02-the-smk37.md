@@ -39,6 +39,13 @@ has run on a real SMK-37 yet**: the first test is on the owner's Elite, with the
 - **If it does not start at all**: [jieli-usbkey-unbrick](https://github.com/Tom-Rfid/jieli-usbkey-unbrick) reaches
   the chip's USB loader from a Raspberry Pi, then M-Flasher.
 
+## Installing from the browser (the simplest)
+
+Open <https://tom-rfid.github.io/OpenVALive_SMK-37/install/> in **Chrome or Edge** (Windows, macOS, Linux), plug the
+SMK-37 in over USB (a **data** cable), close any other MIDI app, then **Connect**, pick the firmware (Elite or Pro, or a
+zip from your computer), **Install**. It is the same MIDI update as `FLASH-SMK37.bat`, under the same conditions
+(above), with no script and no Python.
+
 ## Installing (Windows)
 
 1. From the latest [release](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases) (or the `nightly` pre-release),
