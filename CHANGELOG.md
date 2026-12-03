@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 3 December 2026 — CORE 4264873: LOOP REC and the punch, the track's old loop goes quiet
+
+- From EDIT (GLOBE on the SMK-37) pressed to the take's end, the selected track's old loop is silent: only the keys
+  and the take sound, the other tracks play on. Another line selected ends the take on its own track.
+
 ## 2 December 2026 — M-FLASHER MODE in OPTION CONTROL; the firmware may grow to 0x73000; doc 23 (the memory)
 
 - OPTION CONTROL → M-FLASHER MODE (CORE 35cbe75): PRESETS turned twice within 3 s, the chip's update mode for
