@@ -3,6 +3,15 @@
 
 # Next (dev)
 
+## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
+
+- **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-smk37-<model>-kids-X.fwsc`, `OpenVALive-SMK37-<Model>-Kids-X.zip`):
+  its 54 sounds in 8 families (20 of its own, synthesised), its toy-block boot picture, MAX VOLUME 70 % and SCALE LOCK
+  PENTA at start. Built by `python3 targets/smk37/build.py --model elite --profile kids ...`; CI builds both.
+- OPTION CONTROL: **MAX VOLUME** (the MASTER's ceiling) and **SCALE LOCK** (OFF / MAJOR / MINOR / PENTA / PENTA MIN /
+  BLUES), for every theme. Doc 21 = CORE's doc 19.
+- Tests: the host test in the kids build too (electro settings on kids: its sounds and limits, the rest kept).
+
 ## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
 
 - The sounds' numbers are fixed for good (drum kits from 96, USER from 112); settings "OLSI" read the OLSH of the

@@ -208,3 +208,8 @@ the SDK, and packs with the SDK's update loader (a package writer ported from `P
 SDK's heap keeps its 48 KiB (listing what takes the RAM otherwise) and that the interrupts and the panel scan sit in internal RAM. The package writer gives byte-identical files to M-VAVE's `Package.cs` (checked with mono on a test image, 17 Nov 2026).
 
 How it is made: [targets/smk37/README.md](../../targets/smk37/README.md).
+
+**Themes** (OpenVALive CORE's `va/profiles/`: kids...): `--profile kids` builds that theme's firmware from the same
+code (`build/elite-kids/openvalive-smk37-elite-kids-X.fwsc`, its own build id; `--test --profile kids` the host test).
+CI builds electro and every theme, for the Elite and the Pro: `OpenVALive-SMK37-Elite-Kids-X.zip` and so on, with the
+same installers.

@@ -672,12 +672,21 @@ int main(void)
     vh.clock = CLOCK_IN_BIT | CLOCK_OUT_BIT;
     plat_store_save(OBJ_SETTINGS, &vh, sizeof vh);
     settings_load();
+#if OLS_PROFILE_ID == 0
     CHECK(set.magic == SET_MAGIC && set.preset[0] == 3 && set.preset[1] == 192 && set.preset[2] == 198
           && set.preset[3] == 208 && set.live_sound == 215, "OLSH -> OLSI: kits from 192, USER from 208");
     CHECK((set.hidden[193 >> 3] >> (193 & 7)) & 1u && (set.hidden[0] >> 3) & 1u && !((set.hidden[75 >> 3] >> (75 & 7)) & 1u),
           "OLSH -> OLSI: the hidden sounds move with them");
     CHECK(set.pad_kit == 6 && set.user_from[0] == 197 && set.quant == vh.quant && set.clock == vh.clock,
           "OLSH -> OLSI: pad kit, USER origin, QUANT and CLOCK kept");
+#else
+    /* another theme (kids...): electro's settings start with this theme's sounds and limits; the rest is kept */
+    CHECK(set.magic == SET_MAGIC && set.theme == OLS_PROFILE_ID && set.preset[0] == DEFAULT_SOUND[0]
+          && set.live_sound == LIVE_DEFAULT_SOUND && set.pad_kit == PAD_KIT_DEFAULT, "electro's OLSH on a theme: its sounds at start");
+    CHECK(set.max_vol == OLS_PROFILE_MAX_VOL && set.scale == OLS_PROFILE_SCALE, "electro's OLSH on a theme: its MAX VOLUME and SCALE LOCK");
+    CHECK(set.user_from[0] == 197 && set.quant == vh.quant && set.clock == vh.clock,
+          "electro's OLSH on a theme: USER origin, QUANT and CLOCK kept");
+#endif
 
     /* the scanner lost events: everything up */
     ev(SMK_KEY, 10, 100);

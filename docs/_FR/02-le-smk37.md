@@ -258,3 +258,8 @@ lie avec le SDK, et emballe avec le chargeur de mise à jour du SDK (écrivain d
 Il vérifie que le tas du SDK garde ses 48 Kio (en listant sinon ce qui prend la RAM) et que les interruptions et le scan du panneau sont en RAM interne. L'écrivain de paquet donne des fichiers identiques octet pour octet à `Package.cs` de M-VAVE (vérifié avec mono sur une image d'essai, 17 nov. 2026).
 
 Comment c'est fait : [targets/smk37/README.md](../../targets/smk37/README.md).
+
+**Les thèmes** (`va/profiles/` d'OpenVALive CORE : kids...) : `--profile kids` compile le firmware de ce thème à partir
+du même code (`build/elite-kids/openvalive-smk37-elite-kids-X.fwsc`, son propre build id ; `--test --profile kids` le
+test hôte). La CI compile electro et chaque thème, pour l'Elite et le Pro : `OpenVALive-SMK37-Elite-Kids-X.zip`, etc.,
+avec les mêmes installeurs.
