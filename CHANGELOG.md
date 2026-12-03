@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
+
+- EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
+  to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
+
 ## 3 December 2026 — install from the browser
 
 - `web/install/` (from the `web-install` branch): Chrome or Edge, Web MIDI, the same update as FLASH-SMK37.bat, now
