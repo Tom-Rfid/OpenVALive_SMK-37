@@ -3,6 +3,12 @@
 
 # Next (dev)
 
+## 3 December 2026 — CORE 5204735: LOOP REC, an elastic take (4 → 8 → 12 bars)
+
+- The take keeps the track's own length and grows by it when played past the point it started from (an 8th after
+  it: the phrase's end on the "1"); silent there, it plays itself back, a note reopens it, a round untouched ends it.
+  The line orange while it grows, its bars on the right. Loops up to 12 bars.
+
 ## 3 December 2026 — CORE 4264873: LOOP REC and the punch, the track's old loop goes quiet
 
 - From EDIT (GLOBE on the SMK-37) pressed to the take's end, the selected track's old loop is silent: only the keys
