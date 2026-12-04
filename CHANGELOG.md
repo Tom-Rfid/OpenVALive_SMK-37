@@ -3,6 +3,8 @@
 
 # Next (dev)
 
+# v0.2.0 — 4 December 2026 (OpenVALive CORE 0.4.0)
+
 ## 4 December 2026 — faders on the LEVEL knob's scale
 
 - The faders (TRACK LEVELS) now cover the LEVEL knob's range: the top = 100 %, as the FX page shows it (it said
