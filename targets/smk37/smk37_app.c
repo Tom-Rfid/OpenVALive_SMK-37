@@ -29,11 +29,12 @@ static uint32_t smk_key_layer(uint32_t k);
 #define APP_KEY_LAYER(k) smk_key_layer(k)
 /* the keyboard drawn on the screen while a layer button is held: the 37 keys from C3 */
 static int32_t smk_screen_key(uint32_t i);
-#define APP_DELAY_LEN 15968u                    /* 416 samples (3.3 KB) off each delay for the SDK's heap, ~58 KB: the
+#define APP_DELAY_LEN 15904u                    /* 480 samples (3.8 KB) off each delay for the SDK's heap, ~58 KB: the
                                                  * MIDI update reads the update loader with it (18-19 Nov's 58 KB and
                                                  * 20 Nov's 56300 did; 55788 and 56556 stop at its first block; the
                                                  * keyboard keeps playing); 63980 stayed on the logo. Delays: 0.362 s
-                                                 * (64 samples fewer on evo: the DIST parameter and the motion lanes) */
+                                                 * (64 samples fewer on evo: the DIST parameter and the motion lanes;
+                                                 * 64 more for the four motion lanes a track) */
 #define APP_SCREEN_KEYS 37u
 #define APP_SCREEN_FIRST 0u
 #define APP_SCREEN_KEY(i) smk_screen_key(i)
