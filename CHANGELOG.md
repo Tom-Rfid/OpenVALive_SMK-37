@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
+
+- **REC held + keys** (any key, the leftmost too): PUNCH, the old loop quiet and replaced, until REC is let go.
+  REC + white key 1 (RESET) is gone: SEL's CLEAR TRACK does it. GLOBE held no longer punches.
+
 ## 4 December 2026 — GLOBE held + keys: the PUNCH works on the SMK-37 (CORE 7b239d0)
 
 - The SMK-37 plays its keys itself and never started the punch: GLOBE held only silenced the old loop. Now GLOBE

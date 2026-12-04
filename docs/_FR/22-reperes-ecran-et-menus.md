@@ -144,13 +144,13 @@ Validé au relâché. SAVE seul ne sauve rien ; ALL clignote quand il y a quelqu
 
 ### Rec — REC tenu
 
-Validé au relâché.
+Tenu, en lecture : la première touche lance le punch, toutes jouent.
 
 ![Rec](../img/keys-rec.png)
 
 | Touche | Fonction |
 |---|---|
-| **RST** | Blanche 1 : RESET de la piste |
+| **PCH** (rouge) | Toutes les touches : PUNCH, l’ancienne boucle se tait et ce que la tête de lecture croise est remplacé, jusqu’à REC relâché |
 
 ## Les boutons
 
@@ -163,9 +163,9 @@ Validé au relâché.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | rien | Save |
 | **FX** | **FX** | page de boutons suivante | FX |
-| **EDIT** | **GLOBE** | CAPTURE (ENV l’annule) | EDIT + note : punch |
+| **EDIT** | **GLOBE** | LOOP REC (ENV l’annule) | — |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
-| **PLAY / REC** | **PLAY / REC** | transport / enregistrement | REC + blanche 1 : RESET de la piste |
+| **PLAY / REC** | **PLAY / REC** | transport / enregistrement | REC tenu + touches : PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave ; saut de famille ; boucle ×2 / ÷2 | — |
 | **—** | **KNOB BANK** | SHIFT | SHIFT + K1–K4 : page LIVE ; SHIFT + SELECT : SOUND EDIT |
 | **—** | **FADER BANK** | faders : volumes → macros → USER | — |

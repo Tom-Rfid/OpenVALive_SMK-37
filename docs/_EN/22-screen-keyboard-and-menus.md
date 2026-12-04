@@ -144,13 +144,13 @@ Valid on release. SAVE alone saves nothing; ALL blinks when something is to be s
 
 ### Rec — REC held
 
-Valid on release.
+Held, while playing: the first key starts the punch, they all play.
 
 ![Rec](../img/keys-rec.png)
 
 | Key | Function |
 |---|---|
-| **RST** | White key 1: RESET the track |
+| **PCH** (red) | Every key: PUNCH, the old loop goes quiet and what the playhead passes is replaced, until REC is let go |
 
 ## The buttons
 
@@ -163,9 +163,9 @@ Valid on release.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | nothing | Save |
 | **FX** | **FX** | next knob page | FX |
-| **EDIT** | **GLOBE** | CAPTURE (ENV undoes it) | EDIT + note: punch |
+| **EDIT** | **GLOBE** | LOOP REC (ENV undoes it) | — |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
-| **PLAY / REC** | **PLAY / REC** | transport / record | REC + white key 1: RESET the track |
+| **PLAY / REC** | **PLAY / REC** | transport / record | REC held + keys: PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave; family jump; loop ×2 / ÷2 | — |
 | **—** | **KNOB BANK** | SHIFT | SHIFT + K1–K4: LIVE page; SHIFT + SELECT: SOUND EDIT |
 | **—** | **FADER BANK** | faders: volumes → macros → USER | — |

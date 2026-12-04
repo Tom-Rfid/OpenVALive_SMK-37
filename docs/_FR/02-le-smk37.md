@@ -220,7 +220,8 @@ Note pour chaque ligne : ✅, ❌ (et ce qui se passe), ou ? (pas compris).
 | 3.1 | REC, jouer, REC | boucle enregistrée |
 | 3.2 | en lecture : GLOBE (EDIT) tapé, jouer quelques notes, GLOBE | LOOP REC : la ligne se peint en vert dès la première note, ce qui a été joué devient la boucle |
 | 3.2b | une piste de 4 mesures qui joue ; une autre piste : GLOBE tapé, jouer de la mesure 2 à la mesure 6, puis s'arrêter | l'ancienne boucle de la piste se tait ; la ligne passe en orange, « 8 BARS » à droite ; au point de départ suivant, la prise se rejoue (« 8 BARS > », vert) ; une note la rouvre ; un tour sans toucher : « LOOP CAPTURED T2 8 BARS » |
-| 3.2c | GLOBE tapé deux fois vite, jouer 3 mesures, GLOBE ; puis GLOBE tenu 1 s sans jouer, relâché | « FREE LOOP », la ligne en jaune, « FREE 3 BARS », la boucle fait 3 mesures ; tenu : « HOLD = PUNCH » en orange, relâché : rien |
+| 3.2c | GLOBE tapé deux fois vite, jouer 3 mesures, GLOBE | « FREE LOOP », la ligne en jaune, « FREE 3 BARS », la boucle fait 3 mesures |
+| 3.2d | en lecture, sur une piste avec une boucle : REC tenu, jouer quelques touches (la plus à gauche aussi) pendant un tour, relâcher REC | dès la première touche « PUNCH », l'ancienne boucle se tait ; relâché : « PUNCH DONE », la boucle = ce qui a été joué, REC ne s'allume pas ; ENV la remet |
 | 3.3 | GLO + pads 9 et 10, puis GLO + pads 1 et 2 | scènes mémorisées puis rappelées à la mesure suivante |
 | 3.4 | GLO + PLAY | la chaîne de scènes |
 | 3.5 | ARP + pads | Creative Engine (MUTATE, FILL…) |
