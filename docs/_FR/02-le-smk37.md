@@ -142,6 +142,24 @@ claire. SELECT : pistes en vert (rouge = coupée). ARP : violet. SAVE : sons gar
 frappe. CLIPS : selon le son (rouge batterie, vert acid, rose USER, bleu les autres), vif en lecture, rouge qui clignote
 pendant la prise. MIDI : blanc.
 
+## Enregistrer : trois gestes
+
+Tout s'enregistre pendant la lecture (à l'arrêt : « PLAY FIRST »), sur la piste choisie, toujours de barre de mesure
+à barre de mesure. Chaque prise est un pas d'annulation : ENV l'annule, LFO la remet.
+
+| Je veux… | Geste | Ce qui se passe |
+|---|---|---|
+| **faire une nouvelle boucle** | **GLOBE tapé**, jouer, **GLOBE tapé** encore | **LOOP REC.** La prise part de la barre la plus proche du premier appui et finit sur la barre la plus proche du second, à une demi-mesure près : appuie un peu tard, elle part du « 1 » suivant ; un peu tôt, ce que tu viens de jouer est dedans. À la fin, si tu appuies tard, la mesure en cours est finie d'abord. De 1 à 12 mesures (3, 5, 7 aussi). L'ancienne boucle de la piste se tait pendant que tu joues. À droite de la ligne : « 3/4 BARS » (orange : 3 mesures, le repère suivant à 4, un multiple de la boucle de la piste), « 4 BARS » en menthe : la longueur qui tombe juste avec les autres boucles. |
+| **garder ce que je viens de jouer** | **GLOBE tenu** 0,4 s | **GRAB.** Rien à armer : la phrase que tu viens de jouer (depuis ta dernière mesure de silence, 12 mesures au plus) devient la boucle, de la barre de sa première note à la barre la plus proche de l'appui. Pour le jeu libre : tu improvises, tu attrapes le bon moment. |
+| **remplacer un passage** | **REC tenu** + touches | **PUNCH.** Dès la première touche, l'ancienne boucle de la piste se tait et ce que la tête de lecture croise est remplacé par ce que tu joues, jusqu'à REC relâché (« PUNCH DONE »). |
+| **ajouter une couche** | **REC tapé** | **Overdub.** La boucle tourne et chaque tour ajoute ce que tu joues ; REC encore l'arrête. |
+
+Conseil : GRAB est le plus simple sur une piste vide ou mutée (la phrase devient la boucle sans l'ancienne dans les pieds). Sur une piste qui joue, il remplace sa boucle : jouer en live par-dessus puis attraper, c'est une façon de repartir sur une nouvelle couche.
+
+Ensuite, LOOP EDIT (HOME + 4e touche noire, ou SEL + 3e touche noire) montre la boucle note par note.
+
+Sur les pads : le pad LOOP REC de LIVE 2 fait comme GLOBE (tapé / tenu) ; le pad 14 de LIVE 1 ouvre LOOP EDIT.
+
 ## Quantize : les boucles en place, toujours jouées
 
 À la fin d'une prise (REC éteint, CAPTURE, STOP), ses notes sont recalées sur la grille en deux temps :
