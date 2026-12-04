@@ -154,6 +154,8 @@ Tout s'enregistre pendant la lecture (à l'arrêt : « PLAY FIRST »), sur la pi
 | **remplacer un passage** | **REC tenu** + touches | **PUNCH.** Dès la première touche, l'ancienne boucle de la piste se tait et ce que la tête de lecture croise est remplacé par ce que tu joues, jusqu'à REC relâché (« PUNCH DONE »). |
 | **ajouter une couche** | **REC tapé** | **Overdub.** La boucle tourne et chaque tour ajoute ce que tu joues ; REC encore l'arrête. |
 
+Conseil : GRAB est le plus simple sur une piste vide ou mutée (la phrase devient la boucle sans l'ancienne dans les pieds). Sur une piste qui joue, il remplace sa boucle : jouer en live par-dessus puis attraper, c'est une façon de repartir sur une nouvelle couche.
+
 Ensuite, LOOP EDIT (HOME + 4e touche noire, ou SEL + 3e touche noire) montre la boucle note par note.
 
 Sur les pads : le pad LOOP REC de LIVE 2 fait comme GLOBE (tapé / tenu) ; le pad 14 de LIVE 1 ouvre LOOP EDIT.

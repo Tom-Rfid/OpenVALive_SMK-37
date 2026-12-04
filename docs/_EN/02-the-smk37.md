@@ -149,6 +149,8 @@ to bar line. Each take is one undo step: ENV undoes it, LFO puts it back.
 | **replace a passage** | **REC held** + keys | **PUNCH.** From the first key, the track's old loop goes quiet and what the playhead passes is replaced by what you play, until REC is let go ("PUNCH DONE"). |
 | **add a layer** | **REC tapped** | **Overdub.** The loop runs and every pass adds what you play; REC again ends it. |
 
+Tip: GRAB is easiest on an empty or muted track (the phrase becomes the loop without the old one in the way). On a track that plays, it replaces its loop: playing live over it then grabbing is a way to start a new layer.
+
 Then LOOP EDIT (HOME + black key 4, or SEL + black key 3) shows the loop note by note.
 
 On the pads: LIVE 2's LOOP REC pad does what GLOBE does (tapped / held); LIVE 1's pad 14 opens LOOP EDIT.
