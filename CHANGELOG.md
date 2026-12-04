@@ -3,6 +3,12 @@
 
 # Next (dev)
 
+## 4 December 2026 — CORE 053d868: the +6 dB stage off on the SMK-37 (it looped at power-on)
+
+- The 3fd5b7b firmware (CORE a7f82b0: +6 dB and a limiter) looped at power-on on the Elite (logo again and again,
+  no MIDI: back with jieli-usbkey-unbrick and M-Flasher). Tries: without the stage it starts; with it and the SDK's
+  heap put back to 58060 B it loops. `APP_OUT_LIMITER 0` (app.h): the audio path of before until the cause is found.
+
 ## 4 December 2026 — CORE a7f82b0: the output louder (+6 dB and a limiter)
 
 - At MASTER 100 % one sound alone now peaks about -3 dBFS (it was about -9); a limiter replaces the clip at full
