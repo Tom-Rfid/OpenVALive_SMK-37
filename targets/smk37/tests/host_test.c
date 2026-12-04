@@ -355,16 +355,29 @@ int main(void)
         CHECK(smk.map_until == 0, "...and a touch put the map away");
     }
     CHECK(live.clock.running && !ui.on_a, "(playing, on a track)");
-    tap(SMK_PAD, 8);                                    /* CAP: LOOP REC armed, the old loop quiet */
+    tap(SMK_PAD, 8);                                    /* CAP tapped: LOOP REC, the old loop quiet */
     run_ms(20);
-    CHECK(ui.cap_armed && !ui.cap_free && live.quiet, "LIVE 2 CAP: LOOP REC armed, the track's old loop quiet");
-    tap(SMK_PAD, 8);                                    /* again within 0.4 s: FREE LOOP */
-    run_ms(20);
-    CHECK(ui.cap_armed && ui.cap_free && live.el_free, "CAP tapped twice quickly: FREE LOOP");
-    run_ms(500);
-    tap(SMK_PAD, 8);                                    /* again: the take ends (nothing played: nothing taken) */
-    run_ms(20);
-    CHECK(!ui.cap_armed && !ui.cap_free && !live.quiet, "CAP again: the take ends, the old loop back");
+    CHECK(ui.cap_armed && live.el_armed && live.quiet, "LIVE 2 CAP: LOOP REC, the track's old loop quiet");
+    tap(SMK_PAD, 8);                                    /* again: the take ends on the nearest bar line */
+    run_ms(4100);
+    CHECK(!ui.cap_armed && !ui.cap_wait && !live.el_armed && !live.quiet, "CAP again: the take ends, the track plays");
+    {
+        ols_track_t *tr = &live.track[mirror.track];
+        uint16_t had = tr->pat.count;
+        ev(SMK_KEY, 4, 100);                            /* a phrase, then CAP held: GRAB */
+        run_ms(200);
+        ev(SMK_KEY, 4, 0);
+        run_ms(100);
+        ev(SMK_PAD, 8, 100);
+        run_ms(500);
+        ev(SMK_PAD, 8, 0);
+        run_ms(4100);
+        CHECK(live.el_done == 1 && !live.el_armed && tr->pat.count >= 1u && !ui.cap_wait,
+              "CAP held: GRAB, the phrase just played is the loop");
+        tap(SMK_BUTTON, SMK_B_ENV);                     /* (undone: the loop before) */
+        run_ms(50);
+        CHECK(tr->pat.count == had, "...ENV undoes it");
+    }
     {   /* REC held + a key (any): PUNCH, the old notes replaced as the playhead passes; let go: done, REC not toggled */
         ols_track_t *tr = &live.track[mirror.track];
         CHECK(tr->pat.count > 1u, "(a loop to punch into)");
@@ -374,9 +387,11 @@ int main(void)
         ev(SMK_KEY, 4, 100);
         run_ms(30);
         CHECK(live.punch && live.recording && ui.punch && live.quiet, "REC held + a key: PUNCH, the old loop quiet");
+        uint32_t from = live.clock.tick;
         run_ms(300);
         ev(SMK_KEY, 4, 0);
-        run_ms(4100);                                   /* past a whole loop: every old note passed */
+        while (live.clock.tick - from < tr->pat.length + 48u)
+            run_ms(50);                                 /* past a whole loop: every old note passed */
         ev(SMK_BUTTON, SMK_B_REC, 0);
         run_ms(50);
         int old = 0, took = 0;

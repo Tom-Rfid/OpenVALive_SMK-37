@@ -163,7 +163,7 @@ Held, while playing: the first key starts the punch, they all play.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | nothing | Save |
 | **FX** | **FX** | next knob page | FX |
-| **EDIT** | **GLOBE** | LOOP REC (ENV undoes it) | — |
+| **EDIT** | **GLOBE** | LOOP REC (ENV undoes it) | EDIT held: GRAB |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
 | **PLAY / REC** | **PLAY / REC** | transport / record | REC held + keys: PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave; family jump; loop ×2 / ÷2 | — |

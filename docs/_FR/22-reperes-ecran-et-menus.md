@@ -163,7 +163,7 @@ Tenu, en lecture : la première touche lance le punch, toutes jouent.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | rien | Save |
 | **FX** | **FX** | page de boutons suivante | FX |
-| **EDIT** | **GLOBE** | LOOP REC (ENV l’annule) | — |
+| **EDIT** | **GLOBE** | LOOP REC (ENV l’annule) | EDIT tenu : GRAB |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
 | **PLAY / REC** | **PLAY / REC** | transport / enregistrement | REC tenu + touches : PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave ; saut de famille ; boucle ×2 / ÷2 | — |

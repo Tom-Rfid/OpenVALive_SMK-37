@@ -3,6 +3,13 @@
 
 # Next (dev)
 
+## 4 December 2026 — LOOP REC bar line to bar line, GRAB on GLOBE held (CORE 2afc8d3)
+
+- **GLOBE tapped**: LOOP REC from the bar line nearest the press to the bar line nearest GLOBE again, 1..12 bars
+  ("3/4 BARS" / "4 BARS" on the line). **GLOBE held 0.4 s: GRAB**, the phrase just played becomes the loop.
+- LIVE 2's LOOP REC pad does the same: tapped LOOP REC, held GRAB (FREE LOOP and its double tap are gone).
+- Test plan 3.2 / 3.2b / 3.2c rewritten.
+
 ## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
 
 - **REC held + keys** (any key, the leftmost too): PUNCH, the old loop quiet and replaced, until REC is let go.

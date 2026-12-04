@@ -770,6 +770,25 @@ static void live2_halve(void)
     say_undo("LOOP 1/2");
 }
 
+static struct {
+    uint8_t down, used;                         /* the LOOP REC pad held; its press ended a take */
+    uint32_t ms;                                /* when it went down */
+} cap_pad;
+
+/* the LOOP REC pad let go: tapped, a take (as GLOBE tapped); held 0.4 s, GRAB (as GLOBE held) */
+static void cap_pad_released(void)
+{
+    cap_pad.down = 0;
+    if (cap_pad.used)
+        return;
+    if (fm1_millis() - cap_pad.ms >= 400u) {
+        grab();
+    } else {
+        ui.edit_used = 0;
+        edit_released();
+    }
+}
+
 static void live2_pad(int i)
 {
     switch (i) {
@@ -785,16 +804,13 @@ static void live2_pad(int i)
     case L2_CLEAR:
         track_key(5);                           /* the selected track (on A: every track); ENV undoes it */
         break;
-    case L2_CAPTURE:                            /* as EDIT tapped: LOOP REC armed (the old loop quiet), tapped twice
-                                                 * quickly: FREE LOOP, again: taken */
-        if (edit_tapped_again())
-            break;
-        if (ui.cap_armed) {
-            take_end();
-        } else {
-            ui.edit_used = 0;
-            edit_released();                    /* (armed: the old loop quiet) */
-        }
+    case L2_CAPTURE:                            /* as GLOBE: its time kept; a take running: it ends; else on release,
+                                                 * tapped: LOOP REC, held: GRAB (cap_pad_released) */
+        send_live(LIVE_LOOP_MARK, 0, 0, 0.0f, 0);
+        cap_pad.down = 1;
+        cap_pad.ms = fm1_millis();
+        cap_pad.used = ui.cap_armed;
+        take_end();
         break;
     case L2_UNDO:
         button_pressed(B_ENV, ui.buttons);
@@ -888,6 +904,10 @@ static void pad_event(uint32_t pad, int velocity)
         smk.roll_level[pad] = 0;
         smk.roll_want[pad] = 0;
         setup_pad(pad, velocity != 0);
+        return;
+    }
+    if (!velocity && cap_pad.down && smk.pad_mode == PADS_LIVE2 && i == L2_CAPTURE) {
+        cap_pad_released();
         return;
     }
     if (velocity) {
