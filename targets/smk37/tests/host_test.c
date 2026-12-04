@@ -354,8 +354,71 @@ int main(void)
         CHECK(cmap.target[MAP_MOD] != was && mod_wheel_now() >= 0, "LIVE 2 MOD: the mod wheel does the next thing");
         CHECK(smk.map_until == 0, "...and a touch put the map away");
     }
+    CHECK(live.clock.running && !ui.on_a, "(playing, on a track)");
+    tap(SMK_PAD, 8);                                    /* CAP tapped: LOOP REC, the old loop quiet */
+    run_ms(20);
+    CHECK(ui.cap_armed && live.el_armed && live.quiet, "LIVE 2 CAP: LOOP REC, the track's old loop quiet");
+    tap(SMK_PAD, 8);                                    /* again: the take ends on the nearest bar line */
+    run_ms(4100);
+    CHECK(!ui.cap_armed && !ui.cap_wait && !live.el_armed && !live.quiet, "CAP again: the take ends, the track plays");
+    {
+        ols_track_t *tr = &live.track[mirror.track];
+        uint16_t had = tr->pat.count;
+        ev(SMK_KEY, 4, 100);                            /* a phrase, then CAP held: GRAB */
+        run_ms(200);
+        ev(SMK_KEY, 4, 0);
+        run_ms(100);
+        ev(SMK_PAD, 8, 100);
+        run_ms(500);
+        ev(SMK_PAD, 8, 0);
+        run_ms(4100);
+        CHECK(live.el_done == 1 && !live.el_armed && tr->pat.count >= 1u && !ui.cap_wait,
+              "CAP held: GRAB, the phrase just played is the loop");
+        tap(SMK_BUTTON, SMK_B_ENV);                     /* (undone: the loop before) */
+        run_ms(50);
+        CHECK(tr->pat.count == had, "...ENV undoes it");
+    }
+    {   /* REC held + a key (any): PUNCH, the old notes replaced as the playhead passes; let go: done, REC not toggled */
+        ols_track_t *tr = &live.track[mirror.track];
+        CHECK(tr->pat.count > 1u, "(a loop to punch into)");
+        ev(SMK_BUTTON, SMK_B_REC, 1);
+        run_ms(300);
+        CHECK(!live.quiet && !live.recording, "REC held, no key yet: nothing (the loop plays)");
+        ev(SMK_KEY, 4, 100);
+        run_ms(30);
+        CHECK(live.punch && live.recording && ui.punch && live.quiet, "REC held + a key: PUNCH, the old loop quiet");
+        uint32_t from = live.clock.tick;
+        run_ms(300);
+        ev(SMK_KEY, 4, 0);
+        while (live.clock.tick - from < tr->pat.length + 48u)
+            run_ms(50);                                 /* past a whole loop: every old note passed */
+        ev(SMK_BUTTON, SMK_B_REC, 0);
+        run_ms(50);
+        int old = 0, took = 0;
+        for (unsigned j = 0; j < tr->pat.count; j++) {
+            old += tr->pat.n[j].note == 60;
+            took += tr->pat.n[j].note != 60;
+        }
+        if (!(took == 1 && old == 0))
+            fprintf(stderr, "(punch: %d new, %d old)\n", took, old);
+        CHECK(!live.punch && !live.recording && !live.quiet && took == 1 && old == 0,
+              "REC let go: the punch done (recording not toggled), the loop replaced by what was played");
+        tap(SMK_BUTTON, SMK_B_ENV);                     /* ENV: undo, the old loop back */
+        run_ms(50);
+    }
     tap(SMK_PAD, PAD_REC);
     CHECK(smk.pad_mode == PADS_PERFORM, "REC: back to LIVE 1");
+    {
+        int can = !ui.on_a && live.track[mirror.track].pat.length != 0;
+        tap(SMK_PAD, 13);                               /* LOOP EDIT (in ALL OUT's place) */
+        CHECK(ledit_is_open() == can, "LIVE 1 pad 14: LOOP EDIT (when the track has a loop)");
+        if (can) {
+            run_ms(20);
+            CHECK(pad_rgb[13] == 0x9040FF, "...violet while open");
+            tap(SMK_PAD, 13);
+            CHECK(!ledit_is_open(), "...and the pad again closes it");
+        }
+    }
     tap(SMK_PAD, PAD_REC);
     CHECK(smk.pad_mode == PADS_LIVE2, "REC again: LIVE 2");
 
@@ -476,8 +539,8 @@ int main(void)
     ev(SMK_PAD, PAD_REC, 100);
     ev(SMK_PAD, 2, 100);
     CHECK(set.pad_kit == 2, "REC + pad 3: the pads' kit is the 3rd, at once");
-    CHECK(pad_rgb[2] == 0xFF2000 && pad_rgb[0] == 0x300800 && pad_rgb[6] == 0x300800 && pad_rgb[8] == 0,
-          "REC held: the seven kits on the pads");
+    CHECK(pad_rgb[2] == 0xFF2000 && pad_rgb[0] == 0x300800 && pad_rgb[6] == 0x300800 && pad_rgb[9] == 0x300800
+          && pad_rgb[10] == 0, "REC held: the nine kits on the pads");
     ev(SMK_PAD, PAD_REC, 0);
     ev(SMK_PAD, 2, 0);
 
@@ -513,8 +576,12 @@ int main(void)
 
     /* faders: the first reading only learns where they are; then track levels, or the macros (FADER BANK) */
     ev(SMK_FADER, 1, 20);
-    ev(SMK_FADER, 1, 100);
+    ev(SMK_FADER, 1, 80);
     CHECK(ui.level[1] > 0.9f && ui.level[1] < 1.0f, "fader 2 sets track 2's level");
+    CHECK(!strcmp(ui.msg[0], "LEVEL 2") && !strcmp(ui.msg[1], "63%"),
+          "its title on the knob page's scale (LEVEL 2 63%)");
+    ev(SMK_FADER, 1, 127);
+    CHECK(!strcmp(ui.msg[1], "100%"), "the fader at the top: 100%, as the LEVEL knob");
     tap(SMK_BUTTON, SMK_B_FADER_BANK);
     ev(SMK_FADER, 0, 0);
     ev(SMK_FADER, 0, 127);

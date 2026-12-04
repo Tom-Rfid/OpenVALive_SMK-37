@@ -147,13 +147,13 @@ Validé au relâché. SAVE seul ne sauve rien ; ALL clignote quand il y a quelqu
 
 ### Rec — REC tenu
 
-Validé au relâché.
+Tenu, en lecture : la première touche lance le punch, toutes jouent.
 
 ![Rec](../img/keys-rec.png)
 
 | Touche | Fonction |
 |---|---|
-| **RST** | Blanche 1 : RESET de la piste |
+| **PCH** (rouge) | Toutes les touches : PUNCH, l’ancienne boucle se tait et ce que la tête de lecture croise est remplacé, jusqu’à REC relâché |
 
 ## Les boutons
 
@@ -166,9 +166,9 @@ Validé au relâché.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | rien | Save |
 | **FX** | **FX** | page de boutons suivante | FX |
-| **EDIT** | **GLOBE** | CAPTURE (ENV l’annule) | EDIT + note : punch |
+| **EDIT** | **GLOBE** | LOOP REC (ENV l’annule) | EDIT tenu : GRAB |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
-| **PLAY / REC** | **PLAY / REC** | transport / enregistrement | REC + blanche 1 : RESET de la piste |
+| **PLAY / REC** | **PLAY / REC** | transport / enregistrement | REC tenu + touches : PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave ; saut de famille ; boucle ×2 / ÷2 | — |
 | **—** | **KNOB BANK** | SHIFT | SHIFT + K1–K4 : page LIVE ; SHIFT + SELECT : SOUND EDIT |
 | **—** | **FADER BANK** | faders : volumes → macros → USER | — |
@@ -265,11 +265,11 @@ Le kit propre aux pads, sortie canal MIDI 10. REC tenu : les 7 kits sur les 7 pa
 
 ### PERFORM
 
-LIVE 1 : mode par défaut, en menthe (la couleur du live). Les effets de SEQ sur les pads, par couleur : en haut le temps (boucles cyan qui clignotent à leur longueur, slicer violet, delay jaune), en bas les filtres (orange), le crush (jaune), les coupures (rouge) et OFF. DRIVE et DRUMS ONLY restent sur les touches. Pression sur un filtre, delay ou crush tenu : 40 à 100 %. Le pad en bas à droite (vert) passe à LIVE 2.
+LIVE 1 : mode par défaut, en menthe (la couleur du live). Les effets de SEQ sur les pads, par couleur : en haut le temps (boucles cyan qui clignotent à leur longueur, slicer violet, delay jaune), en bas les filtres (orange), le crush (jaune), les coupures (rouge), LOOP EDIT (violet, à la place de ALL OUT) et OFF. DRIVE et DRUMS ONLY restent sur les touches. Pression sur un filtre, delay ou crush tenu : 40 à 100 %. Le pad en bas à droite (vert) passe à LIVE 2.
 
 ![PERFORM](../img/pads-perform.png)
 
-**L1** Boucle 1 mesure, **L2** Boucle 1/2, **L4** Boucle 1/4, **L8** Boucle 1/8, **L16** Boucle 1/16, **SLC** Slicer, **DLY** Delay, **FL-** Filtre fermé, **FL+** Filtre ouvert, **CRU** Crush, **BRK** Break, **SOL** Solo, **OUT** All out, **OFF** Tous les effets arrêtés.
+**L1** Boucle 1 mesure, **L2** Boucle 1/2, **L4** Boucle 1/4, **L8** Boucle 1/8, **L16** Boucle 1/16, **SLC** Slicer, **DLY** Delay, **FL-** Filtre fermé, **FL+** Filtre ouvert, **CRU** Crush, **BRK** Break, **SOL** Solo, **LED** Loop edit : les notes de la piste choisie (le pad encore le ferme), **OFF** Tous les effets arrêtés.
 
 ### LIVE 2
 

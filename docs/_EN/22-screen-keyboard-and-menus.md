@@ -147,13 +147,13 @@ Valid on release. SAVE alone saves nothing; ALL blinks when something is to be s
 
 ### Rec — REC held
 
-Valid on release.
+Held, while playing: the first key starts the punch, they all play.
 
 ![Rec](../img/keys-rec.png)
 
 | Key | Function |
 |---|---|
-| **RST** | White key 1: RESET the track |
+| **PCH** (red) | Every key: PUNCH, the old loop goes quiet and what the playhead passes is replaced, until REC is let go |
 
 ## The buttons
 
@@ -166,9 +166,9 @@ Valid on release.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | nothing | Save |
 | **FX** | **FX** | next knob page | FX |
-| **EDIT** | **GLOBE** | CAPTURE (ENV undoes it) | EDIT + note: punch |
+| **EDIT** | **GLOBE** | LOOP REC (ENV undoes it) | EDIT held: GRAB |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
-| **PLAY / REC** | **PLAY / REC** | transport / record | REC + white key 1: RESET the track |
+| **PLAY / REC** | **PLAY / REC** | transport / record | REC held + keys: PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave; family jump; loop ×2 / ÷2 | — |
 | **—** | **KNOB BANK** | SHIFT | SHIFT + K1–K4: LIVE page; SHIFT + SELECT: SOUND EDIT |
 | **—** | **FADER BANK** | faders: volumes → macros → USER | — |
@@ -265,11 +265,11 @@ The pads' own drum kit, out on MIDI channel 10. REC held: the 7 kits on the 7 to
 
 ### PERFORM
 
-LIVE 1: the default, in mint (the live colour). SEQ's effects on the pads, by colour: on top the time ones (cyan loops blinking at their length, violet slicer, yellow delay), below the filters (orange), crush (yellow), the cuts (red) and OFF. DRIVE and DRUMS ONLY stay on the keys. Pressure on a held filter, delay or crush: 40 to 100 %. The bottom right pad (green) goes to LIVE 2.
+LIVE 1: the default, in mint (the live colour). SEQ's effects on the pads, by colour: on top the time ones (cyan loops blinking at their length, violet slicer, yellow delay), below the filters (orange), crush (yellow), the cuts (red), LOOP EDIT (violet, in ALL OUT's place) and OFF. DRIVE and DRUMS ONLY stay on the keys. Pressure on a held filter, delay or crush: 40 to 100 %. The bottom right pad (green) goes to LIVE 2.
 
 ![PERFORM](../img/pads-perform.png)
 
-**L1** Loop 1 bar, **L2** Loop 1/2, **L4** Loop 1/4, **L8** Loop 1/8, **L16** Loop 1/16, **SLC** Slicer, **DLY** Delay, **FL-** Filter shut, **FL+** Filter open, **CRU** Crush, **BRK** Break, **SOL** Solo, **OUT** All out, **OFF** Every effect off.
+**L1** Loop 1 bar, **L2** Loop 1/2, **L4** Loop 1/4, **L8** Loop 1/8, **L16** Loop 1/16, **SLC** Slicer, **DLY** Delay, **FL-** Filter shut, **FL+** Filter open, **CRU** Crush, **BRK** Break, **SOL** Solo, **LED** Loop edit: the selected track's notes (the pad again closes it), **OFF** Every effect off.
 
 ### LIVE 2
 

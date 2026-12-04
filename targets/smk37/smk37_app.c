@@ -394,6 +394,7 @@ enum { PADS_CLIPS, PADS_DRUMS, PADS_PERFORM, PADS_LIVE2, PADS_SCENES, PADS_MIDI,
 #define MIDI_PAD_CHANNEL 15u                    /* MIDI: the pads' notes on channel 16, no sound inside */
 /* PERFORM on 14 pads: the 16 keys' effects but DRIVE and DRUMS ONLY */
 static const uint8_t PERFORM_PAD[PLAY_PADS] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15 };
+#define PERFORM_LEDIT 12                        /* the pad 14 in PERFORM: LOOP EDIT (ALL OUT is MUTE ALL, on LIVE 2) */
 enum { FADERS_LEVEL, FADERS_MACRO, FADERS_USER, FADER_BANKS };   /* FADER BANK goes round */
 #define LONG_PRESS_MS 500u
 
@@ -538,6 +539,8 @@ static void key_event(uint32_t id, int velocity)
             smk.key_held_by_pedal[id] = 0;
         }
         smk.key_slot[id] = 0xFF;
+        if (!ui.on_a)
+            punch_from_key(v_buttons);          /* REC held + a key: PUNCH, as on the FM-1 */
         uint32_t key_note = (uint32_t)clamp(FIRST_SMK_NOTE + (int32_t)id + 12 * *line_octave(), 0, 127);
         smk.key_note[id] = app_play_note(key_note);
         smk.key_track[id] = play_target();
@@ -768,6 +771,25 @@ static void live2_halve(void)
     say_undo("LOOP 1/2");
 }
 
+static struct {
+    uint8_t down, used;                         /* the LOOP REC pad held; its press ended a take */
+    uint32_t ms;                                /* when it went down */
+} cap_pad;
+
+/* the LOOP REC pad let go: tapped, a take (as GLOBE tapped); held 0.4 s, GRAB (as GLOBE held) */
+static void cap_pad_released(void)
+{
+    cap_pad.down = 0;
+    if (cap_pad.used)
+        return;
+    if (fm1_millis() - cap_pad.ms >= 400u) {
+        grab();
+    } else {
+        ui.edit_used = 0;
+        edit_released();
+    }
+}
+
 static void live2_pad(int i)
 {
     switch (i) {
@@ -783,13 +805,13 @@ static void live2_pad(int i)
     case L2_CLEAR:
         track_key(5);                           /* the selected track (on A: every track); ENV undoes it */
         break;
-    case L2_CAPTURE:                            /* as EDIT tapped: LOOP REC armed, again: taken */
-        if (ui.cap_armed) {
-            take_end();
-        } else {
-            ui.edit_used = 0;
-            edit_released();
-        }
+    case L2_CAPTURE:                            /* as GLOBE: its time kept; a take running: it ends; else on release,
+                                                 * tapped: LOOP REC, held: GRAB (cap_pad_released) */
+        send_live(LIVE_LOOP_MARK, 0, 0, 0.0f, 0);
+        cap_pad.down = 1;
+        cap_pad.ms = fm1_millis();
+        cap_pad.used = ui.cap_armed;
+        take_end();
         break;
     case L2_UNDO:
         button_pressed(B_ENV, ui.buttons);
@@ -885,6 +907,10 @@ static void pad_event(uint32_t pad, int velocity)
         setup_pad(pad, velocity != 0);
         return;
     }
+    if (!velocity && cap_pad.down && smk.pad_mode == PADS_LIVE2 && i == L2_CAPTURE) {
+        cap_pad_released();
+        return;
+    }
     if (velocity) {
         smk.pad_press[pad] = 0;
         smk.pad_slot[pad] = 0xFE;               /* (most modes: its release does nothing) */
@@ -947,6 +973,14 @@ static void pad_event(uint32_t pad, int velocity)
         }
         if (smk.pad_mode == PADS_LIVE2) {       /* quick gestures, at once */
             live2_pad(i);
+            return;
+        }
+        if (smk.pad_mode == PADS_PERFORM && i == PERFORM_LEDIT) {   /* LOOP EDIT, opened / closed (in ALL OUT's place) */
+            smk.pad_slot[pad] = 0xFE;
+            if (ledit_is_open())
+                ledit_close();
+            else
+                home_key(HOME_LOOP_EDIT);
             return;
         }
         if (smk.pad_mode == PADS_PERFORM) {     /* 14 of the perform effects (the pads never follow a held layer) */
@@ -1120,12 +1154,13 @@ static void fader_event(uint32_t id, int value)
             send_live(LIVE_MACRO, (uint8_t)id, 0, v, mirror.track);
             say_int(MACRO_NAME[id], (int32_t)(v * 100.0f + 0.5f), "%");
         } else {
-            ui.level[id] = v * 1.25f;             /* unity at 80 % of the travel, some headroom above */
+            ui.level[id] = v * 1.5f;              /* the LEVEL knob's range (FX page): the fader at the top = 100 %
+                                                   * there too, unity at 2/3 of the travel */
             send_live(LIVE_GAIN, 0, 0, ui.level[id], (uint8_t)id);
             char t[8] = "LEVEL ";
             t[6] = (char)('1' + id);
             t[7] = 0;
-            say_int(t, (int32_t)(ui.level[id] * 100.0f + 0.5f), "%");
+            say_int(t, (int32_t)(ui.level[id] * (100.0f / 1.5f) + 0.5f), "%");   /* as the knob page shows it */
         }
         mark_dirty();
         return;
@@ -1344,7 +1379,7 @@ static const struct { char name[4]; uint8_t type; } PAD_MAP[PAD_MODES][SMK_PADS]
         { "L1", 0 }, { "L2", 0 }, { "L4", 0 }, { "L8", 0 },
         { "L16", 0 }, { "SLC", 12 }, { "DLY", 13 }, { "SW", 10 },
         { "FL-", 1 }, { "FL+", 1 }, { "CRU", 13 }, { "BRK", 2 },
-        { "SOL", 2 }, { "OUT", 2 }, { "OFF", 3 }, { "LV2", 14 },
+        { "SOL", 2 }, { "LED", 12 }, { "OFF", 3 }, { "LV2", 14 },
     },
     {
         { "M1", 8 }, { "M2", 8 }, { "M3", 8 }, { "M4", 8 },
@@ -1477,6 +1512,8 @@ static uint32_t pad_colour(uint32_t pad)
             return (fm1_millis() / 500u) & 1u ? 0x8020FF : 0x00FF40;
         return c->playing ? clip_colour(c) : dim(clip_colour(c), 30u);   /* bright: SINGLE playing */
     }
+    if (smk.pad_mode == PADS_PERFORM && i == PERFORM_LEDIT)   /* LOOP EDIT: violet, bright while open */
+        return ledit_is_open() ? 0x9040FF : (ui.on_a || !live.track[mirror.track].pat.length ? 0x080410 : 0x241040);
     if (smk.pad_mode == PADS_PERFORM)
         return perform_colour(PERFORM_PAD[i]);
     if (smk.pad_mode == PADS_LIVE2)

@@ -3,6 +3,38 @@
 
 # Next (dev)
 
+## 4 December 2026 — faders on the LEVEL knob's scale
+
+- The faders (TRACK LEVELS) now cover the LEVEL knob's range: the top = 100 %, as the FX page shows it (it said
+  125 % in the title and 83 % on the page). Unity at 2/3 of the travel.
+
+## 4 December 2026 — LOOP REC bar line to bar line, GRAB on GLOBE held (CORE 2afc8d3)
+
+- **GLOBE tapped**: LOOP REC from the bar line nearest the press to the bar line nearest GLOBE again, 1..12 bars
+  ("3/4 BARS" / "4 BARS" on the line). **GLOBE held 0.4 s: GRAB**, the phrase just played becomes the loop.
+- LIVE 2's LOOP REC pad does the same: tapped LOOP REC, held GRAB (FREE LOOP and its double tap are gone).
+- Test plan 3.2 / 3.2b / 3.2c rewritten.
+
+## 4 December 2026 — PUNCH on REC held (CORE d49cd16)
+
+- **REC held + keys** (any key, the leftmost too): PUNCH, the old loop quiet and replaced, until REC is let go.
+  REC + white key 1 (RESET) is gone: SEL's CLEAR TRACK does it. GLOBE held no longer punches.
+
+## 4 December 2026 — GLOBE held + keys: the PUNCH works on the SMK-37 (CORE 7b239d0)
+
+- The SMK-37 plays its keys itself and never started the punch: GLOBE held only silenced the old loop. Now GLOBE
+  held + a key records over the track until GLOBE is let go, as on the FM-1.
+
+## 4 December 2026 — pads: LOOP EDIT on LIVE 1, FREE LOOP on LIVE 2's LOOP REC (CORE ec29a9e)
+
+- LIVE 1 (PERFORM), pad 14: **LOOP EDIT** in ALL OUT's place (violet, bright while open; the pad again closes it).
+  ALL OUT stays on the keys (SEQ + key); MUTE ALL is on LIVE 2.
+- LIVE 2, LOOP REC pad: tapped twice quickly, FREE LOOP, as GLOBE; armed, the track's old loop goes quiet, as GLOBE.
+
+## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
+
+- EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
+  to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
 ## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
 
 - **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-smk37-<model>-kids-X.fwsc`, `OpenVALive-SMK37-<Model>-Kids-X.zip`):
