@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — CORE a7f82b0: the output louder (+6 dB and a limiter)
+
+- At MASTER 100 % one sound alone now peaks about -3 dBFS (it was about -9); a limiter replaces the clip at full
+  scale, MASTER comes after it; the header's MASTER % turns red while it takes more than 1 dB off.
+
 ## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
 
 - EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
