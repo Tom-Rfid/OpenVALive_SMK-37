@@ -151,6 +151,10 @@ to bar line. Each take is one undo step: ENV undoes it, LFO puts it back.
 
 Tip: GRAB is easiest on an empty or muted track (the phrase becomes the loop without the old one in the way). On a track that plays, it replaces its loop: playing live over it then grabbing is a way to start a new layer.
 
+Motion: **ARP or REC held + K1..K4**, the loop playing, records that knob's motion lane (a bar of movement, round
+and round), aimed where MOTION K1..K4 says in OPTION CONTROL (CUTOFF, RESO, DELAY, PW at first); the notes stay as they
+are. The track's line shows it in cyan while playing (violet stopped). ARP + the 1st black key clears it.
+
 Then LOOP EDIT (HOME + black key 4, or SEL + black key 3) shows the loop note by note.
 
 On the pads: LIVE 2's LOOP REC pad does what GLOBE does (tapped / held); LIVE 1's pad 14 opens LOOP EDIT.

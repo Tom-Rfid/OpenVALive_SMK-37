@@ -156,6 +156,11 @@ Tout s'enregistre pendant la lecture (à l'arrêt : « PLAY FIRST »), sur la pi
 
 Conseil : GRAB est le plus simple sur une piste vide ou mutée (la phrase devient la boucle sans l'ancienne dans les pieds). Sur une piste qui joue, il remplace sa boucle : jouer en live par-dessus puis attraper, c'est une façon de repartir sur une nouvelle couche.
 
+Mouvement : **ARP ou REC tenu + K1..K4**, la boucle en lecture, enregistre la piste de mouvement de ce bouton (une
+mesure de mouvement, en boucle), là où MOTION K1..K4 le dit dans OPTION CONTROL (CUTOFF, RESO, DELAY, PW au départ) ;
+les notes ne bougent pas. La ligne de la piste la montre en cyan en lecture (violet à l'arrêt). ARP + 1re touche
+noire l'efface.
+
 Ensuite, LOOP EDIT (HOME + 4e touche noire, ou SEL + 3e touche noire) montre la boucle note par note.
 
 Sur les pads : le pad LOOP REC de LIVE 2 fait comme GLOBE (tapé / tenu) ; le pad 14 de LIVE 1 ouvre LOOP EDIT.

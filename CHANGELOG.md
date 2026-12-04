@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — motion lanes v2 (branch motion, CORE 9f91b89)
+
+- ARP or REC held + K1..K4, the loop playing: that knob's motion lane (MOTION K1..K4 in OPTION CONTROL); the track's
+  line shows it (cyan playing, violet stopped). CREATIVE FORCE in OPTION CONTROL (was ARP + K1).
+
 ## 4 December 2026 — faders on the LEVEL knob's scale
 
 - The faders (TRACK LEVELS) now cover the LEVEL knob's range: the top = 100 %, as the FX page shows it (it said
