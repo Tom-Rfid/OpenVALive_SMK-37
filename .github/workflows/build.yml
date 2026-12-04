@@ -56,14 +56,12 @@ jobs:
 
       - name: Diagnostic (the output stage in the firmware)
         run: |
-          TC="$JIELI_TOOLCHAIN"; ls "$TC" "$TC"/*/bin | head -60
+          OD="$JIELI_TOOLCHAIN/common/bin/objdump"
           ELF=targets/smk37/build/elite/openvalive-smk37.elf
-          OD=$(ls "$TC"/pi32v2/bin/llvm-objdump "$TC"/common/bin/llvm-objdump "$TC"/common/bin/objdump 2>/dev/null | head -1)
-          NM=$(ls "$TC"/pi32v2/bin/llvm-nm "$TC"/common/bin/llvm-nm "$TC"/common/bin/nm 2>/dev/null | head -1)
-          echo "OD=$OD NM=$NM"
-          "$NM" -S -n "$ELF" | grep -i -E "smk_render|app_render|write_output|lim_gain|app_limiting|div|fm1_audio_irq|fm1_engine_render|gain_now" || true
-          for f in smk_render app_render write_output; do echo "=== $f"; "$OD" -d --no-show-raw-insn --disassemble-symbols=$f "$ELF" 2>&1 | head -700; done
-          "$OD" -h "$ELF" | head -60
+          "$OD" -t "$ELF" | grep -i -E "smk_render|app_render|write_output|lim_gain|app_limiting|divsf|divdf|__div|fm1_audio_irq|fm1_engine_render|gain_now|smk_app_boot|in_render" || true
+          "$OD" -d -no-show-raw-insn "$ELF" > /tmp/dis.txt 2>&1 || "$OD" -d "$ELF" > /tmp/dis.txt 2>&1 || true
+          wc -l /tmp/dis.txt
+          for f in smk_render app_render write_output; do echo "=== $f"; awk -v f="<$f>:" 'index($0,f){p=1} p&&/^[0-9a-f]+ </&&!index($0,f){exit} p' /tmp/dis.txt | head -900; done
 
       - name: Collect the files
         run: |
