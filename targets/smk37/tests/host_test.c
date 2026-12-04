@@ -575,8 +575,12 @@ int main(void)
 
     /* faders: the first reading only learns where they are; then track levels, or the macros (FADER BANK) */
     ev(SMK_FADER, 1, 20);
-    ev(SMK_FADER, 1, 100);
+    ev(SMK_FADER, 1, 80);
     CHECK(ui.level[1] > 0.9f && ui.level[1] < 1.0f, "fader 2 sets track 2's level");
+    CHECK(!strcmp(ui.msg[0], "LEVEL 2") && !strcmp(ui.msg[1], "63%"),
+          "its title on the knob page's scale (LEVEL 2 63%)");
+    ev(SMK_FADER, 1, 127);
+    CHECK(!strcmp(ui.msg[1], "100%"), "the fader at the top: 100%, as the LEVEL knob");
     tap(SMK_BUTTON, SMK_B_FADER_BANK);
     ev(SMK_FADER, 0, 0);
     ev(SMK_FADER, 0, 127);

@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — faders on the LEVEL knob's scale
+
+- The faders (TRACK LEVELS) now cover the LEVEL knob's range: the top = 100 %, as the FX page shows it (it said
+  125 % in the title and 83 % on the page). Unity at 2/3 of the travel.
+
 ## 4 December 2026 — LOOP REC bar line to bar line, GRAB on GLOBE held (CORE 2afc8d3)
 
 - **GLOBE tapped**: LOOP REC from the bar line nearest the press to the bar line nearest GLOBE again, 1..12 bars

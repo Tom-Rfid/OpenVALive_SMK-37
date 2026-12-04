@@ -1153,12 +1153,13 @@ static void fader_event(uint32_t id, int value)
             send_live(LIVE_MACRO, (uint8_t)id, 0, v, mirror.track);
             say_int(MACRO_NAME[id], (int32_t)(v * 100.0f + 0.5f), "%");
         } else {
-            ui.level[id] = v * 1.25f;             /* unity at 80 % of the travel, some headroom above */
+            ui.level[id] = v * 1.5f;              /* the LEVEL knob's range (FX page): the fader at the top = 100 %
+                                                   * there too, unity at 2/3 of the travel */
             send_live(LIVE_GAIN, 0, 0, ui.level[id], (uint8_t)id);
             char t[8] = "LEVEL ";
             t[6] = (char)('1' + id);
             t[7] = 0;
-            say_int(t, (int32_t)(ui.level[id] * 100.0f + 0.5f), "%");
+            say_int(t, (int32_t)(ui.level[id] * (100.0f / 1.5f) + 0.5f), "%");   /* as the knob page shows it */
         }
         mark_dirty();
         return;
