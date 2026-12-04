@@ -3,6 +3,12 @@
 
 # Next (dev)
 
+## 4 December 2026 — pads: LOOP EDIT on LIVE 1, FREE LOOP on LIVE 2's LOOP REC (CORE ec29a9e)
+
+- LIVE 1 (PERFORM), pad 14: **LOOP EDIT** in ALL OUT's place (violet, bright while open; the pad again closes it).
+  ALL OUT stays on the keys (SEQ + key); MUTE ALL is on LIVE 2.
+- LIVE 2, LOOP REC pad: tapped twice quickly, FREE LOOP, as GLOBE; armed, the track's old loop goes quiet, as GLOBE.
+
 ## 3 December 2026 — CORE b057b65: FREE LOOP, "HOLD = PUNCH"
 
 - EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note

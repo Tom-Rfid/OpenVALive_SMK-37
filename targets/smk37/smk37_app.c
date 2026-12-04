@@ -393,6 +393,7 @@ enum { PADS_CLIPS, PADS_DRUMS, PADS_PERFORM, PADS_LIVE2, PADS_SCENES, PADS_MIDI,
 #define MIDI_PAD_CHANNEL 15u                    /* MIDI: the pads' notes on channel 16, no sound inside */
 /* PERFORM on 14 pads: the 16 keys' effects but DRIVE and DRUMS ONLY */
 static const uint8_t PERFORM_PAD[PLAY_PADS] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15 };
+#define PERFORM_LEDIT 12                        /* the pad 14 in PERFORM: LOOP EDIT (ALL OUT is MUTE ALL, on LIVE 2) */
 enum { FADERS_LEVEL, FADERS_MACRO, FADERS_USER, FADER_BANKS };   /* FADER BANK goes round */
 #define LONG_PRESS_MS 500u
 
@@ -782,11 +783,18 @@ static void live2_pad(int i)
     case L2_CLEAR:
         track_key(5);                           /* the selected track (on A: every track); ENV undoes it */
         break;
-    case L2_CAPTURE:                            /* as EDIT tapped: LOOP REC armed, again: taken */
+    case L2_CAPTURE:                            /* as EDIT tapped: LOOP REC armed (the old loop quiet), tapped twice
+                                                 * quickly: FREE LOOP, again: taken */
+        if (edit_tapped_again())
+            break;
         if (ui.cap_armed) {
             take_end();
         } else {
+            ui.punch = 0;
             ui.edit_used = 0;
+            ui.edit_hint = 0;
+            if (live.clock.running && !ui.on_a && !live.recording)
+                send_live(LIVE_QUIET, 1, 0, 0.0f, 0);
             edit_released();
         }
         break;
@@ -946,6 +954,14 @@ static void pad_event(uint32_t pad, int velocity)
         }
         if (smk.pad_mode == PADS_LIVE2) {       /* quick gestures, at once */
             live2_pad(i);
+            return;
+        }
+        if (smk.pad_mode == PADS_PERFORM && i == PERFORM_LEDIT) {   /* LOOP EDIT, opened / closed (in ALL OUT's place) */
+            smk.pad_slot[pad] = 0xFE;
+            if (ledit_is_open())
+                ledit_close();
+            else
+                home_key(HOME_LOOP_EDIT);
             return;
         }
         if (smk.pad_mode == PADS_PERFORM) {     /* 14 of the perform effects (the pads never follow a held layer) */
@@ -1343,7 +1359,7 @@ static const struct { char name[4]; uint8_t type; } PAD_MAP[PAD_MODES][SMK_PADS]
         { "L1", 0 }, { "L2", 0 }, { "L4", 0 }, { "L8", 0 },
         { "L16", 0 }, { "SLC", 12 }, { "DLY", 13 }, { "SW", 10 },
         { "FL-", 1 }, { "FL+", 1 }, { "CRU", 13 }, { "BRK", 2 },
-        { "SOL", 2 }, { "OUT", 2 }, { "OFF", 3 }, { "LV2", 14 },
+        { "SOL", 2 }, { "LED", 12 }, { "OFF", 3 }, { "LV2", 14 },
     },
     {
         { "M1", 8 }, { "M2", 8 }, { "M3", 8 }, { "M4", 8 },
@@ -1476,6 +1492,8 @@ static uint32_t pad_colour(uint32_t pad)
             return (fm1_millis() / 500u) & 1u ? 0x8020FF : 0x00FF40;
         return c->playing ? clip_colour(c) : dim(clip_colour(c), 30u);   /* bright: SINGLE playing */
     }
+    if (smk.pad_mode == PADS_PERFORM && i == PERFORM_LEDIT)   /* LOOP EDIT: violet, bright while open */
+        return ledit_is_open() ? 0x9040FF : (ui.on_a || !live.track[mirror.track].pat.length ? 0x080410 : 0x241040);
     if (smk.pad_mode == PADS_PERFORM)
         return perform_colour(PERFORM_PAD[i]);
     if (smk.pad_mode == PADS_LIVE2)

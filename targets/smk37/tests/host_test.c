@@ -354,8 +354,30 @@ int main(void)
         CHECK(cmap.target[MAP_MOD] != was && mod_wheel_now() >= 0, "LIVE 2 MOD: the mod wheel does the next thing");
         CHECK(smk.map_until == 0, "...and a touch put the map away");
     }
+    CHECK(live.clock.running && !ui.on_a, "(playing, on a track)");
+    tap(SMK_PAD, 8);                                    /* CAP: LOOP REC armed, the old loop quiet */
+    run_ms(20);
+    CHECK(ui.cap_armed && !ui.cap_free && live.quiet, "LIVE 2 CAP: LOOP REC armed, the track's old loop quiet");
+    tap(SMK_PAD, 8);                                    /* again within 0.4 s: FREE LOOP */
+    run_ms(20);
+    CHECK(ui.cap_armed && ui.cap_free && live.el_free, "CAP tapped twice quickly: FREE LOOP");
+    run_ms(500);
+    tap(SMK_PAD, 8);                                    /* again: the take ends (nothing played: nothing taken) */
+    run_ms(20);
+    CHECK(!ui.cap_armed && !ui.cap_free && !live.quiet, "CAP again: the take ends, the old loop back");
     tap(SMK_PAD, PAD_REC);
     CHECK(smk.pad_mode == PADS_PERFORM, "REC: back to LIVE 1");
+    {
+        int can = !ui.on_a && live.track[mirror.track].pat.length != 0;
+        tap(SMK_PAD, 13);                               /* LOOP EDIT (in ALL OUT's place) */
+        CHECK(ledit_is_open() == can, "LIVE 1 pad 14: LOOP EDIT (when the track has a loop)");
+        if (can) {
+            run_ms(20);
+            CHECK(pad_rgb[13] == 0x9040FF, "...violet while open");
+            tap(SMK_PAD, 13);
+            CHECK(!ledit_is_open(), "...and the pad again closes it");
+        }
+    }
     tap(SMK_PAD, PAD_REC);
     CHECK(smk.pad_mode == PADS_LIVE2, "REC again: LIVE 2");
 
