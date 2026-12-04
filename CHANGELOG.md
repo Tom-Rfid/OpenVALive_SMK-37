@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 4 December 2026 — GLOBE held + keys: the PUNCH works on the SMK-37 (CORE 7b239d0)
+
+- The SMK-37 plays its keys itself and never started the punch: GLOBE held only silenced the old loop. Now GLOBE
+  held + a key records over the track until GLOBE is let go, as on the FM-1.
+
 ## 4 December 2026 — pads: LOOP EDIT on LIVE 1, FREE LOOP on LIVE 2's LOOP REC (CORE ec29a9e)
 
 - LIVE 1 (PERFORM), pad 14: **LOOP EDIT** in ALL OUT's place (violet, bright while open; the pad again closes it).

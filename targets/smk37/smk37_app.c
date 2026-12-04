@@ -538,6 +538,8 @@ static void key_event(uint32_t id, int velocity)
             smk.key_held_by_pedal[id] = 0;
         }
         smk.key_slot[id] = 0xFF;
+        if (!ui.on_a)
+            punch_from_key(v_buttons);          /* GLOBE (EDIT) held + a key: PUNCH, as on the FM-1 */
         uint32_t key_note = (uint32_t)clamp(FIRST_SMK_NOTE + (int32_t)id + 12 * *line_octave(), 0, 127);
         smk.key_note[id] = app_play_note(key_note);
         smk.key_track[id] = play_target();

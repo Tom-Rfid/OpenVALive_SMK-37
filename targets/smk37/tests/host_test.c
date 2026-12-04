@@ -365,6 +365,32 @@ int main(void)
     tap(SMK_PAD, 8);                                    /* again: the take ends (nothing played: nothing taken) */
     run_ms(20);
     CHECK(!ui.cap_armed && !ui.cap_free && !live.quiet, "CAP again: the take ends, the old loop back");
+    {   /* GLOBE (EDIT) held + a key: PUNCH, the old notes replaced as the playhead passes; let go: done */
+        ols_track_t *tr = &live.track[mirror.track];
+        CHECK(tr->pat.count > 1u, "(a loop to punch into)");
+        ev(SMK_BUTTON, SMK_B_EDIT, 1);
+        run_ms(800);
+        CHECK(live.quiet && ui.edit_hint, "EDIT held, no key: the old loop quiet, HOLD = PUNCH");
+        ev(SMK_KEY, 4, 100);
+        run_ms(30);
+        CHECK(live.punch && live.recording && ui.punch, "EDIT held + a key: PUNCH (it was never started on the SMK-37)");
+        run_ms(300);
+        ev(SMK_KEY, 4, 0);
+        run_ms(4100);                                   /* past a whole loop: every old note passed */
+        ev(SMK_BUTTON, SMK_B_EDIT, 0);
+        run_ms(50);
+        int old = 0, took = 0;
+        for (unsigned j = 0; j < tr->pat.count; j++) {
+            old += tr->pat.n[j].note == 60;
+            took += tr->pat.n[j].note != 60;
+        }
+        if (!(took == 1 && old == 0))
+            fprintf(stderr, "(punch: %d new, %d old)\n", took, old);
+        CHECK(!live.punch && !live.recording && !live.quiet && took == 1 && old == 0,
+              "EDIT let go: the punch done, the loop replaced by what was played");
+        tap(SMK_BUTTON, SMK_B_ENV);                     /* ENV: undo, the old loop back */
+        run_ms(50);
+    }
     tap(SMK_PAD, PAD_REC);
     CHECK(smk.pad_mode == PADS_PERFORM, "REC: back to LIVE 1");
     {
