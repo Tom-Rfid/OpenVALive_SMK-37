@@ -54,6 +54,17 @@ jobs:
               --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build
           done
 
+      - name: Diagnostic (the output stage in the firmware)
+        run: |
+          TC="$JIELI_TOOLCHAIN"; ls "$TC" "$TC"/*/bin | head -60
+          ELF=targets/smk37/build/elite/openvalive-smk37.elf
+          OD=$(ls "$TC"/pi32v2/bin/llvm-objdump "$TC"/common/bin/llvm-objdump "$TC"/common/bin/objdump 2>/dev/null | head -1)
+          NM=$(ls "$TC"/pi32v2/bin/llvm-nm "$TC"/common/bin/llvm-nm "$TC"/common/bin/nm 2>/dev/null | head -1)
+          echo "OD=$OD NM=$NM"
+          "$NM" -S -n "$ELF" | grep -i -E "smk_render|app_render|write_output|lim_gain|app_limiting|div|fm1_audio_irq|fm1_engine_render|gain_now" || true
+          for f in smk_render app_render write_output; do echo "=== $f"; "$OD" -d --no-show-raw-insn --disassemble-symbols=$f "$ELF" 2>&1 | head -700; done
+          "$OD" -h "$ELF" | head -60
+
       - name: Collect the files
         run: |
           mkdir -p dist
