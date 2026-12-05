@@ -190,8 +190,9 @@ Tourne SELECT après la piste 4 : la ligne **A** sous les pistes passe en menthe
 de A, en direct par-dessus les boucles, sans l'enregistrer (PRESETS le choisit parmi les sons de synthé). Tape **ARP**
 pour un arpège des touches tenues : UP, DOWN, UP/DOWN, RANDOM, OFF. Avec A sélectionnée, les effets de jeu, CLEAR
 et le Creative Engine agissent sur toutes les pistes (pas d'UNDO / REDO sur A : que du live) ; avec une piste sélectionnée, sur elle seule.
-SELECT + 5e pad coupe les quatre pistes (A continue) et quitte A ; SELECT + 6e pad = CLEAR. Une boucle relâchée joue
-jusqu'à la fin de sa tranche, puis la musique reprend en rythme.
+SELECT + 5e pad coupe les quatre pistes (A continue) et quitte A ; SELECT + 6e pad = CLEAR. Une nouvelle longueur de
+LOOP pendant qu'une boucle tourne la redivise (même début, comme une boucle DJ) ; relâchée, la musique reprend tout
+de suite, en rythme.
 
 ## Synchroniser la Roland T-8
 
