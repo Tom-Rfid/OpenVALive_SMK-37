@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 5 December 2026 — DELAY SYNC, master reverb, unmutes on the bar (branch motion, CORE 03dac69)
+
+- OPTION CONTROL: DELAY TIME SYNC / FREE, REVERB (OFF..100 %), REVERB SIZE (ROOM / HALL); a track unmuted while
+  playing comes back on the next bar. SMK-37: the delays 896 samples shorter for the reverb's RAM (longest 0.340 s).
+
 ## 4 December 2026 — motion lanes v2 (branch motion, CORE 9f91b89)
 
 - ARP or REC held + K1..K4, the loop playing: that knob's motion lane (MOTION K1..K4 in OPTION CONTROL); the track's

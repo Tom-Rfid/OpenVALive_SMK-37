@@ -161,6 +161,11 @@ mesure de mouvement, en boucle), là où MOTION K1..K4 le dit dans OPTION CONTRO
 les notes ne bougent pas. La ligne de la piste la montre en cyan en lecture (violet à l'arrêt). ARP + 1re touche
 noire l'efface.
 
+Dans OPTION CONTROL : **DELAY TIME SYNC** (les delays en durées de note au tempo, par défaut) ou FREE, **REVERB** (une
+reverb sur le master, de OFF à 100 %) et **REVERB SIZE** (ROOM / HALL). Une piste réactivée pendant la lecture revient
+sur la mesure suivante (son numéro clignote jusque-là). La touche de perform SLICER est le gate rythmique (elle coupe la
+deuxième moitié de chaque tranche, en rythme).
+
 Ensuite, LOOP EDIT (HOME + 4e touche noire, ou SEL + 3e touche noire) montre la boucle note par note.
 
 Sur les pads : le pad LOOP REC de LIVE 2 fait comme GLOBE (tapé / tenu) ; le pad 14 de LIVE 1 ouvre LOOP EDIT.

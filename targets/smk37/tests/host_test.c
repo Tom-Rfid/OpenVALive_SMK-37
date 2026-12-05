@@ -110,6 +110,9 @@ static void run_ms(uint32_t ms)
     }
 }
 static void ev(unsigned kind, unsigned id, int value) { smk_input_event(kind, id, value); run_ms(20); }
+/* playing, an unmute waits for the next bar: run until every track is back (3 s at most) */
+static void settle_bar(void);
+
 static void tap(unsigned kind, unsigned id) { ev(kind, id, kind == SMK_BUTTON ? 1 : 100); ev(kind, id, 0); }
 
 static int midi_has(unsigned port, uint8_t status)
@@ -118,6 +121,20 @@ static int midi_has(unsigned port, uint8_t status)
         if (midi_sent[port][i] == status)
             return 1;
     return 0;
+}
+
+static void settle_bar(void)
+{
+    for (int i = 0; i < 150; i++) {
+        int waiting = 0;
+        for (int t = 0; t < TRACKS; t++) {
+            waiting |= live.track[t].unmute_bar;
+        }
+        if (!waiting) {
+            return;
+        }
+        run_ms(20);
+    }
 }
 
 int main(void)
@@ -295,7 +312,8 @@ int main(void)
     CHECK(live.track[0].mute, "SELECT + white key 1 mutes track 1");
     tap(SMK_KEY, 0);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
     CHECK(smk_screen_key(1) == KEY_MUTE_ALL && smk_screen_key(8) == KEY_SEL_CLEAR && smk_screen_key(0) == WHITE_KEY[0]
           && smk_screen_key(26) == WHITE_KEY[15] && smk_screen_key(28) == -1,
           "the screen keyboard: white keys 1-16 and the black keys stand for the FM-1's");
@@ -304,7 +322,8 @@ int main(void)
     CHECK(live.track[0].mute && live.track[3].mute, "SELECT + the first black key mutes all four");
     tap(SMK_KEY, 1);
     run_ms(50);
-    CHECK(!live.track[0].mute && !live.track[3].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute && !live.track[3].mute, "...and back (on the next bar)");
     ev(SMK_BUTTON, SMK_B_SELECT, 0);
 
     /* the screen keyboard of a few layers, with the keys' names (pictures for the docs, SMK_SHOTS=dir) */
@@ -347,7 +366,8 @@ int main(void)
     CHECK(live.track[0].mute, "LIVE 2: pad 1 mutes track 1 (the same mute as SELECT + key)");
     tap(SMK_PAD, 0);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
     {
         uint8_t was = cmap.target[MAP_MOD];
         tap(SMK_PAD, 11);                               /* MOD: what the mod wheel does, in turn */
@@ -446,13 +466,15 @@ int main(void)
     CHECK(live.track[0].mute, "the 2nd row's 2nd pad mutes track 1");
     tap(SMK_PAD, 9);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
     tap(SMK_PAD, 13);
     run_ms(50);
     CHECK(live.track[0].mute && live.track[2].mute, "the 13th playing pad mutes all four");
     tap(SMK_PAD, 13);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
 
     /* MODE (top right) tapped: MIDI, the pads' notes out on channel 16 only */
     tap(SMK_PAD, PAD_MODE);

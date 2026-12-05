@@ -155,6 +155,11 @@ Motion: **ARP or REC held + K1..K4**, the loop playing, records that knob's moti
 and round), aimed where MOTION K1..K4 says in OPTION CONTROL (CUTOFF, RESO, DELAY, PW at first); the notes stay as they
 are. The track's line shows it in cyan while playing (violet stopped). ARP + the 1st black key clears it.
 
+In OPTION CONTROL: **DELAY TIME SYNC** (the delays in note lengths at the tempo, the default) or FREE, **REVERB**
+(a master reverb, OFF to 100 %) and **REVERB SIZE** (ROOM / HALL). A track unmuted while playing comes back on the next
+bar (its number blinks until then). The SLICER perform key is the rhythmic gate (it cuts the second half of each
+slice, in time).
+
 Then LOOP EDIT (HOME + black key 4, or SEL + black key 3) shows the loop note by note.
 
 On the pads: LIVE 2's LOOP REC pad does what GLOBE does (tapped / held); LIVE 1's pad 14 opens LOOP EDIT.
