@@ -186,8 +186,8 @@ de A, en direct par-dessus les boucles, sans l'enregistrer (PRESETS le choisit p
 pour un arpège des touches tenues : UP, DOWN, UP/DOWN, RANDOM, OFF. Avec A sélectionnée, les effets de jeu, CLEAR
 et le Creative Engine agissent sur toutes les pistes (pas d'UNDO / REDO sur A : que du live) ; avec une piste sélectionnée, sur elle seule.
 SELECT + 5e pad coupe les quatre pistes (A continue) et quitte A ; SELECT + 6e pad = CLEAR. Une nouvelle longueur de
-LOOP pendant qu'une boucle tourne la redivise (même début, comme une boucle DJ) ; relâchée, la musique reprend tout
-de suite, en rythme.
+LOOP pendant qu'une boucle tourne la redivise (même début, comme une boucle DJ) ; relâchée, la musique reprend à la
+double-croche suivante, en rythme.
 
 ## Synchroniser la Roland T-8
 

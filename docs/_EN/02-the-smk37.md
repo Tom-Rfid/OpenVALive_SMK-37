@@ -180,7 +180,7 @@ Turn SELECT past track 4: the line **A** under the tracks turns mint. The keys t
 loops and not recorded (PRESETS picks it among the synth sounds). Tap **ARP** for an arpeggio of the keys held: UP,
 DOWN, UP/DOWN, RANDOM, OFF. With A selected, the perform effects, CLEAR and the Creative Engine act on every track (no
 UNDO / REDO on A: it is live only); with a track selected, on that track only. SELECT + 5th pad mutes the four tracks (A plays on) and lets A
-go; SELECT + 6th pad is CLEAR. A new LOOP length while one runs divides it (same start, as a DJ loop); let go, the music is back at once, in time.
+go; SELECT + 6th pad is CLEAR. A new LOOP length while one runs divides it (same start, as a DJ loop); let go, the music is back on the next 1/16, in time.
 
 ## Syncing the Roland T-8
 
