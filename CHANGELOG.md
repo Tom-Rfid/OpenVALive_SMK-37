@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 6 December 2026 — 0.2.10: Morph leaves the mutes alone, TEMPO keeps the header's right (branch motion)
+
+- MORPH (knob or wheel) no longer brings muted tracks back; a scene recall and XFADE still take the scene's mutes.
+- Turning the tempo: TEMPO on the left, MASTER, CPU, the transport and the BPM (bright, bold) stay on the right.
+
 ## 6 December 2026 — 0.2.9: UNMUTE ON BAR / LOOP (branch motion)
 
 - SEL + the 2nd black key: an unmute while playing waits for the next bar (BAR) or for the start of the track's own
