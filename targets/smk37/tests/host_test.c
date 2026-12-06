@@ -692,11 +692,22 @@ int main(void)
     uint8_t off[3] = {0x80, 60, 0};
     smk_app_midi_in(FM1_MIDI_USB, off, 3);
 
-    /* SAVE: the whole set in the flash, two copies, read back */
+    /* kept by itself: stopped, 3 s after the last change (not while it moves) */
+    run_ms(20000);                                      /* (what came before: kept by itself) */
     int writes = flash_writes;
+    ev(SMK_FADER, 0, 40);
+    run_ms(1000);
+    CHECK(flash_writes == writes, "not kept by itself while the set moves");
+    run_ms(4000);
+    CHECK(flash_writes > writes, "the live set kept by itself: stopped, 3 s after a change");
+    run_ms(20000);
+
+    /* SAVE: the whole set in the flash, two copies, read back */
+    writes = flash_writes;
     tap(SMK_BUTTON, SMK_B_SAVE);
     run_ms(1200);
     CHECK(flash_writes == writes, "SAVE (PARA) tapped alone writes nothing");
+    ev(SMK_FADER, 0, 90);                               /* (something to save) */
     ev(SMK_BUTTON, SMK_B_SAVE, 1);                      /* SAVE + C#4 (SAVE ALL), SAVE let go first */
     ev(SMK_KEY, 13, 100);
     ev(SMK_BUTTON, SMK_B_SAVE, 0);
