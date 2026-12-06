@@ -1,4 +1,6 @@
 [
-  {"title": "OpenVALive 0.1.2 (Elite)", "fwsc": "openvalive-smk37-elite-0.1.2.fwsc", "build_id": "openvalive-smk37-elite-0.1.2.build_id"},
-  {"title": "OpenVALive 0.1.2 (Pro)", "fwsc": "openvalive-smk37-pro-0.1.2.fwsc", "build_id": "openvalive-smk37-pro-0.1.2.build_id"}
+  {"title": "OpenVALive 0.3.0 (Elite)", "fwsc": "openvalive-smk37-elite-0.3.0.fwsc", "build_id": "openvalive-smk37-elite-0.3.0.build_id"},
+  {"title": "OpenVALive 0.3.0 (Pro)", "fwsc": "openvalive-smk37-pro-0.3.0.fwsc", "build_id": "openvalive-smk37-pro-0.3.0.build_id"},
+  {"title": "OpenVALive Kids 0.3.0 (Elite)", "fwsc": "openvalive-smk37-elite-kids-0.3.0.fwsc", "build_id": "openvalive-smk37-elite-kids-0.3.0.build_id"},
+  {"title": "OpenVALive Kids 0.3.0 (Pro)", "fwsc": "openvalive-smk37-pro-kids-0.3.0.fwsc", "build_id": "openvalive-smk37-pro-kids-0.3.0.build_id"}
 ]
