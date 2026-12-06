@@ -5,7 +5,9 @@
 
 # v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
 
-The live release: what the 0.2.x previews of the motion branch brought, tried on the keyboards.
+## 7 December 2026 — 0.3.0: the live release
+
+What the 0.2.x previews of the motion branch brought, tried on the keyboards.
 
 - **Recording**: LOOP REC from bar line to bar line (GLOBE tapped, 1 to 12 bars, examples in the guide), GRAB (GLOBE
   held: the phrase just played becomes the loop), PUNCH (REC held + keys), overdub (REC tapped). The first loop sets
