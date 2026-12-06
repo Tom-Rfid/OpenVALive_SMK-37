@@ -3,6 +3,15 @@
 
 # Next (dev)
 
+## 6 December 2026 — 0.2.6: a loop's "1" at the left, QUANT for slides, perform loops (branch motion, CORE 7f1482a)
+
+- A LOOP REC take or a GRAB started on any bar: its first bar is the loop's start, at the left of the track line (the
+  notes at the left showed nowhere when the loop came round). While a take records, the old notes dim and the take's
+  notes show bright where they are played. LOOP EDIT's playhead from the loop's "1".
+- QUANT: a slide across the keys keeps its rhythm, a fast double stays two notes, no same-pitch overlap.
+- Perform loops divide the running loop again (same start) and let go on the next 1/16; a muted track comes back
+  with its loop.
+
 ## 5 December 2026 — DELAY SYNC, master reverb, unmutes on the bar (branch motion, CORE 03dac69)
 
 - OPTION CONTROL: DELAY TIME SYNC / FREE, REVERB (OFF..100 %), REVERB SIZE (ROOM / HALL); a track unmuted while
