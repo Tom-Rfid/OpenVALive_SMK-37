@@ -28,20 +28,21 @@ Tenir un bouton de couche montre ses touches. Le SMK-37 a 37 touches depuis Do :
 
 ### Pistes — NOTE REPEAT tenu
 
-Les mutes agissent tout de suite ; le reste est validé au relâché (lâcher NOTE REPEAT en premier).
+Les mutes et MO agissent tout de suite ; le reste est validé au relâché (lâcher NOTE REPEAT en premier). Une piste rétablie en lecture clignote vite jusqu'à son retour.
 
 ![Pistes](../img/keys-sel.png)
 
 | Touche | Fonction |
 |---|---|
-| **M1–M4** | Mute / unmute des pistes 1 à 4 |
+| **M U T E** | Mute / unmute des pistes 1 à 4 |
+| **MO** | MUTE OTHERS : la piste choisie seule ; encore : les mutes comme avant |
 | **AV** | Blanche 6 : A VOL, les niveaux ramenés ensemble |
-| **CKI** | CLOCK IN : suit l’horloge MIDI externe |
-| **CKO** | CLOCK OUT : envoie l’horloge MIDI |
+| **RO< RO>** | Rotate : les notes de la boucle décalées à gauche / à droite |
+| **REV** | Reverse : la boucle à l’envers |
 | **E3–E5** (jaune) | Euclide 3, 4, 5 coups |
 | **E6–E8** | Euclide 6, 7, 8 coups |
-| **MID** | Mode FULL MIDI (contrôleur) |
 | **MA** | Noire 1 : MUTE ALL, les quatre pistes |
+| **BAR / LP** | Noire 2 : UNMUTE ON, une piste rétablie revient à la mesure suivante (BAR) ou au début de sa boucle (LP) |
 | **LE** (bleu) | Noire 3 : LOOP EDIT, tout de suite (violet) |
 | **CLR** (rouge) | Noire 4 : CLEAR TRACK, efface la piste sélectionnée |
 
@@ -70,18 +71,18 @@ Par groupes : le temps (boucles, slicer, delay), les filtres, le son (drive, cru
 
 ### Scènes — BT tenu
 
-Validé au relâché. Rappel à la mesure suivante en lecture.
+Validé au relâché. Rappel à la mesure suivante en lecture (coupé ou en fondu : XFADE). Une scène garde le son et les mutes des pistes, pas les boucles ; une scène vide : EMPTY en rouge.
 
 ![Scènes](../img/keys-glo.png)
 
 | Touche | Fonction |
 |---|---|
-| **SC1–SC8** | Rappeler la scène 1 à 8 |
-| **SV1–SV8** (jaune) | Mémoriser la scène 1 à 8 |
+| **LOAD 1–8** | Rappeler la scène 1 à 8 |
+| **SAVE 1–8** (jaune) | Mémoriser la scène 1 à 8 |
 
 ### Creative — ARP tenu
 
-Validé au relâché (lâcher ARP en premier).
+Validé au relâché (lâcher ARP en premier). ARP tenu + K1..K4 (encodeurs 3–6), la boucle en lecture : MOTION REC.
 
 ![Creative](../img/keys-arp.png)
 
@@ -91,8 +92,6 @@ Validé au relâché (lâcher ARP en premier).
 | **HUM** | Humanize |
 | **FIL** | Fill |
 | **SMP** | Simplify |
-| **RO< RO>** | Rotate à gauche / à droite |
-| **REV** | Reverse |
 | **T-1** (rouge) | Transposer −1 |
 | **T+1** (vert) | Transposer +1 |
 | **EXP** | Expand |
@@ -101,13 +100,11 @@ Validé au relâché (lâcher ARP en premier).
 | **RAT** | Ratchet |
 | **O-** (rouge) | Octave − |
 | **O+** (vert) | Octave + |
-| **MCL** (rouge, 1re touche noire) | MOTION CLEAR : la piste de mouvement de la piste s'arrête |
-
-ARP tenu + **K1** (encodeur 3) : la FORCE des gestes (VEL, 0–100 %) ; ARP tenu + **K2** (encodeur 4), la boucle en lecture : MOTION REC.
+| **MCL** (rouge) | Noire 1 : MOTION CLEAR, tout de suite |
 
 ### Home — PATCH tenu
 
-Validé au relâché. Les écrans de réglage sont en bleu.
+Validé au relâché. Les écrans de réglage sont en bleu ; à droite les réglages rapides (allumés quand ils sont actifs).
 
 ![Home](../img/keys-home.png)
 
@@ -119,31 +116,37 @@ Validé au relâché. Les écrans de réglage sont en bleu.
 | **OPT** | Blanche 7 : OPTION CONTROL |
 | **SND** | Blanche 8 : SOUNDS |
 | **LE** | Noire 4 : LOOP EDIT |
+| **CKI** | Blanche 12 : CLOCK IN, suit l’horloge MIDI externe |
+| **CKO** | Blanche 13 : CLOCK OUT, envoie l’horloge MIDI |
+| **MID** | Blanche 14 : mode FULL MIDI (contrôleur) |
+| **ORG / GM** | Blanches 15 / 16 : touches batterie ORIGINAL / GM, gardées tout de suite |
 
 ### FX — FX tenu
 
-Validé au relâché.
+Les pages tout de suite (dans leur couleur, celle affichée allumée) ; RST et PAN validés au relâché. FX tapé : la page suivante.
 
 ![FX](../img/keys-fx.png)
 
 | Touche | Fonction |
 |---|---|
-| **RST** (rouge) | Remise à zéro de la ligne |
-| **ORG** | Blanche 6 : carte batterie ORIGINAL |
-| **GM** | Blanche 7 : carte batterie GM |
-| **PAN** | Blanche 14 : la molette fait le pan (SMK-37 seulement) |
+| **SND MOO LIV** | Pages SOUND, MOOD, LIVE |
+| **SET USR** | Pages SETUP, USER |
+| **EQ** (orange) | Page EQ (DRUM EQ sur une piste de batterie) |
+| **DST** (vert) | Page DIST (pistes synthé et A) |
+| **PAN** | Noire 1 : la molette fait le pan (SMK-37 seulement) |
+| **RST** (rouge) | Noire 3 : FX RESET, la ligne telle que faite (effets coupés, rétablie, octave 0) |
 
 ### Save — PARA tenu
 
-Validé au relâché. SAVE seul ne sauve rien ; ALL clignote quand il y a quelque chose à sauver.
+Validé au relâché. Titre « T1 SAVE SOUND » (la piste choisie). Le live set s’enregistre aussi tout seul à l’arrêt ; ALL clignote quand il y a quelque chose à sauver.
 
 ![Save](../img/keys-save.png)
 
 | Touche | Fonction |
 |---|---|
-| **U1–U8** | Charger le son USER 1 à 8 |
-| **SU1–SU8** | Sauver le son de la piste en USER 1 à 8 |
-| **ALL** | Noire 6 (entre U8 et SU1) : SAVE ALL, tout le live set |
+| **LOAD 1–8** | Charger le son USER 1 à 8 sur la piste |
+| **SAVE 1–8** (jaune) | Sauver le son de la piste en USER 1 à 8 |
+| **ALL** | Noire 6 (entre LOAD 8 et SAVE 1) : SAVE ALL, tout le live set tout de suite |
 
 ### Rec — REC tenu
 

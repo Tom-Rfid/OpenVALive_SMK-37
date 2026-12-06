@@ -4,9 +4,9 @@ OpenVALive runs on the **M-VAVE SMK-37 Elite and Pro** keyboards: the same app a
 CAPTURE, scenes, Morph, macros, perform effects, Creative Engine), with what the SMK-37 adds: 37 keys, 16
 pressure-sensitive RGB pads, 4 faders, the wheels, a pedal, a MASTER encoder and a **MIDI OUT jack**.
 
-**Status (17 November 2026)**: CI builds the firmware for the Elite and the Pro. The app is tested on a computer
-with a fake SDK and a fake panel (47 checks: keys, pads, faders, wheels, pedal, buttons, MIDI, saving). **Nothing
-has run on a real SMK-37 yet**: the first test is on the owner's Elite, with the test plan below.
+**Status (7 December 2026, 0.3.0)**: played live on the owner's Elite since 0.1; CI builds the Elite and the Pro and
+tests the app on a computer with a fake SDK and a fake panel (145 checks). Recording loops step by step, with diagrams
+and examples: [06 — Recording live](06-recording-live.md).
 
 ## Before installing
 
@@ -94,7 +94,9 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 | **4 faders** | the levels of tracks 1 to 4 (100 % at 4/5 of the travel) |
 | **FADER BANK** | goes round three banks: **levels** → **macros** ENERGY, SPACE, TENSION, DENSITY (LED lit) → **USER**, what MAP CONTROL gives them (LED blinking) |
 | **HOME** + white key 8 (C4), HOME let go first | **SOUNDS**: which sounds PRESET offers. The screen stays open with HOME let go (both hands free). One line a family F1–F9: the whole line red = family hidden, “F2” blue = partly, green = all offered; a square a sound; on the chosen line, the chosen sound's name (and under the title its place “3/5”, its family and ON / HIDDEN). Each family's name takes its colour. SELECT the line, PRESET the sound, SEL offered (green) / hidden (red), OCT− / OCT+ the whole family hidden / offered. Last line **→ NEXT PAGE** (the help says "<- PRESET ->"): PRESET or OCT goes on to **MAP CONTROL** (OCT−: **OPTION CONTROL**), which have the same last line; a list longer than the screen has a scroll bar on the right. Any menu button (HOME, FX, ARP, SEQ, GLO, SAVE) closes and saves. A hidden sound still plays where it is; PRESET and the family jumps skip it |
-| **FX** + white key 14, FX let go first | the pitch wheel: **BEND** ↔ **PAN** (kept). In PAN, the wheel moves the selected track left (up) and right (down), back to the centre at rest |
+| **FX** + white keys 1–7 | the knob pages at once (SOUND, MOOD, LIVE, SETUP, USER, EQ / DRUM EQ, DIST, in their colours) |
+| **FX** + the 3rd black key (F#3), FX let go first | **FX RESET**: the line as made (effects off, unmuted, octave 0) |
+| **FX** + the 1st black key (C#3), FX let go first | the pitch wheel: **BEND** ↔ **PAN** (kept). In PAN, the wheel moves the selected track left (up) and right (down), back to the centre at rest |
 | **key velocity** | curved: soft playing gets more of the range (half linear, half square root) |
 | **pitch wheel** | by default ±2 semitones on the selected track (at rest: none); set in MAP CONTROL |
 | **mod wheel** | by default **MORPH** between the last two recalled scenes (otherwise aftertouch); settable |
@@ -137,7 +139,7 @@ bright = running, medium = latched. GLO: stored scenes in blue, the last one lig
 muted). ARP: purple. SAVE: kept sounds in amber. DRUMS: red, a pad lights while hit. CLIPS: by the sound (red drums,
 green acid, pink USER, blue the others), bright while playing, blinking red while taking. MIDI: white.
 
-## Recording: three gestures
+## Recording: four gestures (step by step: [06](06-recording-live.md))
 
 Everything records while the transport plays (stopped: "PLAY FIRST"), on the selected track, always from bar line
 to bar line. Each take is one undo step: ENV undoes it, LFO puts it back.
@@ -195,7 +197,7 @@ go; SELECT + 6th pad is CLEAR. A new LOOP length while one runs divides it (same
 
 1. A **type A TRS-MIDI** cable from the SMK-37's MIDI OUT to the T-8's MIDI in (the T-8 is type A).
 2. On the T-8: *MIDI Clock Sync* to **AUTO** (or **MIDI**).
-3. On the SMK-37: **SELECT + 9th pad** (or SELECT + 9th white key, D4): CLOCK OUT on.
+3. On the SMK-37: **PATCH (HOME) + the 13th white key** (A4), PATCH let go first: CLOCK OUT on.
 4. PLAY: the T-8 starts with OpenVALive, at the same tempo; STOP stops it.
 
 Track 2's notes go out on channel 2: the T-8's bass plays them if it listens there.

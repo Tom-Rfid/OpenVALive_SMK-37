@@ -28,20 +28,21 @@ Holding a layer button shows its keys. The SMK-37 has 37 keys from C: the functi
 
 ### Tracks — NOTE REPEAT held
 
-The mutes act at once; the rest is valid on release (let NOTE REPEAT go first).
+The mutes and MO act at once; the rest is valid on release (let NOTE REPEAT go first). A track unmuted while playing blinks fast until it comes back.
 
 ![Tracks](../img/keys-sel.png)
 
 | Key | Function |
 |---|---|
-| **M1–M4** | Mute / unmute tracks 1 to 4 |
+| **M U T E** | Mute / unmute tracks 1 to 4 |
+| **MO** | MUTE OTHERS: the selected track alone; again: the mutes as they were |
 | **AV** | White key 6: A VOL, the levels brought together |
-| **CKI** | CLOCK IN: follows the external MIDI clock |
-| **CKO** | CLOCK OUT: sends the MIDI clock |
+| **RO< RO>** | Rotate: the loop's notes moved left / right |
+| **REV** | Reverse: the loop backwards |
 | **E3–E5** (yellow) | Euclid 3, 4, 5 hits |
 | **E6–E8** | Euclid 6, 7, 8 hits |
-| **MID** | FULL MIDI mode (controller) |
 | **MA** | Black key 1: MUTE ALL, the four tracks |
+| **BAR / LP** | Black key 2: UNMUTE ON, a track unmuted comes back on the next bar (BAR) or at its loop's start (LP) |
 | **LE** (blue) | Black key 3: LOOP EDIT, at once (violet) |
 | **CLR** (red) | Black key 4: CLEAR TRACK, the selected track wiped |
 
@@ -70,18 +71,18 @@ In groups: time (loops, slicer, delay), the filters, the sound (drive, crush), t
 
 ### Scenes — BT held
 
-Valid on release. Recalled on the next bar while playing.
+Valid on release. Recalled on the next bar while playing (a cut or a cross-fade: XFADE). A scene keeps the tracks' sounds and mutes, not the loops; an empty one says EMPTY in red.
 
 ![Scenes](../img/keys-glo.png)
 
 | Key | Function |
 |---|---|
-| **SC1–SC8** | Recall scene 1 to 8 |
-| **SV1–SV8** (yellow) | Store scene 1 to 8 |
+| **LOAD 1–8** | Recall scene 1 to 8 |
+| **SAVE 1–8** (yellow) | Store scene 1 to 8 |
 
 ### Creative — ARP held
 
-Valid on release (let ARP go first).
+Valid on release (let ARP go first). ARP held + K1..K4 (encoders 3–6), the loop playing: MOTION REC.
 
 ![Creative](../img/keys-arp.png)
 
@@ -91,8 +92,6 @@ Valid on release (let ARP go first).
 | **HUM** | Humanize |
 | **FIL** | Fill |
 | **SMP** | Simplify |
-| **RO< RO>** | Rotate left / right |
-| **REV** | Reverse |
 | **T-1** (red) | Transpose −1 |
 | **T+1** (green) | Transpose +1 |
 | **EXP** | Expand |
@@ -101,13 +100,11 @@ Valid on release (let ARP go first).
 | **RAT** | Ratchet |
 | **O-** (red) | Octave − |
 | **O+** (green) | Octave + |
-| **MCL** (red, 1st black key) | MOTION CLEAR: the track's motion lane off |
-
-ARP held + **K1** (encoder 3): the gestures' FORCE (VEL, 0–100 %); ARP held + **K2** (encoder 4), the loop playing: MOTION REC.
+| **MCL** (red) | Black key 1: MOTION CLEAR, at once |
 
 ### Home — PATCH held
 
-Valid on release. The set-up screens are blue.
+Valid on release. The set-up screens are blue; on the right the quick settings (lit when on).
 
 ![Home](../img/keys-home.png)
 
@@ -119,31 +116,37 @@ Valid on release. The set-up screens are blue.
 | **OPT** | White key 7: OPTION CONTROL |
 | **SND** | White key 8: SOUNDS |
 | **LE** | Black key 4: LOOP EDIT |
+| **CKI** | White key 12: CLOCK IN, follows the external MIDI clock |
+| **CKO** | White key 13: CLOCK OUT, sends the MIDI clock |
+| **MID** | White key 14: FULL MIDI mode (controller) |
+| **ORG / GM** | White keys 15 / 16: drum keys ORIGINAL / GM, kept at once |
 
 ### FX — FX held
 
-Valid on release.
+The pages at once (in their colours, the one shown lit); RST and PAN valid on release. FX tapped: the next page.
 
 ![FX](../img/keys-fx.png)
 
 | Key | Function |
 |---|---|
-| **RST** (red) | The line reset |
-| **ORG** | White key 6: drum keys ORIGINAL |
-| **GM** | White key 7: drum keys GM |
-| **PAN** | White key 14: the wheel pans (SMK-37 only) |
+| **SND MOO LIV** | Pages SOUND, MOOD, LIVE |
+| **SET USR** | Pages SETUP, USER |
+| **EQ** (orange) | Page EQ (DRUM EQ on a drum track) |
+| **DST** (green) | Page DIST (synth lines and A) |
+| **PAN** | Black key 1: the wheel pans (SMK-37 only) |
+| **RST** (red) | Black key 3: FX RESET, the line as made (effects off, unmuted, octave 0) |
 
 ### Save — PARA held
 
-Valid on release. SAVE alone saves nothing; ALL blinks when something is to be saved.
+Valid on release. Title "T1 SAVE SOUND" (the selected track). The live set also saves itself when stopped; ALL blinks when something is to be saved.
 
 ![Save](../img/keys-save.png)
 
 | Key | Function |
 |---|---|
-| **U1–U8** | Load USER sound 1 to 8 |
-| **SU1–SU8** | Store the track’s sound as USER 1 to 8 |
-| **ALL** | Black key 6 (between U8 and SU1): SAVE ALL, the whole live set |
+| **LOAD 1–8** | Load USER sound 1 to 8 on the track |
+| **SAVE 1–8** (yellow) | Store the track's sound as USER 1 to 8 |
+| **ALL** | Black key 6 (between LOAD 8 and SAVE 1): SAVE ALL, the whole live set at once |
 
 ### Rec — REC held
 

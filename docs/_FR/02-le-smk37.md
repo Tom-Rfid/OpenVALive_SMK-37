@@ -4,10 +4,9 @@ OpenVALive tourne sur les claviers **M-VAVE SMK-37 Elite et Pro** : la même app
 CAPTURE, scènes, Morph, macros, effets de jeu, Creative Engine), avec ce que le SMK-37 a en plus : 37 touches, 16
 pads RVB sensibles à la pression, 4 faders, les molettes, une pédale, un encodeur MASTER et une **prise MIDI OUT**.
 
-**État (17 novembre 2026)** : le firmware est compilé par la CI pour l'Elite et le Pro. L'appli est testée sur
-l'ordinateur avec un faux SDK et un faux panneau (47 vérifications : touches, pads, faders, molettes, pédale,
-boutons, MIDI, sauvegarde). **Rien n'a encore tourné sur un vrai SMK-37** : le premier essai est sur l'Elite du
-propriétaire, avec le plan de test plus bas.
+**État (7 décembre 2026, 0.3.0)** : joué en live sur l'Elite du propriétaire depuis la 0.1 ; la CI compile l'Elite et
+le Pro et teste l'appli sur l'ordinateur avec un faux SDK et un faux panneau (145 vérifications). Enregistrer des
+boucles pas à pas, avec schémas et exemples : [06 — Enregistrer en live](06-enregistrer-en-live.md).
 
 ## Avant d'installer
 
@@ -97,7 +96,9 @@ Si plus rien ne répond, l'atelier web de M-VAVE sait réinstaller un firmware d
 | **4 faders** | volume des pistes 1 à 4 (100 % aux 4/5 de la course) |
 | **FADER BANK** | fait tourner trois banques : **volumes** → **macros** ENERGY, SPACE, TENSION, DENSITY (voyant allumé) → **USER**, ce que MAP CONTROL leur donne (voyant qui clignote) |
 | **HOME** + touche blanche 8 (Do4), HOME relâché d'abord | **SOUNDS** : les sons que PRESET propose. L'écran reste ouvert HOME relâché (les deux mains libres). Une ligne par famille F1–F9 : toute la ligne rouge = famille masquée, « F2 » en bleu = en partie, en vert = tout proposé ; un carré par son ; sur la ligne choisie, le nom du son choisi (et sous le titre sa position « 3/5 », sa famille et ON / HIDDEN). Le nom de chaque famille prend sa couleur. SELECT la ligne, PRESET le son, SEL proposé (vert) / masqué (rouge), OCT− / OCT+ toute la famille masquée / proposée. Dernière ligne **→ NEXT PAGE** (l'aide dit « <- PRESET -> ») : PRESET ou OCT passe à **MAP CONTROL** (OCT− : **OPTION CONTROL**), qui ont la même dernière ligne ; une liste plus longue que l'écran a une barre de défilement à droite. N'importe quel bouton de menu (HOME, FX, ARP, SEQ, GLO, SAVE) ferme et enregistre. Un son masqué continue de jouer là où il est ; PRESET et les sauts de famille le sautent |
-| **FX** + touche blanche 14, FX relâché d'abord | la molette de pitch : **BEND** ↔ **PAN** (gardé). En PAN, la molette envoie la piste choisie à gauche (vers le haut) ou à droite (vers le bas), au centre au repos |
+| **FX** + touches blanches 1–7 | les pages de boutons tout de suite (SOUND, MOOD, LIVE, SETUP, USER, EQ / DRUM EQ, DIST, dans leur couleur) |
+| **FX** + la 3e touche noire (Fa#3), FX relâché d'abord | **FX RESET** : la ligne telle que faite (effets coupés, réactivée, octave 0) |
+| **FX** + la 1re touche noire (Do#3), FX relâché d'abord | la molette de pitch : **BEND** ↔ **PAN** (gardé). En PAN, la molette envoie la piste choisie à gauche (vers le haut) ou à droite (vers le bas), au centre au repos |
 | **vélocité des touches** | courbée : le jeu doux a plus de nuances (moitié linéaire, moitié racine carrée) |
 | **molette de pitch** | par défaut ±2 demi-tons sur la piste sélectionnée (au repos : rien) ; réglable dans MAP CONTROL |
 | **molette de modulation** | par défaut **MORPH** entre les deux dernières scènes rappelées (sinon aftertouch) ; réglable |
@@ -142,7 +143,7 @@ claire. SELECT : pistes en vert (rouge = coupée). ARP : violet. SAVE : sons gar
 frappe. CLIPS : selon le son (rouge batterie, vert acid, rose USER, bleu les autres), vif en lecture, rouge qui clignote
 pendant la prise. MIDI : blanc.
 
-## Enregistrer : trois gestes
+## Enregistrer : quatre gestes (pas à pas : [06](06-enregistrer-en-live.md))
 
 Tout s'enregistre pendant la lecture (à l'arrêt : « PLAY FIRST »), sur la piste choisie, toujours de barre de mesure
 à barre de mesure. Chaque prise est un pas d'annulation : ENV l'annule, LFO la remet.
@@ -203,7 +204,7 @@ double-croche suivante, en rythme.
 
 1. Câble **TRS-MIDI type A** de la prise MIDI OUT du SMK-37 à l'entrée MIDI de la T-8 (la T-8 est en type A).
 2. Sur la T-8 : *MIDI Clock Sync* en **AUTO** (ou **MIDI**).
-3. Sur le SMK-37 : **SELECT + 9e pad** (ou SELECT + 9e touche blanche, Ré4) : CLOCK OUT allumé.
+3. Sur le SMK-37 : **PATCH (HOME) + la 13e touche blanche** (La4), PATCH relâché d'abord : CLOCK OUT allumé.
 4. PLAY : la T-8 démarre avec OpenVALive, au même tempo ; STOP l'arrête.
 
 Les notes de la piste 2 sortent sur le canal 2 : la basse de la T-8 les joue si elle écoute ce canal.

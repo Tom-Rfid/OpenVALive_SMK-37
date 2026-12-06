@@ -14,7 +14,19 @@ a Roland T-8 (clock and notes). Built without M-VAVE's Bluetooth stack: room for
 > [le SMK-37](docs/_FR/02-le-smk37.md) ; les repères d'un coup d'œil (clavier à l'écran, aide, menus) :
 > [22 — Repères](docs/_FR/22-reperes-ecran-et-menus.md).
 
-**Status:** runs on an SMK-37 Elite (first tests, November 2026); host-tested; the Pro builds but is untested.
+**Status (0.3.0):** played live on an SMK-37 Elite; host-tested (145 checks); the Pro builds but is untested.
+Install from the browser: **[the web installer](https://tom-rfid.github.io/OpenVALive_SMK-37/install/)**.
+
+## New in 0.3
+
+- **Record live, bar line to bar line**: LOOP REC (GLOBE tapped twice), GRAB (GLOBE held: keep what you just played),
+  PUNCH (REC held), overdub (REC tapped). Step by step with diagrams and examples:
+  **[06 — Recording live](docs/_EN/06-recording-live.md)** · 🇫🇷 **[06 — Enregistrer en live](docs/_FR/06-enregistrer-en-live.md)**
+- **Motion lanes**: ARP or REC held + K3..K6 records a knob's movement, four lanes a track.
+- **FX + keys 1–7** jump straight to a knob page; **NOTE REPEAT** (SEL) has MUTE OTHERS and UNMUTE ON BAR / LOOP;
+  **PATCH** (HOME) the quick settings (MIDI clock, FULL MIDI, drum keys).
+- DELAY SYNC, a master REVERB, the live set saved by itself when stopped.
+- **Kids edition** (its own logo, sounds and volume ceiling): the release `v0.3.0-kids`, next to each release.
 
 ## At a glance
 
