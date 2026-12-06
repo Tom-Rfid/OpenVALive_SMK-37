@@ -104,7 +104,7 @@ jobs:
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION" --notes-file notes.md
           printf '%s\n' "**OpenVALive SMK-37 $VERSION, Kids edition**: the same firmware with its own logo, sounds (Christmas, toys, animals) and a volume ceiling. Elite: \`OpenVALive-SMK37-Elite-Kids-$VERSION.zip\`, Pro: \`OpenVALive-SMK37-Pro-Kids-$VERSION.zip\` (Windows: FLASH-SMK37.bat), or the browser installer (choose a Kids package): https://tom-rfid.github.io/OpenVALive_SMK-37/install/" "" \
             "**The normal edition**: [v$VERSION]($R/v$VERSION). GPL-3.0 with smk37_open's linking exception; source: this tag. The synth: OpenVALive CORE $CORE." > notes-kids.md
-          gh release create "v$VERSION-kids" kids/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION Kids" --notes-file notes-kids.md
+          gh release create "v$VERSION-kids" kids/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION Kids" --notes-file notes-kids.md --latest=false   # (the normal edition stays "Latest")
 
       - name: Rolling pre-release (Actions > build > Run workflow, "release" not ticked)
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.release }}
