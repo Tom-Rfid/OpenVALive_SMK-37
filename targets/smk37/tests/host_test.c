@@ -683,12 +683,12 @@ int main(void)
     ev(SMK_BUTTON, SMK_B_ENV, 0);
     ev(SMK_BUTTON, SMK_B_SHIFT, 0);
 
-    /* the MIDI OUT jack: clock and start for a drum machine (SELECT + white key 9 = CLOCK OUT, SELECT let go first) */
+    /* the MIDI OUT jack: clock and start for a drum machine (HOME + white key 13 = CLOCK OUT, HOME let go first) */
     if (!live.send_clock) {
-        ev(SMK_BUTTON, SMK_B_SELECT, 1);
-        ev(SMK_KEY, 14, 100);                           /* 9th white key from C3: D4 */
-        ev(SMK_BUTTON, SMK_B_SELECT, 0);                /* (valid on release: SELECT let go first) */
-        ev(SMK_KEY, 14, 0);
+        ev(SMK_BUTTON, SMK_B_HOME, 1);
+        ev(SMK_KEY, 21, 100);                           /* 13th white key from C3: A4 */
+        ev(SMK_BUTTON, SMK_B_HOME, 0);                  /* (valid on release: HOME let go first) */
+        ev(SMK_KEY, 21, 0);
     }
     CHECK(live.send_clock, "clock out on");
     ev(SMK_BUTTON, SMK_B_PLAY, 1); ev(SMK_BUTTON, SMK_B_PLAY, 0);   /* stop */

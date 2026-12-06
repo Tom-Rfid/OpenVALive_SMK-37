@@ -3,6 +3,13 @@
 
 # Next (dev)
 
+## 6 December 2026 — 0.2.8: FX page shortcuts, SEL / ARP / HOME rearranged (branch motion)
+
+- FX + keys 1–7: the knob pages at once; FX RESET on the 3rd black key, PAN (SMK-37) on the 1st.
+- SEL: MO (MUTE OTHERS), ROTATE < / >, REVERSE, EUCLID on keys 11–16. ARP: the other creative gestures on keys 1–12.
+- HOME: CLOCK IN / OUT, FULL MIDI, DRUMS ORIGINAL / GM on the right.
+- An unmute waiting for its bar blinks fast (keys, screen keyboard, SMK-37 pads).
+
 ## 6 December 2026 — 0.2.7: the live set kept by itself, clearer layer names (branch motion, CORE e33dd5b)
 
 - The live set is saved by itself: stopped, 3 s after the last change (SAVE ALL still there; not after a SAFE START).

@@ -843,8 +843,11 @@ static void live2_pad(int i)
 static uint32_t dim(uint32_t rgb, uint32_t level);
 static uint32_t live2_colour(int i, int held)
 {
-    if (i <= L2_M4)                             /* the mutes: green playing (the selected one brighter), red out */
+    if (i <= L2_M4) {                           /* the mutes: green playing (the selected one brighter), red out */
+        if (live.track[i].unmute_bar)
+            return (plat_ms() / 125u) & 1u ? 0x400000 : 0x087008;   /* unmuted, waiting for the bar: fast blink */
         return live.track[i].mute ? 0x400000 : (i == mirror.track && !ui.on_a ? 0x20E020 : 0x087008);
+    }
     switch (i) {
     case L2_MUTE_ALL: {
         int all_out = 1;
@@ -1527,8 +1530,11 @@ static uint32_t pad_colour(uint32_t pad)
             return live.scene[i].valid ? (i == mirror.scene_last ? 0x60A0FF : 0x0828A0) : 0x020210;
         }
         uint32_t t = (uint32_t)i - SCENE_PADS;
-        if (t < TRACKS)
+        if (t < TRACKS) {
+            if (live.track[t].unmute_bar)
+                return (plat_ms() / 125u) & 1u ? 0x400000 : 0x08A008;   /* waiting for the bar: fast blink */
             return live.track[t].mute ? 0x400000 : (t == mirror.track && !ui.on_a ? 0x8060FF : 0x08A008);
+        }
         if (t == TRACKS) {                        /* MUTE ALL: fast red blink while every track is out */
             int all_out = 1;
             for (uint32_t k = 0; k < TRACKS; k++)
