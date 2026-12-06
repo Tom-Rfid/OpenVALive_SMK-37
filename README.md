@@ -5,7 +5,7 @@
 **A live-first open-source firmware for the M-VAVE SMK-37 Elite and Pro.**
 
 Four tracks with their own loops, CAPTURE (play freely, press once, it loops in time), LOOP EDIT, undo, scenes and
-Morph, hold-to-play effects and a Creative Engine — on a virtual analog synth (60 sounds) and five drum kits — with
+Morph, hold-to-play effects and a Creative Engine — on a virtual analog synth (74 sounds) and seven drum kits — with
 what the SMK-37 adds: 37 keys drawn on screen while a layer button is held, 16 pressure-sensitive RGB pads (CLIPS,
 DRUMS with rolls by pressure, PERFORM, SCENES, MIDI), 4 faders, the wheels, a pedal, 8 knobs and a **MIDI OUT jack** that drives
 a Roland T-8 (clock and notes). Built without M-VAVE's Bluetooth stack: room for the logo and more.

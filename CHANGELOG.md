@@ -3,7 +3,63 @@
 
 # Next (dev)
 
-# v0.2.0 — 4 December 2026 (OpenVALive CORE 0.4.0)
+# v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
+
+The live release: what the 0.2.x previews of the motion branch brought, tried on the keyboards.
+
+- **Recording**: LOOP REC from bar line to bar line (GLOBE tapped, 1 to 12 bars, examples in the guide), GRAB (GLOBE
+  held: the phrase just played becomes the loop), PUNCH (REC held + keys), overdub (REC tapped). The first loop sets
+  the empty tracks; a loop's "1" is at the left of its line wherever it was started; QUANT keeps slides and fast notes.
+- **Motion lanes**: ARP or REC held + K1..K4 records that knob's movement, four lanes a track (MOTION K1..K4 in OPTION
+  CONTROL).
+- **Layers rearranged**: FX + keys 1–7 go straight to the knob pages; SEL has MUTE OTHERS, ROTATE / REVERSE and
+  UNMUTE ON BAR / LOOP; ARP the creative gestures; HOME the quick settings (CLOCK, FULL MIDI, drum keys).
+- **Sound**: DELAY SYNC (note lengths at the tempo), a master REVERB (ROOM / HALL), Morph that leaves the mutes alone.
+- **Never lost**: the live set saves itself when stopped (SAVE ALL still there); an empty scene says so.
+- **Kids**: its own firmware (logo, sounds, MAX VOLUME), in the release v0.3.0-kids.
+
+## 6 December 2026 — 0.2.10: Morph leaves the mutes alone, TEMPO keeps the header's right
+
+- MORPH (knob or wheel) no longer brings muted tracks back; a scene recall and XFADE still take the scene's mutes.
+- Turning the tempo: TEMPO on the left, MASTER, CPU, the transport and the BPM (bright, bold) stay on the right.
+
+## 6 December 2026 — 0.2.9: UNMUTE ON BAR / LOOP
+
+- SEL + the 2nd black key: an unmute while playing waits for the next bar (BAR) or for the start of the track's own
+  loop (LP); kept with the settings. The waiting track's number and notes blink fast.
+
+## 6 December 2026 — 0.2.8: FX page shortcuts, SEL / ARP / HOME rearranged
+
+- FX + keys 1–7: the knob pages at once; FX RESET on the 3rd black key, PAN (SMK-37) on the 1st.
+- SEL: MO (MUTE OTHERS), ROTATE < / >, REVERSE, EUCLID on keys 11–16. ARP: the other creative gestures on keys 1–12.
+- HOME: CLOCK IN / OUT, FULL MIDI, DRUMS ORIGINAL / GM on the right.
+- An unmute waiting for its bar blinks fast (keys, screen keyboard, SMK-37 pads).
+
+## 6 December 2026 — 0.2.7: the live set kept by itself, clearer layer names (branch motion, CORE e33dd5b)
+
+- The live set is saved by itself: stopped, 3 s after the last change (SAVE ALL still there; not after a SAFE START).
+- GLO + an empty scene: "SCENE n EMPTY" in red, nothing done.
+- On-screen key names: MUTE across SEL's keys 1–4, LOAD / SAVE across the scenes' and USER sounds' keys; SAVE's
+  title "T1 SAVE SOUND"; let go to take it: an arrow up and a push button.
+
+## 6 December 2026 — 0.2.6: a loop's "1" at the left, QUANT for slides, perform loops (branch motion, CORE 7f1482a)
+
+- A LOOP REC take or a GRAB started on any bar: its first bar is the loop's start, at the left of the track line (the
+  notes at the left showed nowhere when the loop came round). While a take records, the old notes dim and the take's
+  notes show bright where they are played. LOOP EDIT's playhead from the loop's "1".
+- QUANT: a slide across the keys keeps its rhythm, a fast double stays two notes, no same-pitch overlap.
+- Perform loops divide the running loop again (same start) and let go on the next 1/16; a muted track comes back
+  with its loop.
+
+## 5 December 2026 — DELAY SYNC, master reverb, unmutes on the bar (branch motion, CORE 03dac69)
+
+- OPTION CONTROL: DELAY TIME SYNC / FREE, REVERB (OFF..100 %), REVERB SIZE (ROOM / HALL); a track unmuted while
+  playing comes back on the next bar. SMK-37: the delays 896 samples shorter for the reverb's RAM (longest 0.340 s).
+
+## 4 December 2026 — motion lanes v2 (branch motion, CORE 9f91b89)
+
+- ARP or REC held + K1..K4, the loop playing: that knob's motion lane (MOTION K1..K4 in OPTION CONTROL); the track's
+  line shows it (cyan playing, violet stopped). CREATIVE FORCE in OPTION CONTROL (was ARP + K1).
 
 ## 4 December 2026 — faders on the LEVEL knob's scale
 
@@ -37,6 +93,20 @@
 
 - EDIT (GLOBE on the SMK-37) tapped twice within 0.4 s: FREE LOOP, its own length in whole bars from the first note
   to EDIT (1 to 12), yellow on the line; the track's next reference. Held without a note: "HOLD = PUNCH" in orange.
+## 3 December 2026 — dev-kids: themes; va: CORE dev-kids 068aeaf
+
+- **A firmware per theme** (OpenVALive CORE `profiles/`): electro as before, and **kids** (`openvalive-smk37-<model>-kids-X.fwsc`, `OpenVALive-SMK37-<Model>-Kids-X.zip`):
+  its 54 sounds in 8 families (20 of its own, synthesised), its toy-block boot picture, MAX VOLUME 70 % and SCALE LOCK
+  PENTA at start. Built by `python3 targets/smk37/build.py --model elite --profile kids ...`; CI builds both.
+- OPTION CONTROL: **MAX VOLUME** (the MASTER's ceiling) and **SCALE LOCK** (OFF / MAJOR / MINOR / PENTA / PENTA MIN /
+  BLUES), for every theme. Doc 21 = CORE's doc 19.
+- Tests: the host test in the kids build too (electro settings on kids: its sounds and limits, the rest kept).
+
+## 3 December 2026 — dev-sons: dev merged in; va: CORE 54a25e3 (sounds.conf, fixed sound numbers, settings OLSI)
+
+- The sounds' numbers are fixed for good (drum kits from 96, USER from 112); settings "OLSI" read the OLSH of the
+  dev-sons previews and every older format. The host test checks an OLSH (sounds, hidden sounds, pad kit, USER origin,
+  QUANT, CLOCK). dev-sounds is dropped: its settings go back to the defaults.
 
 ## 3 December 2026 — install from the browser
 
@@ -70,6 +140,21 @@
   its grid line (60 % by default); triplets and pushed notes stay, a flam moves as one; AUTO (default) puts rolls on
   the 32nd or the 16th triplet. QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE are OPTION CONTROL rows, kept with the
   settings; SETUP's K3 and SEL's 7th white key (QNT) are free. Docs: the user guide's "Quantize" section, doc 21, 22.
+
+## 1 December 2026 — branch dev-sons (on dev-tribal, with evo)
+
+- CORE dev-sons: 13 new synth sounds (PWM PAD, SYNTH BASS, FAT MONO, FOREST BASS, AIRPORT PAD, BREATH, OB BRASS,
+  HARP, GLASS, DUNGEON, MUSIC BOX, ACID FOLD, LIVING PAD), kits DRUMS 606 and DRUMS PSY: 81 factory sounds; settings
+  OLSH (0.1.x's and dev-tribal's migrate); the level classes (CORE tools/levels, doc 23).
+- REC held on DRUMS pads: the seven kits on the top row; the host test follows. Docs 02, 22, README.
+
+## 1 December 2026 — branch evo (preview, not released): CORE evo
+
+- OpenVALive CORE evo: the **DIST** page, **motion lanes** (ARP held + encoder 4), the creative **FORCE** (ARP held +
+  encoder 3), CLOCK IN / OUT kept by SAVE ALL and the clock sent while stopped (CORE's CHANGELOG).
+- `APP_DELAY_LEN` 15968 (64 samples shorter: the delays 0.362 s): the SDK's heap 58188 B (CI build), the image
+  within 0x51000.
+- Docs: 02, 21, 22 (MCL, the DIST screen).
 
 # v0.1.2 — 27 November 2026
 

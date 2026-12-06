@@ -101,6 +101,9 @@ Validé au relâché (lâcher ARP en premier).
 | **RAT** | Ratchet |
 | **O-** (rouge) | Octave − |
 | **O+** (vert) | Octave + |
+| **MCL** (rouge, 1re touche noire) | MOTION CLEAR : la piste de mouvement de la piste s'arrête |
+
+ARP tenu + **K1** (encodeur 3) : la FORCE des gestes (VEL, 0–100 %) ; ARP tenu + **K2** (encodeur 4), la boucle en lecture : MOTION REC.
 
 ### Home — PATCH tenu
 
@@ -208,6 +211,14 @@ L’ordre des pages de boutons dans le tour de FX (et lesquelles en font partie)
 
 <p><img src="../img/screen-map-1.png" width="240" alt="MAP CONTROL"> <img src="../img/screen-map-2.png" width="240" alt="MAP CONTROL"></p>
 
+### DIST
+
+**Ouvrir :** FX, après EQ (une piste synthé ou A)
+
+La distorsion de la ligne, chaque piste la sienne : K1 MODE (TUBE doux, HARD écrêtage, FOLD wavefolder), K2 DRIVE, K3 CRUSH, K4 VOLUME. Avec DRIVE à 0, le mode ne change rien.
+
+<p><img src="../img/screen-dist.png" width="240" alt="DIST"></p>
+
 ### SOUND EDIT
 
 **Ouvrir :** SHIFT + SELECT
@@ -246,7 +257,7 @@ MODE tenu seul un instant : la carte des pads du mode à l’écran, à la place
 
 ### DRUMS
 
-Le kit propre aux pads, sortie canal MIDI 10. REC tenu : les 5 kits sur les 5 premiers pads, REC + pad le prend. Appuyer plus fort fait un roulement : 1/8, puis 1/16, puis 1/32, un cran tous les 1/4 s.
+Le kit propre aux pads, sortie canal MIDI 10. REC tenu : les 7 kits sur les 7 pads du haut, REC + pad le prend. Appuyer plus fort fait un roulement : 1/8, puis 1/16, puis 1/32, un cran tous les 1/4 s.
 
 ![DRUMS](../img/pads-drums.png)
 

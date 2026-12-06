@@ -110,6 +110,9 @@ static void run_ms(uint32_t ms)
     }
 }
 static void ev(unsigned kind, unsigned id, int value) { smk_input_event(kind, id, value); run_ms(20); }
+/* playing, an unmute waits for the next bar: run until every track is back (3 s at most) */
+static void settle_bar(void);
+
 static void tap(unsigned kind, unsigned id) { ev(kind, id, kind == SMK_BUTTON ? 1 : 100); ev(kind, id, 0); }
 
 static int midi_has(unsigned port, uint8_t status)
@@ -118,6 +121,20 @@ static int midi_has(unsigned port, uint8_t status)
         if (midi_sent[port][i] == status)
             return 1;
     return 0;
+}
+
+static void settle_bar(void)
+{
+    for (int i = 0; i < 150; i++) {
+        int waiting = 0;
+        for (int t = 0; t < TRACKS; t++) {
+            waiting |= live.track[t].unmute_bar;
+        }
+        if (!waiting) {
+            return;
+        }
+        run_ms(20);
+    }
 }
 
 int main(void)
@@ -295,7 +312,8 @@ int main(void)
     CHECK(live.track[0].mute, "SELECT + white key 1 mutes track 1");
     tap(SMK_KEY, 0);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
     CHECK(smk_screen_key(1) == KEY_MUTE_ALL && smk_screen_key(8) == KEY_SEL_CLEAR && smk_screen_key(0) == WHITE_KEY[0]
           && smk_screen_key(26) == WHITE_KEY[15] && smk_screen_key(28) == -1,
           "the screen keyboard: white keys 1-16 and the black keys stand for the FM-1's");
@@ -304,7 +322,8 @@ int main(void)
     CHECK(live.track[0].mute && live.track[3].mute, "SELECT + the first black key mutes all four");
     tap(SMK_KEY, 1);
     run_ms(50);
-    CHECK(!live.track[0].mute && !live.track[3].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute && !live.track[3].mute, "...and back (on the next bar)");
     ev(SMK_BUTTON, SMK_B_SELECT, 0);
 
     /* the screen keyboard of a few layers, with the keys' names (pictures for the docs, SMK_SHOTS=dir) */
@@ -347,7 +366,8 @@ int main(void)
     CHECK(live.track[0].mute, "LIVE 2: pad 1 mutes track 1 (the same mute as SELECT + key)");
     tap(SMK_PAD, 0);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
     {
         uint8_t was = cmap.target[MAP_MOD];
         tap(SMK_PAD, 11);                               /* MOD: what the mod wheel does, in turn */
@@ -446,13 +466,15 @@ int main(void)
     CHECK(live.track[0].mute, "the 2nd row's 2nd pad mutes track 1");
     tap(SMK_PAD, 9);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
     tap(SMK_PAD, 13);
     run_ms(50);
     CHECK(live.track[0].mute && live.track[2].mute, "the 13th playing pad mutes all four");
     tap(SMK_PAD, 13);
     run_ms(50);
-    CHECK(!live.track[0].mute, "...and back");
+    settle_bar();
+    CHECK(!live.track[0].mute, "...and back (on the next bar)");
 
     /* MODE (top right) tapped: MIDI, the pads' notes out on channel 16 only */
     tap(SMK_PAD, PAD_MODE);
@@ -539,7 +561,8 @@ int main(void)
     ev(SMK_PAD, PAD_REC, 100);
     ev(SMK_PAD, 2, 100);
     CHECK(set.pad_kit == 2, "REC + pad 3: the pads' kit is the 3rd, at once");
-    CHECK(pad_rgb[2] == 0xFF2000 && pad_rgb[0] == 0x300800 && pad_rgb[6] == 0, "REC held: the five kits on the pads");
+    CHECK(pad_rgb[2] == 0xFF2000 && pad_rgb[0] == 0x300800 && pad_rgb[6] == 0x300800 && pad_rgb[9] == 0x300800
+          && pad_rgb[10] == 0, "REC held: the nine kits on the pads");
     ev(SMK_PAD, PAD_REC, 0);
     ev(SMK_PAD, 2, 0);
 
@@ -660,12 +683,12 @@ int main(void)
     ev(SMK_BUTTON, SMK_B_ENV, 0);
     ev(SMK_BUTTON, SMK_B_SHIFT, 0);
 
-    /* the MIDI OUT jack: clock and start for a drum machine (SELECT + white key 9 = CLOCK OUT, SELECT let go first) */
+    /* the MIDI OUT jack: clock and start for a drum machine (HOME + white key 13 = CLOCK OUT, HOME let go first) */
     if (!live.send_clock) {
-        ev(SMK_BUTTON, SMK_B_SELECT, 1);
-        ev(SMK_KEY, 14, 100);                           /* 9th white key from C3: D4 */
-        ev(SMK_BUTTON, SMK_B_SELECT, 0);                /* (valid on release: SELECT let go first) */
-        ev(SMK_KEY, 14, 0);
+        ev(SMK_BUTTON, SMK_B_HOME, 1);
+        ev(SMK_KEY, 21, 100);                           /* 13th white key from C3: A4 */
+        ev(SMK_BUTTON, SMK_B_HOME, 0);                  /* (valid on release: HOME let go first) */
+        ev(SMK_KEY, 21, 0);
     }
     CHECK(live.send_clock, "clock out on");
     ev(SMK_BUTTON, SMK_B_PLAY, 1); ev(SMK_BUTTON, SMK_B_PLAY, 0);   /* stop */
@@ -724,6 +747,46 @@ int main(void)
     ev(SMK_KEY, 1, 0);
     run_ms(1200);
     CHECK(plat_store_load(OBJ_SETTINGS, &back, sizeof back) == (int)sizeof back, "a second save keeps a good copy");
+
+    /* dev-sons' settings ("OLSH": the sounds in a row, kits from 74, USER from 81) read as OLSI's fixed numbers */
+    static settings_vh_t vh;
+    ols_zero(&vh, sizeof vh);
+    vh.magic = SET_MAGIC_VH;
+    vh.preset[0] = 3;                                   /* a synth sound: stays */
+    vh.preset[1] = 74;                                  /* DRUMS 808 -> 192 */
+    vh.preset[2] = 80;                                  /* DRUMS PSY (7th kit) -> 198 */
+    vh.preset[3] = 81;                                  /* USER 1 -> 208 */
+    vh.live_sound = 88;                                 /* USER 8 -> 215 */
+    vh.drum_gs = 2;
+    vh.hidden[75 >> 3] = (uint8_t)(1u << (75 & 7));     /* DRUMS 909 hidden -> 193 */
+    vh.hidden[0] = 1u << 3;                             /* synth sound 3 hidden: stays */
+    for (uint32_t b = 0; b < EQ_BANDS; b++) {
+        vh.eq[b] = 128u;
+    }
+    vh.pad_kit = 6;
+    for (int u = 0; u < OLS_USER_SOUNDS; u++) {
+        vh.user_from[u] = USER_FROM_NONE;
+    }
+    vh.user_from[0] = 79;                               /* DRUMS 606 -> 197 */
+    vh.quant = (uint8_t)(QUANT_SET | OLS_QUANT_AUTO | (7u << 2));
+    vh.clock = CLOCK_IN_BIT | CLOCK_OUT_BIT;
+    plat_store_save(OBJ_SETTINGS, &vh, sizeof vh);
+    settings_load();
+#if OLS_PROFILE_ID == 0
+    CHECK(set.magic == SET_MAGIC && set.preset[0] == 3 && set.preset[1] == 192 && set.preset[2] == 198
+          && set.preset[3] == 208 && set.live_sound == 215, "OLSH -> OLSI: kits from 192, USER from 208");
+    CHECK((set.hidden[193 >> 3] >> (193 & 7)) & 1u && (set.hidden[0] >> 3) & 1u && !((set.hidden[75 >> 3] >> (75 & 7)) & 1u),
+          "OLSH -> OLSI: the hidden sounds move with them");
+    CHECK(set.pad_kit == 6 && set.user_from[0] == 197 && set.quant == vh.quant && set.clock == vh.clock,
+          "OLSH -> OLSI: pad kit, USER origin, QUANT and CLOCK kept");
+#else
+    /* another theme (kids...): electro's settings start with this theme's sounds and limits; the rest is kept */
+    CHECK(set.magic == SET_MAGIC && set.theme == OLS_PROFILE_ID && set.preset[0] == DEFAULT_SOUND[0]
+          && set.live_sound == LIVE_DEFAULT_SOUND && set.pad_kit == PAD_KIT_DEFAULT, "electro's OLSH on a theme: its sounds at start");
+    CHECK(set.max_vol == OLS_PROFILE_MAX_VOL && set.scale == OLS_PROFILE_SCALE, "electro's OLSH on a theme: its MAX VOLUME and SCALE LOCK");
+    CHECK(set.user_from[0] == 197 && set.quant == vh.quant && set.clock == vh.clock,
+          "electro's OLSH on a theme: USER origin, QUANT and CLOCK kept");
+#endif
 
     /* the scanner lost events: everything up */
     ev(SMK_KEY, 10, 100);

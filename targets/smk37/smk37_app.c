@@ -29,10 +29,13 @@ static uint32_t smk_key_layer(uint32_t k);
 #define APP_KEY_LAYER(k) smk_key_layer(k)
 /* the keyboard drawn on the screen while a layer button is held: the 37 keys from C3 */
 static int32_t smk_screen_key(uint32_t i);
-#define APP_DELAY_LEN 16032u                    /* 352 samples (2.8 KB) off each delay for the SDK's heap, ~58 KB: the
+#define APP_DELAY_LEN 15008u                    /* 1376 samples (11 KB) off each delay for the SDK's heap, ~58 KB: the
                                                  * MIDI update reads the update loader with it (18-19 Nov's 58 KB and
                                                  * 20 Nov's 56300 did; 55788 and 56556 stop at its first block; the
-                                                 * keyboard keeps playing); 63980 stayed on the logo. Delays: 0.364 s */
+                                                 * keyboard keeps playing); 63980 stayed on the logo. Delays: 0.362 s
+                                                 * (64 samples fewer on evo: the DIST parameter and the motion lanes;
+                                                 * 64 more for the four motion lanes a track; 896 more for the master
+                                                 * reverb's 7 KB: the longest delay 0.340 s) */
 #define APP_SCREEN_KEYS 37u
 #define APP_SCREEN_FIRST 0u
 #define APP_SCREEN_KEY(i) smk_screen_key(i)
@@ -840,8 +843,11 @@ static void live2_pad(int i)
 static uint32_t dim(uint32_t rgb, uint32_t level);
 static uint32_t live2_colour(int i, int held)
 {
-    if (i <= L2_M4)                             /* the mutes: green playing (the selected one brighter), red out */
+    if (i <= L2_M4) {                           /* the mutes: green playing (the selected one brighter), red out */
+        if (live.track[i].unmute_bar)
+            return (plat_ms() / 125u) & 1u ? 0x400000 : 0x087008;   /* unmuted, waiting for the bar: fast blink */
         return live.track[i].mute ? 0x400000 : (i == mirror.track && !ui.on_a ? 0x20E020 : 0x087008);
+    }
     switch (i) {
     case L2_MUTE_ALL: {
         int all_out = 1;
@@ -1524,8 +1530,11 @@ static uint32_t pad_colour(uint32_t pad)
             return live.scene[i].valid ? (i == mirror.scene_last ? 0x60A0FF : 0x0828A0) : 0x020210;
         }
         uint32_t t = (uint32_t)i - SCENE_PADS;
-        if (t < TRACKS)
+        if (t < TRACKS) {
+            if (live.track[t].unmute_bar)
+                return (plat_ms() / 125u) & 1u ? 0x400000 : 0x08A008;   /* waiting for the bar: fast blink */
             return live.track[t].mute ? 0x400000 : (t == mirror.track && !ui.on_a ? 0x8060FF : 0x08A008);
+        }
         if (t == TRACKS) {                        /* MUTE ALL: fast red blink while every track is out */
             int all_out = 1;
             for (uint32_t k = 0; k < TRACKS; k++)
@@ -1536,7 +1545,7 @@ static uint32_t pad_colour(uint32_t pad)
     }
     if (smk.pad_mode == PADS_MIDI)                /* MIDI: white while hit, else off */
         return held ? 0xFFFFFF : 0;
-    if ((smk.pad_down >> PAD_REC) & 1u)           /* REC held: the five kits, the pads' one bright */
+    if ((smk.pad_down >> PAD_REC) & 1u)           /* REC held: the kits (7), the pads' one bright */
         return i < DR_KIT_COUNT ? (i == set.pad_kit || smk.rec_target == i ? 0xFF2000 : 0x300800) : 0;
     return held ? 0xFF2000 : 0;                   /* DRUMS: red while hit, else off */
 }

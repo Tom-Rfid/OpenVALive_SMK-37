@@ -77,10 +77,10 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 | SMK-37 | OpenVALive |
 |---|---|
 | **37 keys** (C3 to C6) | play the selected track, with velocity; OCT− / OCT+ shift the selected line an octave (T1..T4 and A each their own; a USER sound brings back its octave) |
-| white keys + a layer button held | the FM-1's 16 "layer keys" (GLO scenes, ARP Creative, SELECT tracks, SEQ effects, SAVE sounds): 1st white key = 1. On a track, ARP / SEQ / GLO + white key names the gesture: let ARP / SEQ / GLO go first to apply it (mint), the key first to give it up |
+| white keys + a layer button held | the FM-1's 16 "layer keys" (GLO scenes, ARP Creative, SELECT tracks, SEQ effects, SAVE sounds): 1st white key = 1. On a track, ARP / SEQ / GLO + white key names the gesture: let ARP / SEQ / GLO go first to apply it (mint), the key first to give it up. ARP held + K1 (encoder 3): the creative gestures' FORCE; ARP held + K2 (encoder 4), the loop playing: MOTION REC; ARP + 1st black key: MOTION CLEAR ([21](21-fm1-smk37-controls.md)) |
 | **16 pads**: 2 set-up pads on the right, 14 playing pads (during the logo and the help: a light goes round clockwise, one lap in 1.6 s, with a trail fading on the three pads behind it, its colour flowing round the wheel: red, orange, yellow, mint, blue, violet; it starts on the top left pad; a pad pressed then ends the logo and the help and does nothing else; then every pad stays off half a second before its mode) | top right **MODE**: held alone a moment, the **pads' map** shows on the screen (as the keyboard does for a layer button); a tap goes round **CLIPS** (yellow) → **DRUMS** (red) → **LIVE 1** (PERFORM, mint, the live colour) → **LIVE 2** (violet) → **SCENES** (blue) → **MIDI** (white); the pad shows the mode's colour; the title says it ("LIVE 1 LOOP", "LIVE 2 MUTE") and the pads' map stays on the screen 4 s, or until anything is touched (LIVE 1 / LIVE 2: until a button or a pad). Bottom right **REC**: REC + a pad acts **at once** (a clip armed, a scene stored, a kit chosen); in LIVE 1 and LIVE 2 it is their **switch** instead (green): LIVE 1 ↔ LIVE 2. **PAD/STEP** goes round the modes too (LED off: PERFORM) |
 | pads in **CLIPS** | a clip = a phrase played on the selected line (a track or A), with its sound. **REC + pad** arms it at once (pad blinking red every 1/4 s, the line goes dark green on screen); the **first note** starts the take (bright green filling the line, the full width = 4 bars, the longest); **its pad or REC** ends it (any other pad, MODE or a button too), its own pad ends it and plays it. Length rounded to the beat, at most **4 bars / 48 notes**, 14 clips. **A tap = SINGLE**: once, now, from its first note. **The pad again stops it** (once or looping). **The pad held, then REC** = **LOOP**: latched, looping, in time (blinking green / violet, half a second each). **REC + a full pad**: REPLACE (the old one stays until the first note). **SHIFT + pad**: deleted. Colours: off = empty, red = drums, green = acid, pink = USER sound, blue = the others; bright = playing. Clips play on the line's sound as it is now, are not recorded in the loop, and are not saved (power off: gone) |
-| pads in **DRUMS** | the pads' **own drum kit** (not a track): 14 sounds, C2 (kick) on the bottom left, as drum machines; out on **MIDI channel 10**. **REC held**: the five kits on the first five pads (all, hidden ones too; bright = the pads' one); REC + pad = that kit, at once, kept (SAVE). Pressure = a **roll** on the beat grid, faster the harder: 1/8, then 1/16, then 1/32, a step every 1/4 s at most (the pads' pressure rises fast: it went straight to 1/32); eased off, it slows or stops at once. Not recorded in the loops |
+| pads in **DRUMS** | the pads' **own drum kit** (not a track): 14 sounds, C2 (kick) on the bottom left, as drum machines; out on **MIDI channel 10**. **REC held**: the nine kits on the first nine pads (the top row, then the bottom row's first two) (all, hidden ones too; bright = the pads' one); REC + pad = that kit, at once, kept (SAVE). Pressure = a **roll** on the beat grid, faster the harder: 1/8, then 1/16, then 1/32, a step every 1/4 s at most (the pads' pressure rises fast: it went straight to 1/32); eased off, it slows or stops at once. Not recorded in the loops |
 | pads in **LIVE 2** (violet) | what must start fast while playing, one pad each. Top: **MUTE 1–4** (the tracks' own mutes, as SELECT + key: same state), **MUTE ALL**, **RESTART** (every track from its start), **CLEAR TRACK** (the selected track; ENV undoes it). Bottom: **LOOP REC** (as GLOBE: tapped, LOOP REC bar line to bar line; held 0.4 s, GRAB; red, blinking red while taking, mint held), **UNDO**, **REDO** (amber when there is something), **MOD** (what the mod wheel does, in turn: MORPH, FILTER, DELAY, CRUSH, DRIVE, PAN of the selected track; the pad in its colour), **A VOL**, **1/2** (the selected track's loop half as long: its first half again; ENV undoes it), **FX** (the knobs' next page, as FX tapped; the pad in that page's colour). The bottom right pad (green) goes back to LIVE 1. Colours on top: mutes green (red when out), MUTE ALL pink, RESTART green, CLEAR TRACK white |
 | pads in **LIVE 1** (PERFORM, the default) | 14 perform effects grouped by colour: top row the time ones, loops 1 bar to 1/16 (cyan; a running loop blinks at its own length, OCT− / OCT+ change it), SLICER (violet; the selected track, OCT− / OCT+ its length), DELAY (yellow); bottom row FILTER shut / open (orange), CRUSH (yellow), BREAK, SOLO (red), **LOOP EDIT** (violet, bright while open: the pad again closes it; dark with no loop on the track), ALL OFF (white). ALL OUT stays on the keys (SEQ + key); MUTE ALL is on LIVE 2. DRIVE and DRUMS ONLY stay on the keys; LOOP 1/32 by OCT+ from 1/16. Hold = while held; a short tap = latched. **Pressure** on a held filter / delay / crush: a light touch = 40 %, a full press = 100 % |
 | pads in **SCENES** | top row + the bottom left: scenes 1–8 (on the next bar when playing; bright: the last one, dim: stored, dark: empty); **REC + pad** (or SHIFT + pad) SAVES (pink); then mute / unmute tracks 1–4, all four (fast red blink while all are out), **A VOL** (green swell while it runs) |
@@ -99,7 +99,7 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 | **pitch wheel** | by default ±2 semitones on the selected track (at rest: none); set in MAP CONTROL |
 | **mod wheel** | by default **MORPH** between the last two recalled scenes (otherwise aftertouch); settable |
 | **pedal** | holds the notes (sustain) |
-| K1–K4 | **FX held + a knob** (every page but SETUP): the other tracks, A included, come to the selected track's value in 5 detents (mint bars). The knob page shown (FX changes page: SOUND, MOOD (formerly MACRO: each track its own), LIVE, SETUP, USER, **EQ** (the master: BASS, MID, TREBLE, MID FREQ), DRUM EQ; order and pages shown: MAP CONTROL) |
+| K1–K4 | **FX held + a knob** (every page but SETUP): the other tracks, A included, come to the selected track's value in 5 detents (mint bars). The knob page shown (FX changes page: SOUND, MOOD (formerly MACRO: each track its own), LIVE, SETUP, USER, **EQ** (the master: BASS, MID, TREBLE, MID FREQ), DRUM EQ, **DIST** (green, a synth line or A: MODE TUBE / HARD / FOLD, DRIVE, CRUSH, VOLUME); order and pages shown: MAP CONTROL) |
 | **SHIFT + K1–K4** | the LIVE page (MORPH, SWING, PUMP, LEVEL), without leaving the page shown |
 | SELECT / PAGE / PRESETS | track / tempo / sound (like SELECT, ALGO, PRESET on the FM-1) |
 | **MASTER** (8th encoder) | the overall volume |
@@ -108,7 +108,7 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 | SELECT (held: tracks layer — its black keys as the FM-1's: 1st (C#3) MUTE ALL, 4th (G#3) A VOL; pressed: takes a waiting sound; held + SELECT knob: point at a line, from A: swap), SEQ (held: perform layer), FX (knob pages) | as on the FM-1 |
 | HOME, SAVE, ARP, GLO, PLAY, REC, EDIT | as on the FM-1 ([05](https://github.com/Tom-Rfid/OpenVALive_FM-1/blob/dev/docs/_EN/05-using-the-fm1.md)) |
 | **Bluetooth** | tapped: TAP tempo; **held half a second: MAP CONTROL** |
-| **MIDI OUT** (TRS jack) | clock, START/STOP and notes: everything that goes out over USB goes out there too |
+| **MIDI OUT** (TRS jack) | clock, START/STOP and notes: everything that goes out over USB goes out there too (CLOCK OUT: the clock goes on with the transport stopped; CLOCK IN / OUT kept by SAVE ALL) |
 
 ### MAP CONTROL and OPTION CONTROL: the pages, what the faders, the wheels and the knobs do
 
@@ -150,6 +150,15 @@ to bar line. Each take is one undo step: ENV undoes it, LFO puts it back.
 | **add a layer** | **REC tapped** | **Overdub.** The loop runs and every pass adds what you play; REC again ends it. |
 
 Tip: GRAB is easiest on an empty or muted track (the phrase becomes the loop without the old one in the way). On a track that plays, it replaces its loop: playing live over it then grabbing is a way to start a new layer.
+
+Motion: **ARP or REC held + K1..K4**, the loop playing, records that knob's motion lane (a bar of movement, round
+and round), aimed where MOTION K1..K4 says in OPTION CONTROL (CUTOFF, RESO, DELAY, PW at first); the notes stay as they
+are. The track's line shows it in cyan while playing (violet stopped). ARP + the 1st black key clears it.
+
+In OPTION CONTROL: **DELAY TIME SYNC** (the delays in note lengths at the tempo, the default) or FREE, **REVERB**
+(a master reverb, OFF to 100 %) and **REVERB SIZE** (ROOM / HALL). A track unmuted while playing comes back on the next
+bar (its number blinks until then). The SLICER perform key is the rhythmic gate (it cuts the second half of each
+slice, in time).
 
 Then LOOP EDIT (HOME + black key 4, or SEL + black key 3) shows the loop note by note.
 
@@ -226,3 +235,8 @@ the SDK, and packs with the SDK's update loader (a package writer ported from `P
 SDK's heap keeps its 48 KiB (listing what takes the RAM otherwise) and that the interrupts and the panel scan sit in internal RAM. The package writer gives byte-identical files to M-VAVE's `Package.cs` (checked with mono on a test image, 17 Nov 2026).
 
 How it is made: [targets/smk37/README.md](../../targets/smk37/README.md).
+
+**Themes** (OpenVALive CORE's `va/profiles/`: kids...): `--profile kids` builds that theme's firmware from the same
+code (`build/elite-kids/openvalive-smk37-elite-kids-X.fwsc`, its own build id; `--test --profile kids` the host test).
+CI builds electro and every theme, for the Elite and the Pro: `OpenVALive-SMK37-Elite-Kids-X.zip` and so on, with the
+same installers.
