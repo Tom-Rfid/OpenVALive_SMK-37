@@ -3,6 +3,11 @@
 
 # Next (dev)
 
+## 6 December 2026 — 0.2.9: UNMUTE ON BAR / LOOP (branch motion)
+
+- SEL + the 2nd black key: an unmute while playing waits for the next bar (BAR) or for the start of the track's own
+  loop (LP); kept with the settings. The waiting track's number and notes blink fast.
+
 ## 6 December 2026 — 0.2.8: FX page shortcuts, SEL / ARP / HOME rearranged (branch motion)
 
 - FX + keys 1–7: the knob pages at once; FX RESET on the 3rd black key, PAN (SMK-37) on the 1st.
