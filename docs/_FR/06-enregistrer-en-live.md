@@ -112,6 +112,48 @@ notes, les roulements vont aux triples croches ou aux triolets.
 
 ![UNMUTE ON](../img/rec-unmute-fr.svg)
 
+## STEP REC : une boucle pas à pas, à l’arrêt
+
+Transport arrêté, une piste sélectionnée (pas A) : **tape REC**. L’écran affiche STEP REC (piste synthé) ou la BEAT
+GRID (piste batterie). REC à nouveau, ou un bouton de menu, pour sortir ; **ENV annule tout** d’un coup. La boucle d’une
+piste vide grandit d’une mesure à la fois (12 au plus) ; sur une piste qui a déjà une boucle, les pas remplacent ses
+notes pas par pas, en faisant le tour. LOOP REC, GRAB, PUNCH et l’overdub ne changent pas : STEP REC n’est que ce que
+fait REC à l’arrêt.
+
+**Une piste synthé** : chaque note jouée est un pas (une double croche), puis le curseur avance.
+
+| Tu fais | Ça enregistre |
+|---|---|
+| une touche | une note sur ce pas, à la vélocité de la touche |
+| 3 ou 4 touches ensemble | un accord sur un pas (pour l’ARP, ou joué en bloc). Les touches comptent ensemble dans une courte fenêtre : une double croche au tempo avec le métronome, sinon 70 ms |
+| une touche encore tenue depuis le pas d’avant | elle rejoint le nouvel accord seulement si elle reste tenue toute la fenêtre ; relâchée pendant, elle reste dans le pas d’avant (relâche tardive) |
+| une touche à peine effleurée (< 25 ms) | rien |
+| **SEL** (SMK-37 : **NOTE**) avec une touche encore tenue | une liaison : le pas d’avant dure un pas de plus |
+| **SEL** / **NOTE** sans touche tenue | un silence |
+| **EDIT** | un pas en arrière, ce pas vidé |
+| SELECT | le curseur un pas en arrière / en avant · OCT- / OCT+ l’octave des touches · PLAY joue la boucle pendant l’édition |
+
+**Une piste batterie : la BEAT GRID.** Une mesure de 16 pas sur les 16 premières touches blanches (allumée : un coup de
+l’instrument).
+
+| Tu fais | Ça fait |
+|---|---|
+| une touche blanche | un coup de l’instrument sur ce pas ; à nouveau : retiré |
+| SELECT | l’instrument : KICK, SNARE, CLOSED HAT, OPEN HAT, CLAP, RIM, les toms, CRASH, RIDE... (entendu en tournant) |
+| une autre touche (noires, touches après la 16e) | joue, et devient l’instrument |
+| OCT- / OCT+ | la mesure d’avant / d’après (piste vide : une nouvelle mesure après la dernière) |
+| EDIT | les coups de l’instrument sur cette mesure retirés |
+| PLAY | joue ; le pas joué s’affiche en rouge sur la grille (et clignote sur les touches du FM-1) |
+
+## Aussi nouveau
+
+- **Métronome** : HOME + la 4e touche blanche, au relâché (comme SEL + REC ; la touche allumée tant qu’il marche).
+- **LOOP EDIT** : PLAY depuis l’arrêt joue cette boucle seule (les autres pistes tenues muettes, leurs mutes intacts)
+  jusqu’à STOP ou la sortie ; la tête de lecture est une ligne rouge.
+- **Batterie** : en haut à droite de l’en-tête, son niveau et son % (un éclair sur USB / en charge sur le FM-1). Le % est
+  provisoire tant que les lectures d’un clavier vide et d’un clavier plein ne sont pas prises : OPTION CONTROL affiche
+  la lecture brute (BAT) dans son titre.
+
 ## Motion lanes : enregistrer le mouvement d’un bouton
 
 ![Motion lane](../img/rec-motion-fr.svg)

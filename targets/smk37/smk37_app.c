@@ -530,6 +530,10 @@ static void key_event(uint32_t id, int velocity)
     if (velocity) {
         ui.touched = 1;                         /* (the boot screen goes) */
         int32_t slot = smk_screen_key(id);
+        if (slot >= 0 && srec_grid_key((uint32_t)slot, (uint32_t)velocity)) {
+            smk.key_slot[id] = 0xFE;            /* the beat grid: the first 16 white keys are its steps */
+            return;
+        }
         if (layer_held() && slot >= 0) {        /* layer held: the white keys are its 16 slots, the black ones the
                                                  * FM-1's black keys in order */
             smk.key_slot[id] = (uint8_t)slot;
@@ -550,7 +554,9 @@ static void key_event(uint32_t id, int velocity)
         ui.redraw = 1;
         return;
     }
-    if (smk.key_slot[id] != 0xFF) {
+    if (smk.key_slot[id] == 0xFE) {
+        smk.key_slot[id] = 0xFF;                /* (a grid step: nothing to let go) */
+    } else if (smk.key_slot[id] != 0xFF) {
         slot_up(smk.key_slot[id]);
         smk.key_slot[id] = 0xFF;
     } else if (smk.pedal) {
@@ -1335,14 +1341,15 @@ static uint32_t dim(uint32_t rgb, uint32_t level)   /* level 0..256 */
 
 /* a perform pad's colour, by group as on the keyboard's names: the loops cyan, the slicer violet, the filters orange,
  * the sound effects (delay, drive, crush) yellow, the mutes red, ALL FX OFF white. On: bright (latched: a little
- * less); a running loop blinks at its own length (OCT- / OCT+ change it: the blink follows) */
+ * less); a running loop blinks at its own length (OCT- / OCT+ change it: the blink follows). Off: dim, but the loops
+ * stay bright (LIVE 1 is known at a glance; a running one blinks) */
 static uint32_t perform_colour(int w)
 {
     uint8_t type = PERFORM_KEY[w].type;
     uint32_t c = type == FX_LOOP ? 0x00C0FF : (type == FX_SLICE ? 0x9040FF : (type == FX_MUTE ? 0xFF0020
                : (type == FX_ALL_OFF ? 0xFFFFFF : (PERFORM_KEY[w].arg == OLS_ROLE_CUTOFF ? 0xFF6000 : 0xFFC000))));
     if (!ui.fx_on[w] && !(type == FX_LOOP && w == 4 && ui.fx_on[LOOP_1_32]))
-        return dim(c, 18u);
+        return dim(c, type == FX_LOOP ? 200u : 18u);   /* the loops bright at rest (LIVE 1 at a glance: on, they blink) */
     if (type == FX_LOOP && live.stutter && live.stutter_len) {
         uint32_t t = live.clock.running ? live.clock.tick : live.clock.free_tick;
         if ((t - live.stutter_start) % live.stutter_len >= live.stutter_len / 2u)
@@ -1469,7 +1476,12 @@ static uint32_t blend(uint32_t a, uint32_t b, uint32_t t)   /* t 0..256: a .. b 
 
 static uint32_t boot_wave(uint32_t pad)
 {
-    static const uint32_t WHEEL[6] = { 0xFF1010, 0xFF6000, 0xFFD000, 0x20FFA0, 0x2040FF, 0x8020FF };
+#ifdef OLS_PROFILE_WAVE
+    static const uint32_t WHEEL[] = OLS_PROFILE_WAVE;   /* the theme's colours (kids: the KIDS letters') */
+#else
+    static const uint32_t WHEEL[] = { 0xFF1010, 0xFF6000, 0xFFD000, 0x20FFA0, 0x2040FF, 0x8020FF };
+#endif
+    const uint32_t N = sizeof WHEEL / sizeof WHEEL[0];
     uint32_t ring = pad < 8u ? pad : 15u - (pad - 8u);  /* the pad's place on the ring, clockwise from top left */
     uint32_t pos = (fm1_millis() - smk.wave_t0) * 256u / WAVE_STEP_MS;   /* the light's place, in 256ths of a pad
                                                          * (from the top left at power-on) */
@@ -1477,7 +1489,7 @@ static uint32_t boot_wave(uint32_t pad)
     if (behind >= 1024u)
         return 0;
     uint32_t at = pos - behind, lap = at >> 12;         /* when the light was here: its lap, and how far into it */
-    uint32_t c = blend(WHEEL[lap % 6u], WHEEL[(lap + 1u) % 6u], (at & 4095u) >> 4);
+    uint32_t c = blend(WHEEL[lap % N], WHEEL[(lap + 1u) % N], (at & 4095u) >> 4);
     if (behind < 256u)
         return c;                                       /* the light itself */
     uint32_t f = 1024u - behind;                        /* the trail: fading over three pads, faster at first */
@@ -1589,6 +1601,33 @@ static void update_lights(void)
 static uint32_t smk_master_pct(void)
 {
     return (smk.master_q12 * 100u + 2048u) / 4096u;
+}
+
+/* The battery: the scanner's reading of its divider (10 bits), smoothed, as a %. The divider is not known yet: the
+ * % runs straight from SMK_BAT_EMPTY to SMK_BAT_FULL (a 1/2 divider on a 3.3 V reference: 3.4 V .. 4.15 V) until the
+ * readings of a flat and a full SMK-37 are taken (OPTION CONTROL shows the reading). No charger line: no bolt. */
+#define SMK_BAT_EMPTY 527
+#define SMK_BAT_FULL 643
+static uint32_t smk_bat_avg;                    /* the reading x 16 */
+
+static uint32_t smk_battery_reading(void)
+{
+    uint32_t raw = smk_battery_raw();
+    if (!raw) {
+        return smk_bat_avg >> 4;
+    }
+    smk_bat_avg = smk_bat_avg ? smk_bat_avg - (smk_bat_avg >> 5) + raw / 2u : raw << 4;   /* (~0.5 s at 60 frames) */
+    return smk_bat_avg >> 4;
+}
+
+static int smk_battery(void)
+{
+    int32_t r = (int32_t)smk_battery_reading();
+    if (!r) {
+        return -1;
+    }
+    int32_t pct = (r - SMK_BAT_EMPTY) * 100 / (SMK_BAT_FULL - SMK_BAT_EMPTY);
+    return pct < 0 ? 0 : (pct > 100 ? 100 : (int)pct);
 }
 
 static void smk_render(int32_t *lr, uint32_t frames, uint32_t master_q12)

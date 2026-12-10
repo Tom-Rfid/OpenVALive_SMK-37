@@ -108,6 +108,45 @@ its own 16th. A slide across the keys keeps its rhythm, a fast double stays two 
 
 ![UNMUTE ON](../img/rec-unmute-en.svg)
 
+## STEP REC: a loop one step at a time, stopped
+
+Transport stopped, a track selected (not A): **tap REC**. The screen shows STEP REC (a synth track) or the BEAT GRID
+(a drum track). REC again, or a menu button, leaves; **ENV undoes the whole of it** in one go. An empty track's loop
+grows a bar at a time (up to 12); on a track that has a loop, the steps replace its notes step by step, round the loop.
+LOOP REC, GRAB, PUNCH and overdub work as before: STEP REC is only what REC does at STOP.
+
+**A synth track**: every note played is a step (a 1/16), then the cursor moves on.
+
+| You do | It records |
+|---|---|
+| a key | a note on this step, at the key's velocity |
+| 3 or 4 keys together | a chord on one step (for the ARP, or played as a block). Keys count as together within a short window: a 1/16 at the tempo with the metronome on, else 70 ms |
+| a key still held from the step before | it joins the new chord only if it stays held through the whole window; let go during it, it stays in the step before (a late release) |
+| a key barely touched (< 25 ms) | nothing |
+| **SEL** (SMK-37: **NOTE**) with a key still held | a tie: the step before lasts one more step |
+| **SEL** / **NOTE** with no key held | a rest |
+| **EDIT** | one step back, that step emptied |
+| SELECT | the cursor a step back / on · OCT- / OCT+ the keys' octave · PLAY plays the loop while you edit |
+
+**A drum track: the BEAT GRID.** One bar of 16 steps on the first 16 white keys (lit: a hit of the instrument).
+
+| You do | It does |
+|---|---|
+| a white key | a hit of the instrument on that step; again: taken out |
+| SELECT | the instrument: KICK, SNARE, CLOSED HAT, OPEN HAT, CLAP, RIM, the toms, CRASH, RIDE... (heard as you turn) |
+| another key (black keys, the keys after the 16th) | plays, and becomes the instrument |
+| OCT- / OCT+ | the bar before / after (an empty track: a new bar after the last) |
+| EDIT | the instrument's hits on this bar out |
+| PLAY | plays; the step playing shows red on the grid (and blinks on the FM-1's keys) |
+
+## Also new
+
+- **Metronome**: HOME + the 4th white key, on release (the same as SEL + REC; the key lit while it is on).
+- **LOOP EDIT**: PLAY from STOP plays this loop alone (the other tracks held quiet, their mutes untouched) until STOP
+  or leaving; the playhead is a red line.
+- **Battery**: top right of the header, its level and % (a bolt on USB / charging on the FM-1). The % is provisional
+  until the readings of a flat and a full keyboard are taken: OPTION CONTROL shows the raw reading (BAT) in its title.
+
 ## Motion lanes: record a knob's movement
 
 ![Motion lane](../img/rec-motion-en.svg)

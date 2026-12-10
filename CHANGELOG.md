@@ -3,6 +3,14 @@
 
 # Next (dev)
 
+- **STEP REC** (REC at STOP on a track): a note or a chord a step on a synth track (SEL / NOTE: rest, or tie with a key
+  held; EDIT: a step back), the **BEAT GRID** on a drum track (16 steps on the white keys, SELECT the instrument,
+  OCT- / OCT+ the bar). One UNDO for it all. LOOP REC, GRAB, PUNCH and overdub unchanged.
+- **Metronome** on HOME + the 4th white key (on release).
+- **LOOP EDIT**: PLAY from STOP plays this loop alone; a red playhead.
+- **Battery** at the top right of the header (level, %; provisional until measured: OPTION CONTROL shows the reading).
+- SMK-37: LIVE 1's loop pads bright at rest (they blink when on); the Kids boot light in the KIDS letters' colours.
+
 # v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
 
 ## 7 December 2026 — 0.3.0: the live release

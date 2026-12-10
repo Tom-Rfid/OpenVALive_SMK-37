@@ -47,6 +47,7 @@ void smk_panel_poll(void) {}
 void smk_panel_service(void) {}
 void smk_led(unsigned b, unsigned on) { leds_on = on ? (leds_on | 1u << b) : (leds_on & ~(1u << b)); }
 void smk_pad_rgb(unsigned p, uint32_t rgb) { pad_rgb[p] = rgb; }
+unsigned smk_battery_raw(void) { return 600u; }   /* (a battery well charged) */
 static uint16_t screen[240 * 240];               /* what the screen shows (shot(): a picture of it, SMK_SHOTS=dir) */
 void smk_screen_fill(unsigned x, unsigned y, unsigned w, unsigned h, uint16_t c)
 {
@@ -166,9 +167,16 @@ int main(void)
             lit += pad_colour(pad) != 0;
         uint32_t g3 = pad_colour(3) >> 16, g2 = pad_colour(2) >> 16, g1 = pad_colour(1) >> 16;   /* (red: the first lap's) */
         CHECK(ui.splash_until != 0 && lit == 4 && g3 > g2 && g2 > g1 && g1 > 0, "the boot screen: a light and its fading trail");
-        uint32_t green0 = (pad_colour(3) >> 8) & 255u;
-        now_ms += 1600u;                                /* a lap on: from orange towards mint, more green */
+        uint32_t green0 = (pad_colour(3) >> 8) & 255u, colour0 = pad_colour(3);
+        now_ms += 1600u;                                /* a lap on: from orange towards mint, more green (kids: the
+                                                         * KIDS letters' colours in turn) */
+#ifdef OLS_PROFILE_WAVE
+        (void)green0;
+        CHECK(pad_colour(3) != colour0, "...its colour flowing from letter to letter, lap after lap (kids)");
+#else
+        (void)colour0;
         CHECK(((pad_colour(3) >> 8) & 255u) > green0, "...its colour flowing round the wheel, lap after lap");
+#endif
         now_ms -= 1600u;
         now_ms += 500u;                                 /* five pads on: the bottom right, REC */
         CHECK(pad_colour(15) != 0 && pad_colour(1) == 0, "...going round");

@@ -29,6 +29,8 @@ void smk_pad_rgb(unsigned pad, uint32_t rgb);   /* 0xRRGGBB */
 void smk_screen_fill(unsigned x, unsigned y, unsigned w, unsigned h, uint16_t rgb565);
 void smk_screen_blit_be(unsigned x, unsigned y, unsigned w, unsigned h, const uint16_t *big_endian);
 uint32_t smk_ticks24(void);                 /* 24 MHz counter (TIMER4) */
+unsigned smk_battery_raw(void);             /* the battery's divider through the 4051 (the scanner's slow ADC, 10 bits;
+                                             * 0 = not read yet) */
 
 /* board/audio_ols.c */
 typedef void (*smk_render_fn)(int32_t *lr, uint32_t frames, uint32_t master_q12);

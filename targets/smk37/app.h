@@ -15,6 +15,13 @@
 static uint32_t smk_master_pct(void);
 #define APP_MASTER_PCT() smk_master_pct()
 
+/* the battery, top right of the header (va/app/src/ui_draw.c draw_battery), and its reading in OPTION CONTROL's
+ * title: smk37_app.c smk_battery */
+static int smk_battery(void);
+static uint32_t smk_battery_reading(void);
+#define APP_BATTERY() smk_battery()
+#define APP_BATTERY_READING() smk_battery_reading()
+
 #define APP_NAME "OPENVALIVE"
 #define APP_SPLASH_RGB RGB(90, 200, 160)
 #define APP_KEYS_SCREEN 1u      /* no lights in the keys: a layer button held shows them on the screen */

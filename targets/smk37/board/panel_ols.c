@@ -119,4 +119,5 @@ void fm1_controls_read(struct fm1_controls *state)
     memset(state, 0, sizeof *state);
     state->battery = smk37_battery_adc();
 }
+unsigned smk_battery_raw(void) { return smk37_battery_adc(); }
 void fm1_led_set(unsigned key, int on) { (void)key; (void)on; }
