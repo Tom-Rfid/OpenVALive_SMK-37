@@ -134,7 +134,7 @@ LOOP REC, GRAB, PUNCH and overdub work as before: STEP REC is only what REC does
 |---|---|
 | a white key | a hit of the instrument on that step; again: taken out |
 | SELECT | the instrument: KICK, SNARE, CLOSED HAT, OPEN HAT, CLAP, RIM, the toms, CRASH, RIDE... (heard as you turn) |
-| another key (black keys, the keys after the 16th) | plays, and becomes the instrument |
+| another key (black keys, the keys after the 16th), or an **SMK-37 pad** | plays, and becomes the instrument (its pad stays lit) |
 | OCT- / OCT+ | the bar before / after (an empty track: a new bar after the last) |
 | EDIT | the instrument's hits on this bar out |
 | PLAY | plays; the step playing shows red on the grid (and blinks on the FM-1's keys) |

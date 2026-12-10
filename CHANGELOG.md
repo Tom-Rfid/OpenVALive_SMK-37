@@ -9,6 +9,8 @@
 - **Metronome** on HOME + the 4th white key (on release).
 - **LOOP EDIT**: PLAY from STOP plays this loop alone; a red playhead.
 - **Battery** at the top right of the header (level, %; provisional until measured: OPTION CONTROL shows the reading).
+- SMK-37 DRUMS pads: a drum track selected, they play it and record as the keys (LOOP REC, GRAB, PUNCH, overdub);
+  in the BEAT GRID they pick the instrument, whatever their mode. A synth track selected: their own kit, as before.
 - SMK-37 MIDI pads: REC + a pad sets its own channel (K1) and note (K2, or a key); pink when set; SHIFT + REC + pad:
   back to channel 16 and its drum note. Kept with the settings (format OLSJ; OLSI's are read).
 - Sounds: on an empty or muted track a sound changes at once, without the check mark (kept for SEL taking a waiting

@@ -140,7 +140,7 @@ l’instrument).
 |---|---|
 | une touche blanche | un coup de l’instrument sur ce pas ; à nouveau : retiré |
 | SELECT | l’instrument : KICK, SNARE, CLOSED HAT, OPEN HAT, CLAP, RIM, les toms, CRASH, RIDE... (entendu en tournant) |
-| une autre touche (noires, touches après la 16e) | joue, et devient l’instrument |
+| une autre touche (noires, touches après la 16e), ou un **pad du SMK-37** | joue, et devient l’instrument (le pad de l’instrument reste allumé) |
 | OCT- / OCT+ | la mesure d’avant / d’après (piste vide : une nouvelle mesure après la dernière) |
 | EDIT | les coups de l’instrument sur cette mesure retirés |
 | PLAY | joue ; le pas joué s’affiche en rouge sur la grille (et clignote sur les touches du FM-1) |

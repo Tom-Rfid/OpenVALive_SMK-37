@@ -970,6 +970,19 @@ static uint32_t live2_colour(int i, int held)
 
 #define PADS_QUIET_MS 500u
 
+/* The DRUMS pads play the selected track when it is a drum track (its kit, heard and recorded as the keys are: LOOP
+ * REC, GRAB, PUNCH, overdub; the beat grid takes the instrument from them); else their own kit (T_PADS, not recorded).
+ * The beat grid open: the pads are its drum pads whatever their mode. */
+static int pads_grid(void) { return srec_is_open() && srec.grid; }
+
+static uint8_t pad_drum_track(void)
+{
+    if (pads_grid())
+        return srec.track;
+    uint32_t t = mirror.track;
+    return !ui.on_a && t < TRACKS && live.track[t].kind == OLS_KIND_DRUM ? (uint8_t)t : (uint8_t)T_PADS;
+}
+
 static void pad_event(uint32_t pad, int velocity)
 {
     if (pad >= SMK_PADS)
@@ -1009,7 +1022,7 @@ static void pad_event(uint32_t pad, int velocity)
         if ((smk.pad_down >> PAD_MODE) & 1u)
             smk.mode_used = 1;
         int rec_held = (smk.pad_down >> PAD_REC) & 1u;
-        if (rec_held && smk.rec_target < 0
+        if (rec_held && smk.rec_target < 0 && !pads_grid()
             && (smk.pad_mode == PADS_CLIPS || smk.pad_mode == PADS_MIDI
                 || (smk.pad_mode == PADS_SCENES && i < (int)SCENE_PADS)
                 || (smk.pad_mode == PADS_DRUMS && i < DR_KIT_COUNT))) {
@@ -1017,6 +1030,8 @@ static void pad_event(uint32_t pad, int velocity)
             rec_taken(i);
             return;
         }
+        if (pads_grid())
+            goto drums;                         /* (the beat grid: its drum pads, whatever the mode) */
         if (smk.pad_mode == PADS_CLIPS) {
             if (crec.slot >= 0) {               /* a take armed or running: any pad ends it; its own plays it */
                 int own = crec.slot == i && crec.started;
@@ -1091,8 +1106,11 @@ static void pad_event(uint32_t pad, int velocity)
             midi_out_note_on(smk.pad_track[pad], smk.pad_note[pad], (uint32_t)velocity);
             return;
         }
-        smk.pad_slot[pad] = 0xFF;               /* DRUMS: the pads' own kit (REC held: which) */
-        smk.pad_track[pad] = T_PADS;
+    drums:
+        smk.pad_note[pad] = (uint8_t)pad_drum_note(i);
+        smk.pad_slot[pad] = 0xFF;               /* DRUMS: a drum track selected, it; else the pads' own kit (REC held:
+                                                 * which) */
+        smk.pad_track[pad] = pad_drum_track();
         smk.pad_vel[pad] = (uint8_t)velocity;
         smk.roll_level[pad] = 0;
         smk.roll_want[pad] = 0;
@@ -1603,6 +1621,11 @@ static uint32_t pad_colour(uint32_t pad)
         return smk.pad_mode != PADS_PERFORM && smk.pad_mode != PADS_MIDI ? 0x300000 : 0x040000;
     }
     int i = play_index(pad);
+    if (pads_grid()) {                            /* the beat grid: red while hit, its instrument's pad lit */
+        if (held)
+            return 0xFF2000;
+        return pad_drum_note(i) == srec.inst ? 0x803000 : 0x0C0200;
+    }
     if (smk.pad_mode == PADS_CLIPS) {
         if (crec.slot == i)                       /* taking: red, a 1/4 s on, a 1/4 s off */
             return (fm1_millis() / 250u) & 1u ? 0xFF0000 : 0x100000;
@@ -1653,7 +1676,9 @@ static uint32_t pad_colour(uint32_t pad)
     }
     if ((smk.pad_down >> PAD_REC) & 1u)           /* REC held: the kits (7), the pads' one bright */
         return i < DR_KIT_COUNT ? (i == set.pad_kit || smk.rec_target == i ? 0xFF2000 : 0x300800) : 0;
-    return held ? 0xFF2000 : 0;                   /* DRUMS: red while hit, else off */
+    if (held)
+        return 0xFF2000;                          /* DRUMS: red while hit; on a drum track (its kit, recorded): dim red */
+    return pad_drum_track() != T_PADS ? 0x0C0200 : 0;
 }
 
 static void update_lights(void)

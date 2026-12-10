@@ -556,7 +556,11 @@ int main(void)
     run_ms(20);
     CHECK(!clips[0].used, "SHIFT + pad: the clip deleted");
 
-    /* DRUMS: the first drum track's 14 sounds, C2 on the bottom left */
+    /* DRUMS: the pads' own kit (a synth track selected; a drum track selected, they play it: below), 14 sounds, C2 on
+     * the bottom left */
+    int sel_was = (int)mirror.track;
+    for (int n = 0; n < 8 && (live.track[mirror.track].kind == OLS_KIND_DRUM || ui.on_a); n++)
+        ev(SMK_ENCODER, 0, -1);
     tap(SMK_PAD, PAD_MODE);
     CHECK(smk.pad_mode == PADS_DRUMS, "MODE: DRUMS");
     ev(SMK_PAD, 8, 120);
@@ -590,6 +594,8 @@ int main(void)
     run_ms(500);
     CHECK(note_ons(FM1_MIDI_USB, 0x99, (uint8_t)smk.pad_note[2]) == rolled, "eased off: the roll stops");
     ev(SMK_PAD, 2, 0);
+    for (int n = 0; n < 8 && (int)mirror.track != sel_was; n++)
+        ev(SMK_ENCODER, 0, (int)mirror.track < sel_was ? 1 : -1);
     tap(SMK_BUTTON, SMK_B_PAD_STEP);
     CHECK(smk.pad_mode == PADS_PERFORM, "PAD/STEP goes round to PERFORM");
 
@@ -841,6 +847,52 @@ int main(void)
     ev(SMK_BUTTON, SMK_B_SHIFT, 0);
     CHECK(set.pad_ch[0] == 0 && set.pad_note[0] == 0 && smk.midi_edit == 0, "SHIFT + REC + the pad: its defaults");
     smk.pad_mode = PADS_PERFORM;
+
+    /* DRUMS pads on a drum track: they play it (recorded as the keys); the beat grid: they pick its instrument */
+    {
+        int dt = -1;
+        for (int t = 0; t < TRACKS; t++)
+            if (live.track[t].kind == OLS_KIND_DRUM && dt < 0)
+                dt = t;
+        for (int n = 0; n < 8 && (int)mirror.track != dt; n++)
+            ev(SMK_ENCODER, 0, (int)mirror.track < dt ? 1 : -1);
+        CHECK(dt >= 0 && (int)mirror.track == dt && !ui.on_a, "a drum track selected");
+        smk.pad_mode = PADS_DRUMS;
+        ev(SMK_PAD, 0, 100);
+        CHECK(smk.pad_track[0] == (uint8_t)dt, "a DRUMS pad plays the drum track selected");
+        ev(SMK_PAD, 0, 0);
+        uint32_t before = live.track[dt].pat.count; /* REC while playing: the pads go in the drum track's loop */
+        if (!live.clock.running)
+            tap(SMK_BUTTON, SMK_B_PLAY);
+        run_ms(200);
+        tap(SMK_BUTTON, SMK_B_REC);
+        run_ms(100);
+        int was_rec = live.recording;
+        tap(SMK_PAD, 0);
+        run_ms(150);
+        tap(SMK_PAD, 1);
+        run_ms(150);
+        tap(SMK_BUTTON, SMK_B_REC);
+        run_ms(300);
+        CHECK(was_rec && live.track[dt].pat.count >= before + 2u, "REC playing: the DRUMS pads recorded in the drum track");
+        smk.pad_mode = PADS_CLIPS;                      /* (the grid: whatever the pads' mode) */
+        if (live.clock.running)
+            tap(SMK_BUTTON, SMK_B_PLAY);
+        run_ms(100);
+        srec_open();
+        CHECK(srec_is_open() && srec.grid, "REC at STOP on the drum track: the beat grid");
+        int p2 = -1;
+        for (int p = 0; p < SMK_PADS; p++)
+            if (play_index((uint32_t)p) == 2)
+                p2 = p;
+        tap(SMK_PAD, (unsigned)p2);
+        CHECK(srec.inst == pad_drum_note(2) && pad_colour((uint32_t)p2) == 0x803000,
+              "in the grid a pad picks the instrument (lit), whatever the pads' mode");
+        srec_close();
+        smk.pad_mode = PADS_PERFORM;
+        for (int n = 0; n < 8 && mirror.track != 0; n++)
+            ev(SMK_ENCODER, 0, -1);
+    }
 
     /* the scanner lost events: everything up */
     ev(SMK_KEY, 10, 100);
