@@ -3,6 +3,9 @@
 
 # Next (dev)
 
+- Kids: the sounds that were a short beep (TRIBAL, OINK, BUBBLES, BIRD, DUCK, XYLO, HANDCLAP, ZIP, SPLASH) or cut short
+  (TOY PIANO, MEOW, FROG, BOING, SPARKLE, JINGLE) now last 0.15 .. 0.9 s, even tapped.
+
 - **STEP REC** (REC at STOP on a track): a note or a chord a step on a synth track (SEL / NOTE: rest, or tie with a key
   held; EDIT: a step back), the **BEAT GRID** on a drum track (16 steps on the white keys, SELECT the instrument,
   OCT- / OCT+ the bar). One UNDO for it all. LOOP REC, GRAB, PUNCH and overdub unchanged.
