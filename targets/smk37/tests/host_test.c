@@ -796,6 +796,52 @@ int main(void)
           "electro's OLSH on a theme: USER origin, QUANT and CLOCK kept");
 #endif
 
+    /* OLSI (0.3.0) settings: kept, the MIDI pads at their defaults */
+    {
+        const uint32_t old = ((uint32_t)offsetof(settings_t, pad_ch) + 3u) & ~3u;
+        static settings_t vi;
+        ols_zero(&vi, sizeof vi);
+        vi = set;
+        vi.magic = SET_MAGIC_VI;
+        vi.pad_kit = 2;
+        vi.pad_ch[0] = 9;                               /* (its padding: not read as a pad) */
+        plat_store_save(OBJ_SETTINGS, &vi, old);
+        settings_load();
+        CHECK(set.magic == SET_MAGIC && set.pad_kit == 2 && set.pad_ch[0] == 0 && set.pad_note[0] == 0,
+              "OLSI -> OLSJ: the settings kept, the MIDI pads at their defaults");
+    }
+
+    /* MIDI pads: channel 16 and the drum notes; REC + a pad sets its own (K1 channel, a key its note), pink */
+    smk.pad_mode = PADS_MIDI;
+    midi_sent_n[FM1_MIDI_USB] = 0;
+    tap(SMK_PAD, 0);
+    CHECK(midi_has(FM1_MIDI_USB, 0x9F) && !midi_has(FM1_MIDI_USB, 0x99), "a MIDI pad: channel 16 by default");
+    CHECK(pad_colour(0) == 0, "a MIDI pad at its defaults: off at rest");
+    ev(SMK_PAD, PAD_REC, 100);
+    ev(SMK_PAD, 0, 100);
+    ev(SMK_PAD, 0, 0);
+    ev(SMK_PAD, PAD_REC, 0);
+    CHECK(smk.midi_edit == 1, "REC + a MIDI pad: that pad being set");
+    ev(SMK_ENCODER, 2, -6);                             /* K1: channel 16 -> 10 */
+    ev(SMK_KEY, 12, 100);                               /* a key: its note */
+    ev(SMK_KEY, 12, 0);
+    CHECK(set.pad_ch[0] == 10 && pad_midi_note(0) == (uint32_t)(FIRST_SMK_NOTE + 12 + 12 * *line_octave()),
+          "K1 the channel, a key the note");
+    tap(SMK_PAD, PAD_REC);
+    CHECK(smk.midi_edit == 0, "REC again: set");
+    midi_sent_n[FM1_MIDI_USB] = 0;
+    tap(SMK_PAD, 0);
+    CHECK(midi_has(FM1_MIDI_USB, 0x99) && midi_has(FM1_MIDI_USB, 0x89), "the pad on its channel 10 (on and off)");
+    CHECK(pad_colour(0) == 0x601030, "a pad of its own: pink");
+    ev(SMK_BUTTON, SMK_B_SHIFT, 1);
+    ev(SMK_PAD, PAD_REC, 100);
+    ev(SMK_PAD, 0, 100);
+    ev(SMK_PAD, 0, 0);
+    ev(SMK_PAD, PAD_REC, 0);
+    ev(SMK_BUTTON, SMK_B_SHIFT, 0);
+    CHECK(set.pad_ch[0] == 0 && set.pad_note[0] == 0 && smk.midi_edit == 0, "SHIFT + REC + the pad: its defaults");
+    smk.pad_mode = PADS_PERFORM;
+
     /* the scanner lost events: everything up */
     ev(SMK_KEY, 10, 100);
     smk_input_panic();

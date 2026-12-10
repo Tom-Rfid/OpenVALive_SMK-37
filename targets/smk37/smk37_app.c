@@ -393,7 +393,8 @@ enum { PADS_CLIPS, PADS_DRUMS, PADS_PERFORM, PADS_LIVE2, PADS_SCENES, PADS_MIDI,
 #define PAD_REC 15u                             /* the bottom right pad */
 #define PLAY_PADS 14u
 #define SCENE_PADS 8u                           /* SCENES: 1-8 the scenes, 9-12 the tracks' mutes, 13 all, 14 A VOL */
-#define MIDI_PAD_CHANNEL 15u                    /* MIDI: the pads' notes on channel 16, no sound inside */
+#define MIDI_PAD_CHANNEL 15u                    /* MIDI: the pads' notes on channel 16 by default, no sound inside; REC +
+                                                 * a pad sets its own channel and note (kept: set.pad_ch, set.pad_note) */
 /* PERFORM on 14 pads: the 16 keys' effects but DRIVE and DRUMS ONLY */
 static const uint8_t PERFORM_PAD[PLAY_PADS] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15 };
 #define PERFORM_LEDIT 12                        /* the pad 14 in PERFORM: LOOP EDIT (ALL OUT is MUTE ALL, on LIVE 2) */
@@ -429,9 +430,11 @@ static struct {
     uint8_t wave_on;                            /* it is going round (the logo, the help pages) */
     uint32_t pads_quiet_until;                  /* after it: the pads stay off and do nothing until then */
     uint16_t pad_ignored;                       /* pads pressed then: their release does nothing either */
+    uint8_t midi_edit;                          /* MIDI: the pad being set (REC + pad), its index + 1; 0 none */
 } smk = { .master_q12 = 2867u, .pad_mode = PADS_PERFORM, .rec_target = -1 };
 
 static int shift_held(void) { return (smk.phys >> SMK_B_SHIFT) & 1u; }
+static void midi_edit_say(void);                /* (the MIDI pads, below) */
 static int layer_held(void) { return (v_buttons & LAYER_BUTTONS) != 0; }
 
 /* white key w (0..) of the SMK-37's keyboard, or -1 for a black key */
@@ -530,6 +533,12 @@ static void key_event(uint32_t id, int velocity)
     if (velocity) {
         ui.touched = 1;                         /* (the boot screen goes) */
         int32_t slot = smk_screen_key(id);
+        if (smk.midi_edit) {                    /* a MIDI pad being set: the key gives it its note (heard as usual) */
+            int i = smk.midi_edit - 1;
+            set.pad_note[i] = (uint8_t)(clamp(FIRST_SMK_NOTE + (int32_t)id + 12 * *line_octave(), 0, 127) + 1);
+            mark_dirty();
+            midi_edit_say();
+        }
         if (slot >= 0 && srec_grid_key((uint32_t)slot, (uint32_t)velocity)) {
             smk.key_slot[id] = 0xFE;            /* the beat grid: the first 16 white keys are its steps */
             return;
@@ -593,6 +602,57 @@ static uint32_t pad_drum_note(int i)
     return i >= 7 ? 36u + (uint32_t)(i - 7) : 43u + (uint32_t)i;
 }
 
+/* MIDI: pad i's channel (0..15) and note, its own or the defaults (channel 16, the drum notes) */
+static uint32_t pad_midi_ch(int i)
+{
+    return set.pad_ch[i] ? set.pad_ch[i] - 1u : MIDI_PAD_CHANNEL;
+}
+
+static uint32_t pad_midi_note(int i)
+{
+    return set.pad_note[i] ? set.pad_note[i] - 1u : pad_drum_note(i);
+}
+
+/* the pad being set, in the title: "PAD 3  CH 10  NOTE 36" */
+static void midi_edit_say(void)
+{
+    int i = smk.midi_edit - 1;
+    char t[12], v[24];
+    copy_text(t, "PAD ", sizeof t);
+    int_text(i + 1, t + 4);
+    copy_text(v, "CH ", sizeof v);
+    int_text((int32_t)pad_midi_ch(i) + 1, v + strlen(v));
+    text_cat(v, "  NOTE ");
+    int_text((int32_t)pad_midi_note(i), v + strlen(v));
+    app_say(t, v);
+    ui.msg_until = plat_ms() + 60000u;          /* (stays while the pad is set) */
+}
+
+/* the pad set: done (REC alone, MODE, another mode) */
+static void midi_edit_end(void)
+{
+    if (!smk.midi_edit)
+        return;
+    smk.midi_edit = 0;
+    ui.msg_until = plat_ms() + 700u;
+    ui.msg_style = MSG_TAKEN;
+}
+
+/* K1 the channel, K2 the note, a key its note: 1 taken */
+static int midi_edit_turn(int role, int delta)
+{
+    if (!smk.midi_edit || (role != EN_K1 && role != EN_K2))
+        return 0;
+    int i = smk.midi_edit - 1;
+    if (role == EN_K1)
+        set.pad_ch[i] = (uint8_t)(clamp((int32_t)pad_midi_ch(i) + delta, 0, 15) + 1);
+    else
+        set.pad_note[i] = (uint8_t)(clamp((int32_t)pad_midi_note(i) + delta, 0, 127) + 1);
+    mark_dirty();
+    midi_edit_say();
+    return 1;
+}
+
 static void clip_send(uint8_t what, uint32_t slot, uint8_t line)
 {
     push_event(EV_CLIP, line, what, (uint8_t)slot, 0, 0.0f);
@@ -620,6 +680,19 @@ static int clip_take_end(void)
  * SCENES 1-8: the scene stored. */
 static void rec_taken(int i)
 {
+    if (smk.pad_mode == PADS_MIDI) {            /* the pad's channel and note: K1, K2, or a key (SHIFT: the defaults) */
+        if (shift_held()) {
+            set.pad_ch[i] = set.pad_note[i] = 0;
+            mark_dirty();
+            smk.midi_edit = (uint8_t)(i + 1);
+            midi_edit_say();
+            midi_edit_end();
+            return;
+        }
+        smk.midi_edit = (uint8_t)(i + 1);
+        midi_edit_say();
+        return;
+    }
     if (smk.pad_mode == PADS_DRUMS) {           /* the pads' kit: any of the five, the hidden ones too; kept */
         set.pad_kit = (uint8_t)i;
         push_event(EV_PRESET, T_PADS, (uint8_t)i, 0, 0, 0.0f);
@@ -663,6 +736,14 @@ static void pads_map_show(void)
  * at once; CLIPS: a clip pad held, then REC: LOOP) */
 static void setup_pad(uint32_t pad, int down)
 {
+    if (down && smk.midi_edit) {               /* a pad being set (MIDI): REC or MODE ends it, and only that */
+        midi_edit_end();
+        if (pad == PAD_REC)
+            smk.rec_target = -2;
+        else
+            smk.mode_used = 1;
+        return;
+    }
     if (pad == PAD_MODE) {
         if (down) {
             smk.mode_down_at = fm1_millis();
@@ -929,7 +1010,8 @@ static void pad_event(uint32_t pad, int velocity)
             smk.mode_used = 1;
         int rec_held = (smk.pad_down >> PAD_REC) & 1u;
         if (rec_held && smk.rec_target < 0
-            && (smk.pad_mode == PADS_CLIPS || (smk.pad_mode == PADS_SCENES && i < (int)SCENE_PADS)
+            && (smk.pad_mode == PADS_CLIPS || smk.pad_mode == PADS_MIDI
+                || (smk.pad_mode == PADS_SCENES && i < (int)SCENE_PADS)
                 || (smk.pad_mode == PADS_DRUMS && i < DR_KIT_COUNT))) {
             smk.rec_target = -2;                /* REC + pad: at once (letting REC go then does nothing more) */
             rec_taken(i);
@@ -1002,9 +1084,11 @@ static void pad_event(uint32_t pad, int velocity)
             return;
         }
         smk.pad_note[pad] = (uint8_t)pad_drum_note(i);
-        if (smk.pad_mode == PADS_MIDI) {        /* out only, channel 16 */
+        if (smk.pad_mode == PADS_MIDI) {        /* out only: its channel and note (16 and the drum notes by default) */
             smk.pad_slot[pad] = 0xFD;
-            midi_out_note_on(MIDI_PAD_CHANNEL, smk.pad_note[pad], (uint32_t)velocity);
+            smk.pad_note[pad] = (uint8_t)pad_midi_note(i);
+            smk.pad_track[pad] = (uint8_t)pad_midi_ch(i);   /* (its channel, for the note off) */
+            midi_out_note_on(smk.pad_track[pad], smk.pad_note[pad], (uint32_t)velocity);
             return;
         }
         smk.pad_slot[pad] = 0xFF;               /* DRUMS: the pads' own kit (REC held: which) */
@@ -1026,7 +1110,7 @@ static void pad_event(uint32_t pad, int velocity)
     if (smk.pad_slot[pad] == 0xFE) {
         smk.pad_slot[pad] = 0xFF;
     } else if (smk.pad_slot[pad] == 0xFD) {
-        midi_out_note_off(MIDI_PAD_CHANNEL, smk.pad_note[pad]);
+        midi_out_note_off(smk.pad_track[pad], smk.pad_note[pad]);
         smk.pad_slot[pad] = 0xFF;
     } else if (smk.pad_slot[pad] != 0xFF) {
         slot_up(smk.pad_slot[pad]);
@@ -1205,6 +1289,8 @@ static void encoder_event(uint32_t id, int delta)
         return;
     }
     int role = ENCODER_MAP[id];
+    if (midi_edit_turn(role, delta))            /* a MIDI pad being set: K1 its channel, K2 its note */
+        return;
     if (shift_held() && !map_is_open() && !sedit_is_open() && role >= EN_K1 && role <= EN_K4) {
         live_knob((uint32_t)(role - EN_K1), delta);   /* SHIFT: the LIVE page, whatever page is shown */
         ui.redraw = 1;
@@ -1555,8 +1641,16 @@ static uint32_t pad_colour(uint32_t pad)
         }
         return avol.on ? 0x00FF60 : 0x002810;     /* A VOL: lit green while it runs */
     }
-    if (smk.pad_mode == PADS_MIDI)                /* MIDI: white while hit, else off */
-        return held ? 0xFFFFFF : 0;
+    if (smk.pad_mode == PADS_MIDI) {              /* MIDI: white while hit; pink, a pad with its own channel or note;
+                                                   * the one being set blinks pink; REC held: the rest dim white */
+        if (held)
+            return 0xFFFFFF;
+        if (smk.midi_edit == i + 1)
+            return (fm1_millis() / 250u) & 1u ? 0xFF2080 : 0x300818;
+        if (set.pad_ch[i] || set.pad_note[i])
+            return 0x601030;
+        return (smk.pad_down >> PAD_REC) & 1u ? 0x101010 : 0;
+    }
     if ((smk.pad_down >> PAD_REC) & 1u)           /* REC held: the kits (7), the pads' one bright */
         return i < DR_KIT_COUNT ? (i == set.pad_kit || smk.rec_target == i ? 0xFF2000 : 0x300800) : 0;
     return held ? 0xFF2000 : 0;                   /* DRUMS: red while hit, else off */

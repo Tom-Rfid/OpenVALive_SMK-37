@@ -9,6 +9,10 @@
 - **Metronome** on HOME + the 4th white key (on release).
 - **LOOP EDIT**: PLAY from STOP plays this loop alone; a red playhead.
 - **Battery** at the top right of the header (level, %; provisional until measured: OPTION CONTROL shows the reading).
+- SMK-37 MIDI pads: REC + a pad sets its own channel (K1) and note (K2, or a key); pink when set; SHIFT + REC + pad:
+  back to channel 16 and its drum note. Kept with the settings (format OLSJ; OLSI's are read).
+- Sounds: on an empty or muted track a sound changes at once, without the check mark (kept for SEL taking a waiting
+  sound).
 - SMK-37: LIVE 1's loop pads bright at rest (they blink when on); the Kids boot light in the KIDS letters' colours.
 
 # v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
