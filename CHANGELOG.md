@@ -1,8 +1,11 @@
 # Changelog
 
 
-# Next (dev)
+# v0.3.1 — 11 December 2026 (OpenVALive CORE v0.4.1)
 
+- The **sound lab** (https://tom-rfid.github.io/OpenVALive_CORE/lab/): every sound of the firmware in the browser, every
+  parameter live, the sound out as a C table.
+- BOOM: its pitch drop heard (it sounded like DEEP SUB); 909, PSY and IRON kits less driven (no more crushed cymbals).
 - Ten new sounds (PSY PLUCK, ACID 303 DIST, ROLLING BASS, TALKING DRUM, SUPERSAW, SHIMMER PAD, TAPE PAD, AAH PAD, PSY FX,
   SPACE DRONE); TRIBAL round and fat; the drum kits punchier (kick, then snare, clap and hats brought up) and retuned
   apart (808, 909, TIGHT, 606, PSY).
