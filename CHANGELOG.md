@@ -1,6 +1,12 @@
 # Changelog
 
 
+# v0.3.2 — 11 December 2026 (OpenVALive CORE v0.4.2)
+
+- Drums, every key of every kit checked: the four toms tuned up with a stick on the skin, at the snares' level; the
+  second snare (E) its own sound, higher and drier; PIGGY's and LOFI's hats heard; the kicks no longer saturate, with
+  more punch (a faster pitch drop, a louder click).
+
 # v0.3.1 — 11 December 2026 (OpenVALive CORE v0.4.1)
 
 - The **sound lab** (https://tom-rfid.github.io/OpenVALive_CORE/lab/): every sound of the firmware in the browser, every
