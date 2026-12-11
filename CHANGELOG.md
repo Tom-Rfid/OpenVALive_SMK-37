@@ -3,6 +3,10 @@
 
 # Next (dev)
 
+- Ten new sounds (PSY PLUCK, ACID 303 DIST, ROLLING BASS, TALKING DRUM, SUPERSAW, SHIMMER PAD, TAPE PAD, AAH PAD, PSY FX,
+  SPACE DRONE); TRIBAL round and fat; the drum kits punchier (kick, then snare, clap and hats brought up) and retuned
+  apart (808, 909, TIGHT, 606, PSY).
+
 - Kids: the sounds that were a short beep (TRIBAL, OINK, BUBBLES, BIRD, DUCK, XYLO, HANDCLAP, ZIP, SPLASH) or cut short
   (TOY PIANO, MEOW, FROG, BOING, SPARKLE, JINGLE) now last 0.15 .. 0.9 s, even tapped.
 
