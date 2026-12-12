@@ -1767,18 +1767,23 @@ static uint32_t smk_battery_reading(void)
     return smk_bat_avg >> 6;
 }
 
+/* USB: the SMK-37 charges from it (no charger line to read: the USB connection stands for it), the bolt shown in
+ * place of the % as on the FM-1, and the % may climb by 2 points too */
+int fm1_device_usb_connected(void);             /* the SDK (fm1_device.h) */
+
 static int smk_battery(void)
 {
     uint32_t r = smk_battery_reading();
     if (!r) {
         return -1;
     }
+    int usb = fm1_device_usb_connected() > 0;
     int32_t pct = ((int32_t)smk_bat_avg - (SMK_BAT_EMPTY << 6)) * 100 / ((SMK_BAT_FULL - SMK_BAT_EMPTY) << 6);
     pct = pct < 0 ? 0 : (pct > 100 ? 100 : pct);
-    if (smk_bat_shown < 0 || pct <= smk_bat_shown - 2 || pct >= smk_bat_shown + 4) {
+    if (smk_bat_shown < 0 || pct <= smk_bat_shown - 2 || pct >= smk_bat_shown + (usb ? 2 : 4)) {
         smk_bat_shown = (int)pct;
     }
-    return smk_bat_shown;
+    return smk_bat_shown | (usb ? APP_BATTERY_CHARGING : 0);
 }
 
 static void smk_render(int32_t *lr, uint32_t frames, uint32_t master_q12)

@@ -7,6 +7,8 @@
   more: no more flickering, no more steps up (it was smoothed at each of the screen's many calls a frame).
 - SAVE FAILED with nothing being done: a write the flash refuses a moment is tried again (6 times, a few ms apart); a
   save that still fails waits longer each time (CORE).
+- The battery shows the bolt while USB is plugged in (it charges from it), as on the FM-1.
+- Kids: PIANO, a plain piano (CORE).
 
 # v0.3.2 — 11 December 2026 (OpenVALive CORE v0.4.2)
 
