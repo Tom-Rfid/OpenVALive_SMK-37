@@ -1597,6 +1597,25 @@ static uint32_t boot_wave(uint32_t pad)
     static const uint32_t WHEEL[] = { 0xFF1010, 0xFF6000, 0xFFD000, 0x20FFA0, 0x2040FF, 0x8020FF };
 #endif
     const uint32_t N = sizeof WHEEL / sizeof WHEEL[0];
+#ifdef OLS_PROFILE_WAVE
+    static uint32_t led[sizeof WHEEL / sizeof WHEEL[0]];
+    if (!led[0]) {                                      /* the theme's are screen colours: on the WS2812s their soft
+                                                         * second channels wash red to pink, yellow to white, blue to
+                                                         * cyan; cubed (and the strongest back to full) they read true */
+        for (uint32_t i = 0; i < N; ++i) {
+            uint32_t ch[3], top = 1;
+            for (uint32_t k = 0; k < 3; ++k) {
+                uint32_t x = (WHEEL[i] >> (16 - 8 * k)) & 255u;
+                ch[k] = x * x * x;
+                if (ch[k] > top)
+                    top = ch[k];
+            }
+            for (uint32_t k = 0; k < 3; ++k)
+                led[i] |= (uint32_t)((uint64_t)ch[k] * 255u / top) << (16 - 8 * k);
+        }
+    }
+#define WHEEL led
+#endif
     uint32_t ring = pad < 8u ? pad : 15u - (pad - 8u);  /* the pad's place on the ring, clockwise from top left */
     uint32_t pos = (fm1_millis() - smk.wave_t0) * 256u / WAVE_STEP_MS;   /* the light's place, in 256ths of a pad
                                                          * (from the top left at power-on) */
@@ -1609,6 +1628,7 @@ static uint32_t boot_wave(uint32_t pad)
         return c;                                       /* the light itself */
     uint32_t f = 1024u - behind;                        /* the trail: fading over three pads, faster at first */
     return dim(c, f * f / 2304u);                       /* (768 * 768 / 256) */
+#undef WHEEL
 }
 
 static uint32_t pad_colour(uint32_t pad)
@@ -1772,7 +1792,6 @@ static uint32_t smk_battery_reading(void)
 
 /* USB: the SMK-37 charges from it (no charger line to read: the USB connection stands for it), the bolt shown in
  * place of the % as on the FM-1, and the % may climb by 2 points too */
-int fm1_device_usb_connected(void);             /* the SDK (fm1_device.h) */
 
 static int smk_battery(void)
 {
@@ -1780,7 +1799,9 @@ static int smk_battery(void)
     if (!r) {
         return -1;
     }
-    int usb = fm1_device_usb_connected() > 0;
+    /* the SMK has no VBUS sense (the SDK's fm1_device_usb_connected() reads 1 on battery too): plugged in = a USB
+     * host has opened the MIDI port; a wall charger shows no bolt */
+    int usb = (fm1_midi_ready_ports() >> FM1_MIDI_USB) & 1;
     int32_t pct = ((int32_t)smk_bat_avg - (SMK_BAT_EMPTY << 6)) * 100 / ((SMK_BAT_FULL - SMK_BAT_EMPTY) << 6);
     pct = pct < 0 ? 0 : (pct > 100 ? 100 : pct);
     if (smk_bat_shown < 0 || pct <= smk_bat_shown - 2 || pct >= smk_bat_shown + (usb ? 2 : 4)) {
