@@ -1,7 +1,7 @@
 # Changelog
 
 
-# Next (dev)
+# v0.3.3 — 12 December 2026 (OpenVALive CORE v0.4.3)
 
 - **The SMK-37 in the browser**: tom-rfid.github.io/OpenVALive_SMK-37/emu/ (and /emu-kids/), the same firmware on a
   drawn SMK-37 (the panel: Felucca SMK's simulator by Chance Roth, as FMini-1 restyled it), with the sound lab's dev
