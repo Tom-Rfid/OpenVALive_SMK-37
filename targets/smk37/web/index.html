@@ -47,7 +47,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 8px 20px 32px; }
 
 .smk-simulator-shell { --case:#b92832; --case-edge:#53141a; --ink:#fff2e5; position:relative; padding:24px 24px 20px; border:1px solid #0009; border-radius:22px 22px 15px 15px; color:var(--ink); background:linear-gradient(110deg,#ffffff22,transparent 30%,#0002),var(--case); box-shadow:inset 0 2px 1px #fff5,inset 0 -8px 0 var(--case-edge),0 18px 40px #000a; font-family:Arial,sans-serif; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .smk-simulator-shell[data-finish=white] { --case:#e8e7e0; --case-edge:#9b9c98; --ink:#303436; }
-.smk-simulator-shell[data-finish=elite] { --case:#687481; --case-edge:#39434e; --ink:#f1f1e9; }
+.smk-simulator-shell[data-finish=elite] { --case:#5c6165; --case-edge:#33373a; --ink:#f1f1e9; }
 .smk-simulator-shell[data-finish=black] { --case:#16191b; --case-edge:#08090a; --ink:#e9eef0; }
 .smk-simulator-shell[data-finish=pink] { --case:#e5a2b4; --case-edge:#9b6476; --ink:#392630; }
 .smk-simulator-shell[data-finish=charcoal] { --case:#52575b; --case-edge:#2b2e31; --ink:#f2f0e6; }
@@ -121,6 +121,14 @@ h1.title { font:800 22px/1.2 var(--sans); margin:14px 0 4px; }
 h1.title i { color:var(--or); font-style:normal; }
 p.lead { margin:0 0 6px; color:var(--dim); }
 
+/* the Elite as it is: grey case, white pads, and the knobs, the fader caps and both wheels orange (as the buttons) */
+.smk-simulator-shell[data-finish=elite] .sim-dial { border-color:#7a2a10; background:repeating-conic-gradient(#c94a1a 0deg 22deg,#e8622a 22deg 45deg); }
+.smk-simulator-shell[data-finish=elite] .sim-dial::before { background:radial-gradient(ellipse at 35% 22%,#ff9a62,#e8622a 55%,#b8441a); box-shadow:inset 0 1px #ffd2b8; }
+.smk-simulator-shell[data-finish=elite] .sim-dial::after { background:#5a1e0a; }
+.smk-simulator-shell[data-finish=elite] .sim-fader input::-webkit-slider-thumb { border-color:#8a3212; background:linear-gradient(to bottom,#ff8a4e 0%,#e8622a 40%,#b8441a 47%,#ff9a62 50%,#b8441a 53%,#e8622a 60%,#d4541f); }
+.smk-simulator-shell[data-finish=elite] .sim-fader input::-moz-range-thumb { border-color:#8a3212; background:linear-gradient(#ff8a4e,#e8622a 40%,#b8441a 47%,#ff9a62 50%,#b8441a 53%,#e8622a 60%,#d4541f); }
+.smk-simulator-shell[data-finish=elite] .sim-wheel-tread { background:linear-gradient(to bottom,#0008,transparent 30%,#ffffff22 48%,transparent 65%,#0008),linear-gradient(to right,#9a3814,#ff8a4e 30%,#e8622a 60%,#b8441a),repeating-linear-gradient(to bottom,#ff9a62 0 2px,#d4541f 2px 5px); }
+.smk-simulator-shell[data-finish=elite] .sim-pad:not(.lit) { background:linear-gradient(#f4f4f0,#cfd0cc); color:#6a6e70; border-color:#3a3e41; }
 </style>
 </head>
 <body>
