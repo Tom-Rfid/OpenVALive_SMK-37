@@ -1,6 +1,15 @@
 # Changelog
 
 
+# v0.3.4 — 12 December 2026 (OpenVALive CORE v0.4.4)
+
+- The battery's bolt only when plugged into a computer (the USB MIDI port open): the SMK-37 cannot tell USB power,
+  and the SDK's answer showed the bolt on battery too. On a wall charger: no bolt.
+- Kids: the boot light round the pads in true red, yellow, blue and green (the theme's screen colours washed out to
+  pink, white and cyan on the LEDs).
+- Kids: the DRUMS family on the keyboard, with three cartoon drums, BOING DRUM, TAIKO and POP DRUM, and TALKING DRUM
+  (CORE).
+
 # v0.3.3 — 12 December 2026 (OpenVALive CORE v0.4.3)
 
 - **The SMK-37 in the browser**: tom-rfid.github.io/OpenVALive_SMK-37/emu/ (and /emu-kids/), the same firmware on a
