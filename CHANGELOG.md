@@ -1,6 +1,13 @@
 # Changelog
 
 
+# Next (dev)
+
+- The battery: read every 250 ms into a slow average (~16 s), the % moving by 2 points or more and up only by 4 or
+  more: no more flickering, no more steps up (it was smoothed at each of the screen's many calls a frame).
+- SAVE FAILED with nothing being done: a write the flash refuses a moment is tried again (6 times, a few ms apart); a
+  save that still fails waits longer each time (CORE).
+
 # v0.3.2 — 11 December 2026 (OpenVALive CORE v0.4.2)
 
 - Drums, every key of every kit checked: the four toms tuned up with a stick on the skin, at the snares' level; the

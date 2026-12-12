@@ -340,9 +340,20 @@ int plat_store_save(uint32_t obj, const void *src, uint32_t len)
     store_head_t h = {STORE_MAGIC, (uint16_t)obj, (uint16_t)len, (a > b ? a : b) + 1u, 0};
     h.crc = ~crc32_step(0xFFFFFFFFu, src, len);
     uint32_t at = store_sector(obj, target);
-    if (fm1_flash_erase(at) || fm1_flash_write(at + (uint32_t)sizeof h, src, len))
-        return -2;
-    return fm1_flash_write(at, &h, sizeof h) ? -2 : 0;   /* the head last: a copy counts once complete */
+    /* the SDK can refuse a moment (FM1_FLASH_BUSY: the flash or its bus in use elsewhere): tried again, a few times,
+     * a few ms apart, before the save is called failed (a lone refusal said "SAVE FAILED" with nothing being done) */
+    for (int tries = 0; tries < 6; tries++) {
+        if (tries) {
+            uint32_t t0 = plat_ms();
+            while (plat_ms() - t0 < 4u * (uint32_t)tries) {
+            }
+        }
+        if (fm1_flash_erase(at) || fm1_flash_write(at + (uint32_t)sizeof h, src, len))
+            continue;
+        if (!fm1_flash_write(at, &h, sizeof h))   /* the head last: a copy counts once complete */
+            return 0;
+    }
+    return -2;
 }
 
 /* SAVE writes several flash objects; the SDK pauses the audio around each: one pause around them all is one short
@@ -1727,26 +1738,47 @@ static uint32_t smk_master_pct(void)
  * readings of a flat and a full SMK-37 are taken (OPTION CONTROL shows the reading). No charger line: no bolt. */
 #define SMK_BAT_EMPTY 527
 #define SMK_BAT_FULL 643
-static uint32_t smk_bat_avg;                    /* the reading x 16 */
+/* The reading moves with the load (the sound, the LEDs pull the cell down a little) and with the ADC's noise: it is
+ * taken every 250 ms, whatever the screen asks (it used to be smoothed at each call, many a frame: it ran in a
+ * fraction of a second), into a slow average (~16 s; the first 4 s faster, to start near the truth). The % shown then
+ * moves only by 2 points or more, and up only by 4 or more (a battery being used does not fill: a step up is noise,
+ * unless it is charging). */
+static uint32_t smk_bat_avg;                    /* the reading x 64 */
+static uint32_t smk_bat_at;
+static int smk_bat_shown = -1;
 
 static uint32_t smk_battery_reading(void)
 {
+    uint32_t now = plat_ms();
+    if (smk_bat_avg && now - smk_bat_at < 250u) {
+        return smk_bat_avg >> 6;
+    }
+    smk_bat_at = now;
     uint32_t raw = smk_battery_raw();
     if (!raw) {
-        return smk_bat_avg >> 4;
+        return smk_bat_avg >> 6;
     }
-    smk_bat_avg = smk_bat_avg ? smk_bat_avg - (smk_bat_avg >> 5) + raw / 2u : raw << 4;   /* (~0.5 s at 60 frames) */
-    return smk_bat_avg >> 4;
+    if (!smk_bat_avg) {
+        smk_bat_avg = raw << 6;
+    } else {
+        uint32_t k = now < 4000u ? 2u : 6u;
+        smk_bat_avg = smk_bat_avg - (smk_bat_avg >> k) + ((raw << 6) >> k);
+    }
+    return smk_bat_avg >> 6;
 }
 
 static int smk_battery(void)
 {
-    int32_t r = (int32_t)smk_battery_reading();
+    uint32_t r = smk_battery_reading();
     if (!r) {
         return -1;
     }
-    int32_t pct = (r - SMK_BAT_EMPTY) * 100 / (SMK_BAT_FULL - SMK_BAT_EMPTY);
-    return pct < 0 ? 0 : (pct > 100 ? 100 : (int)pct);
+    int32_t pct = ((int32_t)smk_bat_avg - (SMK_BAT_EMPTY << 6)) * 100 / ((SMK_BAT_FULL - SMK_BAT_EMPTY) << 6);
+    pct = pct < 0 ? 0 : (pct > 100 ? 100 : pct);
+    if (smk_bat_shown < 0 || pct <= smk_bat_shown - 2 || pct >= smk_bat_shown + 4) {
+        smk_bat_shown = (int)pct;
+    }
+    return smk_bat_shown;
 }
 
 static void smk_render(int32_t *lr, uint32_t frames, uint32_t master_q12)
