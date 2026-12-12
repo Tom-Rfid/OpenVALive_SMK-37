@@ -84,6 +84,7 @@ On [The Firmware Hub](https://thefirmwarehub.com): **FM-1_037** (this firmware) 
 | I want to... | Do this |
 |---|---|
 | **see every gesture, menu and pad** | the [visual guide](https://tom-rfid.github.io/OpenVALive_SMK-37/) ([en français](https://tom-rfid.github.io/OpenVALive_SMK-37/fr.html)) |
+| **play it in the browser** | the [emulator](https://tom-rfid.github.io/OpenVALive_SMK-37/emu/) (Kids: [/emu-kids/](https://tom-rfid.github.io/OpenVALive_SMK-37/emu-kids/)): the same firmware on a drawn SMK-37 ([doc](docs/_EN/24-browser-emulator.md)) |
 | **hear and tweak every sound** | the [sound lab](https://tom-rfid.github.io/OpenVALive_CORE/lab/): the firmware's own engine in the browser, every parameter live, the sound out as a C table (sound design) |
 | **install it** | the latest [release](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases): `OpenVALive-SMK37-Elite-X.Y.Z.zip` (or Pro), then `FLASH-SMK37.bat` ([guide](docs/_EN/02-the-smk37.md)) |
 | **try the latest build** | [preview-dev](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases/tag/preview-dev): `openvalive-smk37-elite-X.Y.Z.fwsc` (or pro) |

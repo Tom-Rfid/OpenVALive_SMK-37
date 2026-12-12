@@ -1,5 +1,6 @@
 # OpenVALive SMK-37 - tests and the Elite / Pro firmware. The synth is OpenVALive CORE, the va/ submodule.
-#   push / pull request    tests + both packages as artifacts
+#   push / pull request    tests + both packages as artifacts + the browser emulator (normal, kids)
+#   push to main           the emulator on the site: /emu/ and /emu-kids/ on gh-pages (the rest of the site stays)
 #   Run workflow           without "release": the rolling pre-release "preview-<branch>" (a direct public link)
 #                          with "release" ticked, on main: the release vX.Y.Z of the VERSION file
 # Releases go on main only (dev is the default branch): docs/_EN/18-rules-git-and-publishing.md.
@@ -81,6 +82,39 @@ jobs:
 
       - name: Browser installer against a simulated SMK-37
         run: for model in Elite Pro; do node tests/web_install_test.mjs "dist/OpenVALive-SMK37-$model-$VERSION.zip"; done
+
+      - name: Emscripten (the browser emulator)
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: "Browser emulator (targets/smk37/web, the app on the host test's fake SDK), normal and kids"
+        run: |
+          for theme in "" kids; do
+            python3 targets/smk37/build.py --web --version "$VERSION" ${theme:+--profile $theme} \
+              --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build
+          done
+          node tests/emu_test.mjs targets/smk37/build/web/smk.wasm
+          node tests/emu_test.mjs targets/smk37/build/web-kids/smk.wasm
+
+      - name: "The emulator on the site (a push to main; /emu/ and /emu-kids/ only, a commit on top of gh-pages)"
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch gh-pages "$URL" pages
+          for d in emu emu-kids; do
+            src=targets/smk37/build/web; [ $d = emu-kids ] && src=targets/smk37/build/web-kids
+            rm -rf "pages/$d" && mkdir -p "pages/$d"
+            cp "$src/index.html" "$src/worklet.js" "$src/smk.wasm" "pages/$d/"
+          done
+          cd pages
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "The browser emulator $VERSION (${GITHUB_SHA:0:7})" || exit 0
+          git push -q "$URL" HEAD:gh-pages
 
       - uses: actions/upload-artifact@v4
         with:

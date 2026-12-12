@@ -3,6 +3,9 @@
 
 # Next (dev)
 
+- **The SMK-37 in the browser**: tom-rfid.github.io/OpenVALive_SMK-37/emu/ (and /emu-kids/), the same firmware on a
+  drawn SMK-37 (the panel: Felucca SMK's simulator by Chance Roth, as FMini-1 restyled it), with the sound lab's dev
+  sounds; built and tested by CI, on the site from main. Doc 24 (EN, FR).
 - The battery: read every 250 ms into a slow average (~16 s), the % moving by 2 points or more and up only by 4 or
   more: no more flickering, no more steps up (it was smoothed at each of the screen's many calls a frame).
 - SAVE FAILED with nothing being done: a write the flash refuses a moment is tried again (6 times, a few ms apart); a

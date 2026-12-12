@@ -254,6 +254,32 @@ def sources(sdk):
             (REPO / "va/app/ols_dsp.c", "-Os", [])]   # -Os: 8.7 KB less than -O2, so the image stays within 0x51000
 
 
+def web(args, gen):
+    """the SMK-37 in the browser: web/smk_web.c (the app on a fake SDK and panel, as the host test) with emcc, and
+    the page (web/index.html, web/worklet.js) -> out/web/ (out/web-kids/ for a theme): serve it, open index.html"""
+    emcc = os.environ.get("EMCC", "emcc")
+    inc = [f"-I{p}" for p in includes(args.smk37_open, args.fm1_base, gen) if not str(p).endswith("libc")]
+    out = args.out / ("web" + (f"-{args.profile}" if args.profile else ""))
+    out.mkdir(parents=True, exist_ok=True)
+    flags = ["-std=gnu11", "-O2", "-DFM1_HOST_TEST", "-DPLAT_WEB", "-DOLS_DEV_SOUNDS", f"-DOLS_VERSION=\"{args.version}\"",
+             "-Wno-unused-function", "-Wno-unused-parameter", *profile_flags(args), *inc, "--no-entry",
+             "-s", "STANDALONE_WASM=1", "-s", "ERROR_ON_UNDEFINED_SYMBOLS=1", "-s", "INITIAL_MEMORY=33554432",
+             "-s", "STACK_SIZE=262144"]
+    cmd = [emcc, *flags, str(HERE / "web/smk_web.c"), str(REPO / "va/app/ols_dsp.c"), "-o", str(out / "smk.wasm")]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode and "STACK_SIZE" in r.stderr:      # an Emscripten before 3.1.25 calls it TOTAL_STACK
+        r = subprocess.run([c.replace("STACK_SIZE=", "TOTAL_STACK=") for c in cmd], capture_output=True, text=True)
+    if r.returncode:
+        sys.stderr.write(r.stderr)
+        raise SystemExit("build: the emulator did not compile (emcc)")
+    for f in ("index.html", "worklet.js"):
+        text = (HERE / "web" / f).read_text().replace("@VERSION@", args.version + (f"-{args.profile}" if args.profile else ""))
+        if args.profile:
+            text = text.replace("openvalive-smk-emu-", f"openvalive-smk-{args.profile}-emu-")
+        (out / f).write_text(text)
+    print(f"smk37: the emulator -> {out} ({(out / 'smk.wasm').stat().st_size // 1024} KB)")
+
+
 def generate_fonts(base, gen):
     gen.mkdir(parents=True, exist_ok=True)
     # each glyph only its lit box, coded (fm1.toml font_trim / font_pack): the SDK leaves little flash, fonts are big
@@ -506,6 +532,8 @@ def main():
                     help="link M-VAVE's Bluetooth stack (off by default: no_bluetooth.py leaves it out, ~180 KB)")
     ap.add_argument("--test", action="store_true", help="the host test (fake SDK and panel), no toolchain")
     ap.add_argument("--profile", default="", help="a theme of OpenVALive CORE (va/profiles/<name>): kids ...")
+    ap.add_argument("--web", action="store_true",
+                    help="the emulator for the browser (web/: emcc, the app on the host test's fake SDK) -> out/web/")
     args = ap.parse_args()
     for p, what in ((args.smk37_open / "sdk/lib/libfm1_engine.a", "--smk37-open"),
                     (args.fm1_base / "include/plat.h", "--fm1-base")):
@@ -517,6 +545,8 @@ def main():
         check_host(args, gen)
     elif args.test:
         host_test(args, gen)
+    elif args.web:
+        web(args, gen)
     else:
         build(args, gen)
 
