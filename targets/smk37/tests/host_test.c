@@ -28,6 +28,7 @@ int fm1_midi_send_port(unsigned port, const uint8_t *m, size_t n)
 uint32_t fm1_flash_size(void) { return 536576u; }
 static int recovery_asked;
 void fm1_device_recovery(void) { recovery_asked++; }   /* the chip's update mode (it restarts there) */
+int fm1_device_usb_connected(void) { return 0; }       /* (on battery: no bolt) */
 int fm1_flash_read(uint32_t off, void *d, size_t n) { memcpy(d, flash + off, n); return 0; }
 int fm1_flash_erase(uint32_t off) { memset(flash + off, 0xFF, 4096); return 0; }
 int fm1_flash_write(uint32_t off, const void *d, size_t n)
