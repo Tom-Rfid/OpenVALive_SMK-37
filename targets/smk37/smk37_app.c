@@ -1736,8 +1736,11 @@ static uint32_t smk_master_pct(void)
 /* The battery: the scanner's reading of its divider (10 bits), smoothed, as a %. The divider is not known yet: the
  * % runs straight from SMK_BAT_EMPTY to SMK_BAT_FULL (a 1/2 divider on a 3.3 V reference: 3.4 V .. 4.15 V) until the
  * readings of a flat and a full SMK-37 are taken (OPTION CONTROL shows the reading). No charger line: no bolt. */
-#define SMK_BAT_EMPTY 527
-#define SMK_BAT_FULL 643
+/* 0 % and 100 %: from M-VAVE's own four battery levels (raw 531 / 561 / 591, the stock firmware's thresholds, as
+ * ruppert/fmini-1 found them), read as 25 / 50 / 75 %: 30 a quarter, 501 empty, 621 full. Not yet measured on a
+ * keyboard at known charges (527 / 643 before: a guess that topped out near 37 %). */
+#define SMK_BAT_EMPTY 501
+#define SMK_BAT_FULL 621
 /* The reading moves with the load (the sound, the LEDs pull the cell down a little) and with the ADC's noise: it is
  * taken every 250 ms, whatever the screen asks (it used to be smoothed at each call, many a frame: it ran in a
  * fraction of a second), into a slow average (~16 s; the first 4 s faster, to start near the truth). The % shown then

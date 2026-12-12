@@ -8,6 +8,7 @@
 - SAVE FAILED with nothing being done: a write the flash refuses a moment is tried again (6 times, a few ms apart); a
   save that still fails waits longer each time (CORE).
 - The battery shows the bolt while USB is plugged in (it charges from it), as on the FM-1.
+- The battery's 0 % / 100 % from M-VAVE's own levels (raw 531 / 561 / 591 as 25 / 50 / 75 %): it topped out near 37 %.
 - Kids: PIANO, a plain piano (CORE).
 
 # v0.3.2 — 11 December 2026 (OpenVALive CORE v0.4.2)
