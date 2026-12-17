@@ -99,7 +99,7 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 | **FX** + the 1st black key (C#3), FX let go first | the pitch wheel: **BEND** ↔ **PAN** (kept). In PAN, the wheel moves the selected track left (up) and right (down), back to the centre at rest |
 | **key velocity** | curved: soft playing gets more of the range (half linear, half square root) |
 | **pitch wheel** | by default ±2 semitones on the selected track (at rest: none); set in MAP CONTROL |
-| **mod wheel** | by default **MORPH** between the last two recalled scenes (otherwise aftertouch); settable |
+| **mod wheel** | by default **DRIVE** (on A or the selected track; the title says "MOD DRIVE"); LIVE 2's MOD pad or MAP CONTROL: MORPH (between the last two recalled scenes), FILTER, DELAY, CRUSH, PAN |
 | **pedal** | holds the notes (sustain) |
 | K1–K4 | **FX held + a knob** (every page but SETUP): the other tracks, A included, come to the selected track's value in 5 detents (mint bars). The knob page shown (FX changes page: SOUND, MOOD (formerly MACRO: each track its own), LIVE, SETUP, USER, **EQ** (the master: BASS, MID, TREBLE, MID FREQ), DRUM EQ, **DIST** (green, a synth line or A: MODE TUBE / HARD / FOLD, DRIVE, CRUSH, VOLUME); order and pages shown: MAP CONTROL) |
 | **SHIFT + K1–K4** | the LIVE page (MORPH, SWING, PUMP, LEVEL), without leaving the page shown |

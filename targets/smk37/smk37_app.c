@@ -824,7 +824,7 @@ static void setup_pad(uint32_t pad, int down)
 }
 
 /* LIVE 2: what is needed at once while playing, one pad each. Top: MUTE 1-4 (the tracks' own mutes, as SELECT + key),
- * MUTE ALL, RESTART, CLEAR TRACK. Bottom: LOOP REC (as EDIT tapped), UNDO, REDO, MOD (what the mod wheel does: MORPH,
+ * MUTE ALL, RESTART, CLEAR TRACK. Bottom: LOOP REC (as EDIT tapped), UNDO, REDO, MOD (what the mod wheel does: DRIVE at first;
  * FILTER, DELAY, CRUSH, DRIVE, PAN of the selected track, in turn), A VOL, 1/2 (the selected track's loop half as
  * long: its first half again; ENV undoes it), PAGE (the knobs' next page, as FX tapped, in that page's colour). REC
  * (bottom right) goes back to LIVE 1. */
@@ -1262,7 +1262,7 @@ static void pressure_event(uint32_t pad, int value)
 
 /* Faders: the four track levels, the four macros ENERGY SPACE TENSION DENSITY, or (USER) what the CONTROL MAP
  * gives them; FADER BANK goes round the three. The first reading after power-on only learns where a fader sits:
- * nothing jumps at boot. The wheels follow the CONTROL MAP (by default: pitch bend, MORPH). */
+ * nothing jumps at boot. The wheels follow the CONTROL MAP (by default: pitch bend, DRIVE). */
 static void fader_event(uint32_t id, int value)
 {
     float v = (float)value * (1.0f / 127.0f);

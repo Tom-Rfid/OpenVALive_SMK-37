@@ -101,7 +101,7 @@ Si plus rien ne répond, l'atelier web de M-VAVE sait réinstaller un firmware d
 | **FX** + la 1re touche noire (Do#3), FX relâché d'abord | la molette de pitch : **BEND** ↔ **PAN** (gardé). En PAN, la molette envoie la piste choisie à gauche (vers le haut) ou à droite (vers le bas), au centre au repos |
 | **vélocité des touches** | courbée : le jeu doux a plus de nuances (moitié linéaire, moitié racine carrée) |
 | **molette de pitch** | par défaut ±2 demi-tons sur la piste sélectionnée (au repos : rien) ; réglable dans MAP CONTROL |
-| **molette de modulation** | par défaut **MORPH** entre les deux dernières scènes rappelées (sinon aftertouch) ; réglable |
+| **molette de modulation** | par défaut **DRIVE** (sur A ou la piste choisie ; le titre dit « MOD DRIVE ») ; pad MOD de LIVE 2 ou MAP CONTROL : MORPH (entre les deux dernières scènes rappelées), FILTER, DELAY, CRUSH, PAN |
 | **pédale** | tient les notes (sustain) |
 | K1–K4 | **FX tenu + un bouton** (toutes les pages sauf SETUP) : les autres pistes, A comprise, rejoignent la valeur de la piste choisie en 5 crans (barres menthe). La page de boutons affichée (FX change de page : SOUND, MOOD (l'ancien MACRO : chaque piste le sien), LIVE, SETUP, USER, **EQ** (la sortie : BASS, MID, TREBLE, MID FREQ), DRUM EQ, **DIST** (vert, une piste synthé ou A : MODE TUBE / HARD / FOLD, DRIVE, CRUSH, VOLUME) ; ordre et pages affichées : MAP CONTROL) |
 | **SHIFT + K1–K4** | la page LIVE (MORPH, SWING, PUMP, LEVEL), sans quitter la page affichée |
@@ -239,7 +239,7 @@ Note pour chaque ligne : ✅, ❌ (et ce qui se passe), ou ? (pas compris).
 | 2.9b | FADER BANK encore (USER, voyant qui clignote), fader 2 monté puis tout en bas | le delay arrive sur tout le mix, puis s'en va |
 | 2.9c | tenir Bluetooth : MAP CONTROL ; bouger le fader 1, tourner PRESETS jusqu'à MIDI CC, PAGE sur 74, taper Bluetooth | la ligne FADER 1 est choisie ; fermé ; le fader 1 (banque USER) envoie le CC 74 |
 | 2.10 | molette de pitch | la note se plie, revient au centre |
-| 2.11 | 2 scènes rappelées, molette de modulation | MORPH glisse de l'une à l'autre |
+| 2.11 | 2 scènes rappelées, MOD sur MORPH (pad MOD de LIVE 2), molette de modulation | MORPH glisse de l'une à l'autre |
 | 2.12 | pédale | les notes tiennent jusqu'au relâchement |
 | 2.13 | les 8 encodeurs | K1–K4 la page, SELECT piste, PAGE tempo, PRESETS son, MASTER volume |
 | 2.14 | SHIFT + K3 | PUMP |
