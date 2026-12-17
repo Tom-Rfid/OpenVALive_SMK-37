@@ -1310,9 +1310,9 @@ static void encoder_event(uint32_t id, int delta)
 {
     if (id >= SMK_ENCODERS || !delta)
         return;
-    if (ENCODER_MAP[id] < 0) {                    /* MASTER */
-        int32_t q = (int32_t)smk.master_q12 + delta * 64;
-        smk.master_q12 = (uint32_t)clamp(q, 0, 4096);
+    if (ENCODER_MAP[id] < 0) {                    /* MASTER: 1 % a detent, on the whole % */
+        int32_t pct = clamp((int32_t)((smk.master_q12 * 100u + 2048u) / 4096u) + delta, 0, 100);
+        smk.master_q12 = (uint32_t)((pct * 4096 + 50) / 100);
         smk_audio_set_master(smk.master_q12);
         say_int("MASTER", (int32_t)((smk.master_q12 * 100u + 2048u) / 4096u), "%");
         return;
