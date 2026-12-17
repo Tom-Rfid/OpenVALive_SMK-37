@@ -1,6 +1,12 @@
 # Changelog
 
 
+# v0.3.5 — not released yet (OpenVALive CORE v0.4.5)
+
+- FX held on A to every line; DIST K4 = the line's LEVEL; knob steps on round values; DIST after USER (CORE).
+- The battery: a bar under the header's line (no icon nor figure), pale yellow dashes running out when plugged in (CORE).
+- Sound families: pianos, bass, drums first (CORE).
+
 # v0.3.4 — 12 December 2026 (OpenVALive CORE v0.4.4)
 
 - The battery's bolt only when plugged into a computer (the USB MIDI port open): the SMK-37 cannot tell USB power,
