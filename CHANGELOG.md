@@ -1,7 +1,12 @@
 # Changelog
 
 
-# v0.3.5 — not released yet (OpenVALive CORE v0.4.5)
+# v0.3.6 — not released yet (OpenVALive CORE v0.4.6; 0.3.5 was a preview only)
+
+- MOVE, a knob page (FX + white key 8): TREMOLO, GATE, PSY SWEEP, PHASER, FLANGER on the tempo, each synth line its own (CORE).
+- HOME: FADE IN, FADE OUT (8 bars, then STOP), RISER 4 / 8 bars (CORE).
+- LOOP EDIT: FX goes through NOTE, FINE (by the 32nd), BAR (COPY, QUANTIZE); UNDO / REDO and the mutes (SEL held)
+  without leaving; the mutes back on leaving (CORE).
 
 - FX held on A to every line; DIST K4 = the line's LEVEL; knob steps on round values; DIST after USER (CORE).
 - The battery: a bar under the header's line (no icon nor figure), pale yellow dashes running out when plugged in (CORE).
