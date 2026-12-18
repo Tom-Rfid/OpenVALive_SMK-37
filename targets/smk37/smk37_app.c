@@ -1395,6 +1395,9 @@ static void button_event(uint32_t id, int down)
     }
 }
 
+static uint32_t smk_moved_at;                   /* when a fader or a wheel last moved: the battery line is read through
+                                                 * the same multiplexer, and a moving control shakes the reading */
+
 void smk_input_event(unsigned kind, unsigned id, int value)
 {
     if (smk.map_until && value > 0 && kind != SMK_PRESSURE && kind != SMK_FADER
@@ -1418,6 +1421,7 @@ void smk_input_event(unsigned kind, unsigned id, int value)
         encoder_event(id, value);
         break;
     case SMK_FADER:
+        smk_moved_at = plat_ms();               /* (the battery reading waits for the controls to rest) */
         fader_event(id, value);
         break;
     case SMK_PEDAL:
@@ -1775,6 +1779,7 @@ static int smk_bat_shown = -1;
 static uint32_t smk_bat_fast;                   /* the reading x 64 over ~0.5 s: a plug / unplug is a step in it */
 static int smk_bat_plugged = -1;                /* -1 not known yet */
 static uint32_t smk_midi_was;
+static uint32_t smk_bat_steps;                  /* readings in a row that saw the same step */
 
 static uint32_t smk_battery_reading(void)
 {
@@ -1784,7 +1789,8 @@ static uint32_t smk_battery_reading(void)
     }
     smk_bat_at = now;
     uint32_t raw = smk_battery_raw();
-    if (!raw) {
+    if (!raw || (smk_bat_avg && now - smk_moved_at < 1500u)) {
+        smk_bat_steps = 0;                      /* a fader or a wheel just moved: this reading is not the battery's */
         return smk_bat_avg >> 6;
     }
     if (!smk_bat_avg) {
@@ -1795,13 +1801,18 @@ static uint32_t smk_battery_reading(void)
         smk_bat_avg = smk_bat_avg - (smk_bat_avg >> k) + ((raw << 6) >> k);
         smk_bat_fast = (smk_bat_fast + (raw << 6)) >> 1;
         /* a USB cable put in lifts the battery line at once (the charger), pulled out drops it: a step of SMK_BAT_STEP
-         * between the fast and the slow average; then the slow one starts from there (the % follows at once) */
+         * between the fast and the slow average, held for a second (4 readings in a row: a moving control or a
+         * burst of LEDs is shorter); then the slow one starts from there (the % follows at once) */
+        int step = 0;
         if (now > 4000u && smk_bat_fast + (SMK_BAT_STEP << 6) < smk_bat_avg) {
-            smk_bat_plugged = 0;
-            smk_bat_avg = smk_bat_fast;
-            smk_bat_shown = -1;
+            step = -1;
         } else if (now > 4000u && smk_bat_fast > smk_bat_avg + (SMK_BAT_STEP << 6)) {
-            smk_bat_plugged = 1;
+            step = 1;
+        }
+        smk_bat_steps = step ? smk_bat_steps + 1u : 0u;
+        if (smk_bat_steps >= 4u) {
+            smk_bat_steps = 0;
+            smk_bat_plugged = step > 0;
             smk_bat_avg = smk_bat_fast;
             smk_bat_shown = -1;
         }

@@ -244,9 +244,28 @@ def includes(sdk, base, gen):
             sdk / "app/synth", base / "include", base / "lib", base / "device", gen, REPO / "va/app", HERE]
 
 
-def sources(sdk):
-    """(file, optimisation, extra flags): the panel scanner as smk37_open builds it, ours, the DSP (va/)"""
-    return [(sdk / "app/board/scan.c", "-O2", ["-fno-pic"]),
+WHEEL_OLD = "if(id==4){if(v>-7&&v<7)v=0;v+=64;}"
+WHEEL_NEW = "if(id==4){if(v>-7&&v<7)v=0;v+=64;}else if(v<0)v=-v;"
+
+
+def scan_source(sdk, gen):
+    """smk37_open's scanner with one change: the mod wheel counts its travel from where it was at power-on, whichever
+    way its ADC goes (on some keyboards it goes down as the wheel goes up: the wheel then stayed at 0). If the line
+    is not found (smk37_open changed), stop rather than guess."""
+    text = (sdk / "app/board/scan.c").read_text(encoding="utf-8", errors="surrogateescape")
+    if text.count(WHEEL_OLD) != 1:
+        raise SystemExit("build: smk37_open's scan.c changed: the mod wheel patch (build.py WHEEL_OLD) no longer applies")
+    out = Path(gen) / "scan_ols.c"
+    new = text.replace(WHEEL_OLD, WHEEL_NEW)
+    if not out.exists() or out.read_text(encoding="utf-8", errors="surrogateescape") != new:
+        out.write_text(new, encoding="utf-8", errors="surrogateescape")
+    return out
+
+
+def sources(sdk, gen):
+    """(file, optimisation, extra flags): the panel scanner as smk37_open builds it (the mod wheel patched), ours,
+    the DSP (va/)"""
+    return [(scan_source(sdk, gen), "-O2", ["-fno-pic"]),
             (HERE / "board/panel_ols.c", "-O2", ["-fno-pic"]),
             (HERE / "board/audio_ols.c", "-O2", []),
             (HERE / "smk37_sdk.c", "-O2", []),
@@ -420,7 +439,7 @@ def build(args, gen):
         flags.append("-DOLS_NO_BLUETOOTH=1")
     flags += [f"-I{p}" for p in includes(sdk, args.fm1_base, gen)]
     objects = []
-    for i, (src, opt, extra) in enumerate(sources(sdk)):
+    for i, (src, opt, extra) in enumerate(sources(sdk, gen)):
         o = obj / f"{i}_{src.stem}.o"
         print(f"compile {src.relative_to(src.parents[2]) if len(src.parents) > 2 else src}")
         run([clang, *flags, opt, *extra, "-c", src, "-o", o])
@@ -428,7 +447,7 @@ def build(args, gen):
 
     product = product_id(args.model, args.version)
     digest = hashlib.sha256()                   # the build id: every source and header of ours, CORE's included
-    for src in [s for s, _, _ in sources(sdk)] + sorted(p for d in (HERE, REPO / "va/app", REPO / "va/core", REPO / "va/profiles")
+    for src in [s for s, _, _ in sources(sdk, gen)] + sorted(p for d in (HERE, REPO / "va/app", REPO / "va/core", REPO / "va/profiles")
                                                        for p in d.rglob("*") if p.suffix in (".c", ".h")
                                                        and "build" not in p.relative_to(d).parts):
         digest.update(src.read_bytes())

@@ -3,6 +3,10 @@
 
 # v0.3.7 — not released yet (OpenVALive CORE v0.4.7; 0.3.5 and 0.3.6 were previews only)
 
+- The mod wheel: smk37_open's scanner is built with one line changed (build.py), so the wheel counts its travel
+  whichever way its ADC goes (on Thomas's Elite it went down as the wheel went up: the wheel stayed at 0).
+- The battery: the reading waits 1.5 s after a fader or a wheel moves (they share its multiplexer), and a plug or
+  unplug must hold for a second: moving the mod wheel no longer showed the charging animation.
 - BEAT GRID remade (6 rows of families, a cursor, steps cut in 2-4, velocity) and the NOTE GRID for synth tracks (FX in
   STEP REC: three octaves in colours) (CORE).
 - The electro sound families back in their order (CORE).
