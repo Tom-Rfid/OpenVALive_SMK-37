@@ -428,6 +428,8 @@ static struct {
     uint32_t roll_at[SMK_PADS];                 /* the grid line it last hit on */
     uint64_t key_down;                          /* keys held */
     uint8_t fader_seen[4];
+    float mod_pos;                              /* where the mod wheel is, 0..1 (mod_known: it has been read) */
+    uint8_t mod_known;
     uint32_t leds_shown;
     uint32_t bt_down_at;                        /* the Bluetooth button: a tap = TAP, held = the CONTROL MAP */
     uint8_t bt_long;
@@ -850,9 +852,21 @@ static int mod_wheel_now(void)                  /* its place in MOD_WHEEL, -1: s
 static void mod_wheel_next(void)
 {
     uint32_t k = (uint32_t)(mod_wheel_now() + 1) % MOD_WHEEL_N;
+    uint8_t old = cmap.target[MAP_MOD];
+    if (old != MAP_PAN && old != MAP_MORPH) {
+        map_set(MAP_MOD, 0.0f);                 /* the old effect let go: the sounds back as they were */
+    }
     map_retarget(MAP_MOD, MOD_WHEEL[k].target);
     mark_dirty();
-    app_say("MOD WHEEL", MOD_WHEEL[k].name);
+    char t[16];
+    copy_text(t, MOD_WHEEL[k].name, sizeof t);
+    if (smk.mod_known) {                  /* the new one at once where the wheel is (its state is known) */
+        map_set(MAP_MOD, smk.mod_pos);
+        text_cat(t, " ");
+        int_text((int32_t)(smk.mod_pos * 100.0f + 0.5f), t + text_len(t));
+        text_cat(t, "%");
+    }
+    app_say("MOD WHEEL", t);
 }
 
 /* the knob pages' colours, as the screen shows them (ui_draw.c PAGE_COLOUR) */
@@ -1261,6 +1275,66 @@ static void pressure_event(uint32_t pad, int value)
     midi_out_pressure(line_channel(t), (uint32_t)value);
 }
 
+/* The mod wheel: the scanner gives its own reading (build.py), which may go either way and sits anywhere at power-on.
+ * OPTION CONTROL's MOD WHEEL CAL keeps its bottom and top (set.out[2] and [3]: the reading / 4 + 1, 0 not set).
+ * Before that, AUTO: the lowest and highest readings seen since power-on, the wheel up at the lowest (as on Thomas's
+ * Elite); a full sweep sets the travel. A little at each end counts as the end. */
+static uint32_t wheel_lo = 0xFFFFu, wheel_hi, wheel_raw;
+static uint8_t wheel_seen, wheel_cal_step, wheel_cal_failed;
+
+static float mod_wheel_scale(uint32_t raw)
+{
+    wheel_raw = raw;
+    wheel_seen = 1;
+    wheel_lo = raw < wheel_lo ? raw : wheel_lo;
+    wheel_hi = raw > wheel_hi ? raw : wheel_hi;
+    float bottom = (float)wheel_hi, top = (float)wheel_lo;
+    if (set.out[2] && set.out[3] && set.out[2] != set.out[3]) {
+        bottom = (float)((set.out[2] - 1u) * 4u);
+        top = (float)((set.out[3] - 1u) * 4u);
+    } else if (wheel_hi < wheel_lo + 24u) {
+        return 0.0f;                            /* AUTO, not moved enough yet */
+    }
+    float v = ((float)raw - bottom) / (top - bottom);
+    v = (v - 0.03f) * (1.0f / 0.94f);
+    return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
+}
+
+const char *app_wheel_cal_text(void)
+{
+    if (wheel_cal_step == 1u) {
+        return "WHEEL DOWN, TURN";
+    }
+    if (wheel_cal_step == 2u) {
+        return "WHEEL UP, TURN";
+    }
+    if (wheel_cal_failed) {
+        return "FAILED: AGAIN";
+    }
+    return set.out[2] && set.out[3] ? "SET (TURN)" : "AUTO (TURN)";
+}
+
+/* a turn: start, then the bottom, then the top (too close: FAILED, the old one kept) */
+void app_wheel_cal_turn(void)
+{
+    static uint8_t bottom;
+    uint8_t now = (uint8_t)((wheel_raw / 4u > 254u ? 254u : wheel_raw / 4u) + 1u);
+    if (wheel_cal_step == 0u || !wheel_seen) {
+        wheel_cal_step = wheel_seen ? 1u : 0u;
+        wheel_cal_failed = !wheel_seen;          /* (no reading yet: move the wheel first) */
+    } else if (wheel_cal_step == 1u) {
+        bottom = now;
+        wheel_cal_step = 2u;
+    } else {
+        wheel_cal_step = 0;
+        wheel_cal_failed = (now > bottom ? now - bottom : bottom - now) < 12u;
+        if (!wheel_cal_failed) {
+            set.out[2] = bottom;
+            set.out[3] = now;
+        }
+    }
+}
+
 /* Faders: the four track levels, the four macros ENERGY SPACE TENSION DENSITY, or (USER) what the CONTROL MAP
  * gives them; FADER BANK goes round the three. The first reading after power-on only learns where a fader sits:
  * nothing jumps at boot. The wheels follow the CONTROL MAP (by default: pitch bend, DRIVE). */
@@ -1302,6 +1376,9 @@ static void fader_event(uint32_t id, int value)
         return;
     }
     if (id == 5) {
+        v = (value & 0x10000) ? mod_wheel_scale((uint32_t)value & 0xFFFFu) : v;   /* (0..127: the host test) */
+        smk.mod_pos = v;
+        smk.mod_known = 1;
         map_touch(MAP_MOD);
         map_set(MAP_MOD, v);
         ui.redraw = 1;

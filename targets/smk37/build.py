@@ -245,13 +245,15 @@ def includes(sdk, base, gen):
 
 
 WHEEL_OLD = "if(id==4){if(v>-7&&v<7)v=0;v+=64;}"
-WHEEL_NEW = "if(id==4){if(v>-7&&v<7)v=0;v+=64;}else if(v<0)v=-v;"
+WHEEL_NEW = ("if(id==4){if(v>-7&&v<7)v=0;v+=64;}"
+             "else{smk37_control_event(kind,id,(int)(value|0x10000u));continue;}")
 
 
 def scan_source(sdk, gen):
-    """smk37_open's scanner with one change: the mod wheel counts its travel from where it was at power-on, whichever
-    way its ADC goes (on some keyboards it goes down as the wheel goes up: the wheel then stayed at 0). If the line
-    is not found (smk37_open changed), stop rather than guess."""
+    """smk37_open's scanner with one change: the mod wheel's own reading goes to the app (value | 0x10000), not its
+    distance from where it sat at power-on (it may sit anywhere then, and on some keyboards the reading goes down as
+    the wheel goes up: the wheel stayed at 0). The app scales it (OPTION CONTROL's MOD WHEEL CAL). If the line is
+    not found (smk37_open changed), stop rather than guess."""
     text = (sdk / "app/board/scan.c").read_text(encoding="utf-8", errors="surrogateescape")
     if text.count(WHEEL_OLD) != 1:
         raise SystemExit("build: smk37_open's scan.c changed: the mod wheel patch (build.py WHEEL_OLD) no longer applies")
