@@ -7,6 +7,8 @@
   STEP REC: three octaves in colours) (CORE).
 - The electro sound families back in their order (CORE).
 
+- The battery bar's charging dashes stop when the cable is pulled out: the plug / unplug is read as a step in the
+  battery line (the USB MIDI port stays open after an unplug); a plug-in starts them even on a wall charger.
 - The mod wheel does DRIVE by default, on A too ("MOD DRIVE" in the title); the pitch wheel bends A too (CORE).
 - A plays the drum kits too; BOING DRUM, TAIKO, POP DRUM in the electro firmware (CORE).
 - MOVE, a knob page (FX + white key 8): TREMOLO, GATE, PSY SWEEP, PHASER, FLANGER on the tempo, each synth line its own (CORE).

@@ -1763,6 +1763,7 @@ static uint32_t smk_master_pct(void)
  * keyboard at known charges (527 / 643 before: a guess that topped out near 37 %). */
 #define SMK_BAT_EMPTY 501
 #define SMK_BAT_FULL 621
+#define SMK_BAT_STEP 6u                         /* a plug / unplug step in the reading (about 45 mV) */
 /* The reading moves with the load (the sound, the LEDs pull the cell down a little) and with the ADC's noise: it is
  * taken every 250 ms, whatever the screen asks (it used to be smoothed at each call, many a frame: it ran in a
  * fraction of a second), into a slow average (~16 s; the first 4 s faster, to start near the truth). The % shown then
@@ -1771,6 +1772,9 @@ static uint32_t smk_master_pct(void)
 static uint32_t smk_bat_avg;                    /* the reading x 64 */
 static uint32_t smk_bat_at;
 static int smk_bat_shown = -1;
+static uint32_t smk_bat_fast;                   /* the reading x 64 over ~0.5 s: a plug / unplug is a step in it */
+static int smk_bat_plugged = -1;                /* -1 not known yet */
+static uint32_t smk_midi_was;
 
 static uint32_t smk_battery_reading(void)
 {
@@ -1785,9 +1789,22 @@ static uint32_t smk_battery_reading(void)
     }
     if (!smk_bat_avg) {
         smk_bat_avg = raw << 6;
+        smk_bat_fast = raw << 6;
     } else {
         uint32_t k = now < 4000u ? 2u : 6u;
         smk_bat_avg = smk_bat_avg - (smk_bat_avg >> k) + ((raw << 6) >> k);
+        smk_bat_fast = (smk_bat_fast + (raw << 6)) >> 1;
+        /* a USB cable put in lifts the battery line at once (the charger), pulled out drops it: a step of SMK_BAT_STEP
+         * between the fast and the slow average; then the slow one starts from there (the % follows at once) */
+        if (now > 4000u && smk_bat_fast + (SMK_BAT_STEP << 6) < smk_bat_avg) {
+            smk_bat_plugged = 0;
+            smk_bat_avg = smk_bat_fast;
+            smk_bat_shown = -1;
+        } else if (now > 4000u && smk_bat_fast > smk_bat_avg + (SMK_BAT_STEP << 6)) {
+            smk_bat_plugged = 1;
+            smk_bat_avg = smk_bat_fast;
+            smk_bat_shown = -1;
+        }
     }
     return smk_bat_avg >> 6;
 }
@@ -1802,8 +1819,13 @@ static int smk_battery(void)
         return -1;
     }
     /* the SMK has no VBUS sense (the SDK's fm1_device_usb_connected() reads 1 on battery too): plugged in = a USB
-     * host has opened the MIDI port; a wall charger shows no bolt */
-    int usb = (fm1_midi_ready_ports() >> FM1_MIDI_USB) & 1;
+     * host has opened the MIDI port, or the battery line stepped up; unplugged = it stepped down */
+    uint32_t midi = (fm1_midi_ready_ports() >> FM1_MIDI_USB) & 1u;
+    if (smk_bat_plugged < 0 || (midi && !smk_midi_was)) {
+        smk_bat_plugged = (int)midi;            /* at first, and a computer opening the port: plugged */
+    }
+    smk_midi_was = midi;
+    int usb = smk_bat_plugged > 0;              /* (the port stays open after the cable is pulled: the step tells) */
     int32_t pct = ((int32_t)smk_bat_avg - (SMK_BAT_EMPTY << 6)) * 100 / ((SMK_BAT_FULL - SMK_BAT_EMPTY) << 6);
     pct = pct < 0 ? 0 : (pct > 100 ? 100 : pct);
     if (smk_bat_shown < 0 || pct <= smk_bat_shown - 2 || pct >= smk_bat_shown + (usb ? 2 : 4)) {
