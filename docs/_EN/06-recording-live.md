@@ -128,16 +128,29 @@ LOOP REC, GRAB, PUNCH and overdub work as before: STEP REC is only what REC does
 | **EDIT** | one step back, that step emptied |
 | SELECT | the cursor a step back / on · OCT- / OCT+ the keys' octave · PLAY plays the loop while you edit |
 
-**A drum track: the BEAT GRID.** One bar of 16 steps on the first 16 white keys (lit: a hit of the instrument).
+**A drum track: the BEAT GRID.** The kit in 6 rows, always in the same order: KICK, SNARE (snare, snare 2, clap),
+HATS (closed, open, pedal), TOMS (high, mid, low, floor), CYMBALS (crash, ride), PERC (rim, cowbell, claves,
+tambourine); in a row each instrument has its colour and its height in the cell (yellow on top, then mint, blue,
+pink). The bar's 16 steps across; the cursor (a white frame) is on one step of one row, K3 picks the row's instrument;
+the 16 white keys are that instrument's steps.
 
 | You do | It does |
 |---|---|
-| a white key | a hit of the instrument on that step; again: taken out |
-| SELECT | the instrument: KICK, SNARE, CLOSED HAT, OPEN HAT, CLAP, RIM, the toms, CRASH, RIDE... (heard as you turn) |
-| another key (black keys, the keys after the 16th), or an **SMK-37 pad** | plays, and becomes the instrument (its pad stays lit) |
-| OCT- / OCT+ | the bar before / after (an empty track: a new bar after the last) |
-| EDIT | the instrument's hits on this bar out |
+| SELECT | the cursor's step (left / right) |
+| PRESET | the cursor's row (up / down; heard as you turn) |
+| K3 | the row's instrument (its colour; heard) |
+| EDIT | the cursor's hit in / out |
+| a white key | a hit of the cursor's row on that step; again: taken out |
+| K1 (on a hit) | the step cut in 1, 2, 3 or 4 hits: x2 32nds, x3 a triplet, x4 64ths (the bars side by side in the cell) |
+| K2 (on a hit) | its velocity |
+| SEL | the row's hits on this bar out |
+| another key (black keys, the keys after the 16th), or an **SMK-37 pad** | plays, and the cursor goes to its row |
+| OCT- / OCT+ | the bar before / after (an empty track: a new bar after the last); the bars shown at the bottom |
 | PLAY | plays; the step playing shows red on the grid (and blinks on the FM-1's keys) |
+
+**A synth track: FX turns STEP REC into the NOTE GRID** (and back): the same grid, a row a note (B down to C), three
+octaves from the line's (K3: the cursor's octave), each its colour and third of the cell: high yellow on top, mid
+green, low blue. Several notes on one step: a chord, a bass and its fifth. K1 cuts a step, K2 its velocity, as above.
 
 ## Also new
 

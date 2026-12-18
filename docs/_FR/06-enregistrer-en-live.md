@@ -133,17 +133,30 @@ fait REC à l’arrêt.
 | **EDIT** | un pas en arrière, ce pas vidé |
 | SELECT | le curseur un pas en arrière / en avant · OCT- / OCT+ l’octave des touches · PLAY joue la boucle pendant l’édition |
 
-**Une piste batterie : la BEAT GRID.** Une mesure de 16 pas sur les 16 premières touches blanches (allumée : un coup de
-l’instrument).
+**Une piste batterie : la BEAT GRID.** Le kit sur 6 lignes, toujours dans le même ordre : KICK, SNARE (caisse claire,
+caisse claire 2, clap), HATS (fermé, ouvert, pédale), TOMS (aigu, médium, grave, basse), CYMBALS (crash, ride), PERC
+(rim, cloche, claves, tambourin) ; dans une ligne, chaque instrument a sa couleur et sa hauteur dans la case (jaune en
+haut, puis menthe, bleu, rose). Les 16 pas de la mesure en largeur ; le curseur (un cadre blanc) est sur un pas d’une
+ligne, K3 choisit l’instrument de la ligne ; les 16 touches blanches sont les pas de cet instrument.
 
 | Tu fais | Ça fait |
 |---|---|
-| une touche blanche | un coup de l’instrument sur ce pas ; à nouveau : retiré |
-| SELECT | l’instrument : KICK, SNARE, CLOSED HAT, OPEN HAT, CLAP, RIM, les toms, CRASH, RIDE... (entendu en tournant) |
-| une autre touche (noires, touches après la 16e), ou un **pad du SMK-37** | joue, et devient l’instrument (le pad de l’instrument reste allumé) |
-| OCT- / OCT+ | la mesure d’avant / d’après (piste vide : une nouvelle mesure après la dernière) |
-| EDIT | les coups de l’instrument sur cette mesure retirés |
+| SELECT | le pas du curseur (gauche / droite) |
+| PRESET | la ligne du curseur (haut / bas ; entendue en tournant) |
+| K3 | l’instrument de la ligne (sa couleur ; entendu) |
+| EDIT | le coup du curseur mis / retiré |
+| une touche blanche | un coup de la ligne du curseur sur ce pas ; à nouveau : retiré |
+| K1 (sur un coup) | le pas coupé en 1, 2, 3 ou 4 coups : x2 des triples croches, x3 un triolet, x4 des quadruples (les barres côte à côte dans la case) |
+| K2 (sur un coup) | sa vélocité |
+| SEL | les coups de la ligne sur cette mesure retirés |
+| une autre touche (noires, touches après la 16e), ou un **pad du SMK-37** | joue, et le curseur va sur sa ligne |
+| OCT- / OCT+ | la mesure d’avant / d’après (piste vide : une nouvelle mesure après la dernière) ; les mesures affichées en bas |
 | PLAY | joue ; le pas joué s’affiche en rouge sur la grille (et clignote sur les touches du FM-1) |
+
+**Une piste synthé : FX passe de STEP REC à la NOTE GRID** (et retour) : la même grille, une ligne par note (de si à do),
+trois octaves à partir de celle de la ligne (K3 : l’octave du curseur), chacune sa couleur et son tiers de case : aigu
+jaune en haut, médium vert, grave bleu. Plusieurs notes sur un pas : un accord, une basse et sa quinte. K1 coupe un pas,
+K2 sa vélocité, comme ci-dessus.
 
 ## Aussi nouveau
 

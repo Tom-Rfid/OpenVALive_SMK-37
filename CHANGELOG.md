@@ -1,7 +1,11 @@
 # Changelog
 
 
-# v0.3.6 — not released yet (OpenVALive CORE v0.4.6; 0.3.5 was a preview only)
+# v0.3.7 — not released yet (OpenVALive CORE v0.4.7; 0.3.5 and 0.3.6 were previews only)
+
+- BEAT GRID remade (6 rows of families, a cursor, steps cut in 2-4, velocity) and the NOTE GRID for synth tracks (FX in
+  STEP REC: three octaves in colours) (CORE).
+- The electro sound families back in their order (CORE).
 
 - The mod wheel does DRIVE by default, on A too ("MOD DRIVE" in the title); the pitch wheel bends A too (CORE).
 - A plays the drum kits too; BOING DRUM, TAIKO, POP DRUM in the electro firmware (CORE).
