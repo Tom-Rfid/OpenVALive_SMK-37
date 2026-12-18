@@ -134,29 +134,30 @@ fait REC à l’arrêt.
 | SELECT | le curseur un pas en arrière / en avant · OCT- / OCT+ l’octave des touches · PLAY joue la boucle pendant l’édition |
 
 **Une piste batterie : la BEAT GRID.** Le kit sur 6 lignes, toujours dans le même ordre : KICK, SNARE (caisse claire,
-caisse claire 2, clap), HATS (fermé, ouvert, pédale), TOMS (aigu, médium, grave, basse), CYMBALS (crash, ride), PERC
-(rim, cloche, claves, tambourin) ; dans une ligne, chaque instrument a sa couleur et sa hauteur dans la case (jaune en
-haut, puis menthe, bleu, rose). Les 16 pas de la mesure en largeur ; le curseur (un cadre blanc) est sur un pas d’une
-ligne, K3 choisit l’instrument de la ligne ; les 16 touches blanches sont les pas de cet instrument.
+caisse claire 2, clap), HATS (fermé, ouvert, pédale), TOMS (aigu, médium, grave, basse), CYMBAL (crash, ride), PERC
+(rim, cloche, claves, tambourin). Chaque ligne est coupée en voies, une par instrument, chacune sa couleur (jaune,
+menthe, bleu, rose) : chaque instrument a sa propre ligne, le curseur va sur n’importe laquelle. Les 16 pas de la mesure
+en largeur ; le titre affiche la mesure et le temps.pas du curseur (« BAR 1  3.2 »).
 
 | Tu fais | Ça fait |
 |---|---|
 | SELECT | le pas du curseur (gauche / droite) |
-| PRESET | la ligne du curseur (haut / bas ; entendue en tournant) |
-| K3 | l’instrument de la ligne (sa couleur ; entendu) |
-| EDIT | le coup du curseur mis / retiré |
-| une touche blanche | un coup de la ligne du curseur sur ce pas ; à nouveau : retiré |
-| K1 (sur un coup) | le pas coupé en 1, 2, 3 ou 4 coups : x2 des triples croches, x3 un triolet, x4 des quadruples (les barres côte à côte dans la case) |
+| PRESET | la voie du curseur, à travers toutes les lignes (haut / bas ; entendue en tournant) |
+| EDIT (tapé) | le coup du curseur mis / retiré |
+| EDIT tenu + SELECT | le coup du curseur se décale d’un pas (sa vélocité et sa coupe gardées), le curseur avec |
+| une touche blanche | un coup de la voie du curseur sur ce pas ; à nouveau : retiré |
+| K1 (sur un coup) | le pas coupé en 1, 2, 3 ou 4 coups : x2 des triples croches, x3 un triolet, x4 des quadruples (côte à côte dans la case) |
 | K2 (sur un coup) | sa vélocité |
-| SEL | les coups de la ligne sur cette mesure retirés |
-| une autre touche (noires, touches après la 16e), ou un **pad du SMK-37** | joue, et le curseur va sur sa ligne |
-| OCT- / OCT+ | la mesure d’avant / d’après (piste vide : une nouvelle mesure après la dernière) ; les mesures affichées en bas |
+| SEL | les coups de la voie sur cette mesure retirés |
+| FX | **AUTO** : chaque touche joue et écrit son instrument sur le pas du curseur, puis le curseur passe au pas suivant (quand toutes les touches sont lâchées : un accord fait un pas) ; EDIT un silence (le pas suivant). FX de nouveau : retour |
+| une autre touche (noires, touches après la 16e), ou un **pad du SMK-37** | joue, et le curseur va sur sa voie |
+| OCT- / OCT+ | la mesure d’avant / d’après (piste vide : une nouvelle mesure après la dernière, jusqu’à 12) ; les mesures affichées en bas |
 | PLAY | joue ; le pas joué s’affiche en rouge sur la grille (et clignote sur les touches du FM-1) |
 
-**Une piste synthé : FX passe de STEP REC à la NOTE GRID** (et retour) : la même grille, une ligne par note (de si à do),
-trois octaves à partir de celle de la ligne (K3 : l’octave du curseur), chacune sa couleur et son tiers de case : aigu
-jaune en haut, médium vert, grave bleu. Plusieurs notes sur un pas : un accord, une basse et sa quinte. K1 coupe un pas,
-K2 sa vélocité, comme ci-dessus.
+**Une piste synthé : FX passe STEP REC → NOTE GRID → NOTE AUTO → STEP REC.** La même grille, une ligne par note (de si à
+do), chacune coupée en trois voies : trois octaves à partir de celle de la ligne (aigu jaune en haut, médium menthe, grave
+bleu). Plusieurs notes sur un pas : un accord, une basse et sa quinte. En NOTE AUTO les touches écrivent sur le curseur
+(et le mettent sur la voie de la note), comme ci-dessus.
 
 ## Aussi nouveau
 

@@ -129,28 +129,29 @@ LOOP REC, GRAB, PUNCH and overdub work as before: STEP REC is only what REC does
 | SELECT | the cursor a step back / on · OCT- / OCT+ the keys' octave · PLAY plays the loop while you edit |
 
 **A drum track: the BEAT GRID.** The kit in 6 rows, always in the same order: KICK, SNARE (snare, snare 2, clap),
-HATS (closed, open, pedal), TOMS (high, mid, low, floor), CYMBALS (crash, ride), PERC (rim, cowbell, claves,
-tambourine); in a row each instrument has its colour and its height in the cell (yellow on top, then mint, blue,
-pink). The bar's 16 steps across; the cursor (a white frame) is on one step of one row, K3 picks the row's instrument;
-the 16 white keys are that instrument's steps.
+HATS (closed, open, pedal), TOMS (high, mid, low, floor), CYMBAL (crash, ride), PERC (rim, cowbell, claves,
+tambourine). Each row is cut in lanes, one per instrument, each its colour (yellow, mint, blue, pink): every
+instrument has its own line, the cursor goes on any of them. The bar's 16 steps across; the title shows the bar and
+the cursor's beat.step ("BAR 1  3.2").
 
 | You do | It does |
 |---|---|
 | SELECT | the cursor's step (left / right) |
-| PRESET | the cursor's row (up / down; heard as you turn) |
-| K3 | the row's instrument (its colour; heard) |
-| EDIT | the cursor's hit in / out |
-| a white key | a hit of the cursor's row on that step; again: taken out |
-| K1 (on a hit) | the step cut in 1, 2, 3 or 4 hits: x2 32nds, x3 a triplet, x4 64ths (the bars side by side in the cell) |
+| PRESET | the cursor's lane, through every row (up / down; heard as you turn) |
+| EDIT (tapped) | the cursor's hit in / out |
+| EDIT held + SELECT | the cursor's hit moves a step (its velocity and cut kept), the cursor with it |
+| a white key | a hit of the cursor's lane on that step; again: taken out |
+| K1 (on a hit) | the step cut in 1, 2, 3 or 4 hits: x2 32nds, x3 a triplet, x4 64ths (side by side in the cell) |
 | K2 (on a hit) | its velocity |
-| SEL | the row's hits on this bar out |
-| another key (black keys, the keys after the 16th), or an **SMK-37 pad** | plays, and the cursor goes to its row |
-| OCT- / OCT+ | the bar before / after (an empty track: a new bar after the last); the bars shown at the bottom |
+| SEL | the lane's hits on this bar out |
+| FX | **AUTO**: every key plays and writes its instrument on the cursor's step, then the cursor goes to the next step (once all keys are let go: a chord is one step); EDIT a rest (the next step). FX again: back |
+| another key (black keys, the keys after the 16th), or an **SMK-37 pad** | plays, and the cursor goes to its lane |
+| OCT- / OCT+ | the bar before / after (an empty track: a new bar after the last, up to 12); the bars shown at the bottom |
 | PLAY | plays; the step playing shows red on the grid (and blinks on the FM-1's keys) |
 
-**A synth track: FX turns STEP REC into the NOTE GRID** (and back): the same grid, a row a note (B down to C), three
-octaves from the line's (K3: the cursor's octave), each its colour and third of the cell: high yellow on top, mid
-green, low blue. Several notes on one step: a chord, a bass and its fifth. K1 cuts a step, K2 its velocity, as above.
+**A synth track: FX goes STEP REC → NOTE GRID → NOTE AUTO → STEP REC.** The same grid, a row a note (B down to C), each
+cut in three lanes: three octaves from the line's (high yellow on top, mid mint, low blue). Several notes on a step: a
+chord, a bass and its fifth. In NOTE AUTO the keys write on the cursor (and put it on the note's lane), as above.
 
 ## Also new
 
