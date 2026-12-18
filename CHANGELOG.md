@@ -4,6 +4,7 @@
 # v0.3.6 — not released yet (OpenVALive CORE v0.4.6; 0.3.5 was a preview only)
 
 - The mod wheel does DRIVE by default, on A too ("MOD DRIVE" in the title); the pitch wheel bends A too (CORE).
+- A plays the drum kits too; BOING DRUM, TAIKO, POP DRUM in the electro firmware (CORE).
 - MOVE, a knob page (FX + white key 8): TREMOLO, GATE, PSY SWEEP, PHASER, FLANGER on the tempo, each synth line its own (CORE).
 - HOME: FADE IN, FADE OUT (8 bars, then STOP), RISER 4 / 8 bars (CORE).
 - LOOP EDIT: FX goes through NOTE, FINE (by the 32nd), BAR (COPY, QUANTIZE); UNDO / REDO and the mutes (SEL held)
