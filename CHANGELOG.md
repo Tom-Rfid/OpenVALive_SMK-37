@@ -1,7 +1,7 @@
 # Changelog
 
 
-# v0.3.7 — not released yet (OpenVALive CORE v0.4.7; 0.3.5 and 0.3.6 were previews only)
+# v0.3.7 — 20 December 2026 (OpenVALive CORE v0.4.7; 0.3.5 and 0.3.6 were previews only)
 
 - The mod wheel: smk37_open's scanner is built with one line changed (build.py) and gives the wheel's own reading;
   the app scales it. OPTION CONTROL > MOD WHEEL CAL: turn, wheel down, turn, wheel up, turn (kept in the settings).
