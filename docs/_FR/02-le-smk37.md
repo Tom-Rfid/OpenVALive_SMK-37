@@ -51,7 +51,7 @@ mêmes conditions (ci-dessus), sans script ni Python.
 
 ## Installer (Windows)
 
-1. Dans la dernière [release](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases) (ou la pré-release `nightly`),
+1. Dans la dernière [release](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases),
    télécharge **`OpenVALive-SMK37-Elite-X.Y.Z.zip`** (ou `-Pro-`) et dézippe-le.
 2. Branche le SMK-37 en USB (câble **data**), allume-le, ferme l'atelier web, ton DAW et tout programme MIDI.
 3. Double-clique sur **`FLASH-SMK37.bat`** (ou clic droit sur `flash-smk37.ps1` → *Exécuter avec PowerShell*).
