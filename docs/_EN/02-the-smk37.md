@@ -48,7 +48,7 @@ zip from your computer), **Install**. It is the same MIDI update as `FLASH-SMK37
 
 ## Installing (Windows)
 
-1. From the latest [release](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases) (or the `nightly` pre-release),
+1. From the latest [release](https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases),
    download **`OpenVALive-SMK37-Elite-X.Y.Z.zip`** (or `-Pro-`) and unzip it.
 2. Plug the SMK-37 in over USB (a **data** cable), switch it on, close the web workbench, your DAW and every MIDI
    program.
