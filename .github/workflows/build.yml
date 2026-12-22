@@ -141,6 +141,21 @@ jobs:
             "What's new: CHANGELOG.md. Guide: docs/_EN/02-the-smk37.md; recording loops step by step: docs/_EN/06-recording-live.md (FR: docs/_FR/06-enregistrer-en-live.md). GPL-3.0 with smk37_open's linking exception; source: this tag. The synth: OpenVALive CORE $CORE." > notes.md
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION" --notes-file notes.md --latest
 
+      - name: "The web installer on the site: this release's packages (Elite, Pro, Kids), a commit on top of gh-pages"
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf pages && git clone -q --depth 1 --branch gh-pages "$URL" pages
+          python3 scripts/site-install.py "$VERSION" pages dist/*.zip kids/*.zip
+          cd pages
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "The web installer: $VERSION" || exit 0
+          git push -q "$URL" HEAD:gh-pages
+
       - name: Rolling pre-release (Actions > build > Run workflow, "release" not ticked)
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.release }}
         env:

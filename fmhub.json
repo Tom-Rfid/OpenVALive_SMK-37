@@ -6,6 +6,7 @@
   ],
   "color": "#FFB43C",
   "image": "docs/img/smk37-card.png",
-  "play": "https://tom-rfid.github.io/OpenVALive_SMK-37/",
+  "play": "https://tom-rfid.github.io/OpenVALive_SMK-37/emu/",
+  "cheat": "https://tom-rfid.github.io/OpenVALive_SMK-37/",
   "install": "https://tom-rfid.github.io/OpenVALive_SMK-37/install/"
 }

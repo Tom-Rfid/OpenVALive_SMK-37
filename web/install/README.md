@@ -9,7 +9,7 @@ the build id) and hands over to fm1-base's updater.
 | `index.html`, `smk37web.js` | the page, the SMK-37's arming and the zip reader | GPL-3.0-or-later |
 | `fm1ota.js`, `fm1pkg.js`, `fm1ports.js` | fm1-base's updater ([charlesvestal/fm1-base](https://github.com/charlesvestal/fm1-base) `web/`, at 0a31f39); `fm1ota.js` changed (its header says how) | MPL-2.0 |
 
-To publish it, copy this folder to the site with a `firmware/` folder beside `index.html`: the packages
+A release publishes it by itself with its own packages (`scripts/site-install.py`, in `build.yml`). By hand: copy this folder to the site with a `firmware/` folder beside `index.html`: the packages
 (`.fwsc` and `.build_id`, as in the release zips) and `firmware.json`:
 
 ```json
@@ -25,6 +25,6 @@ Web MIDI needs HTTPS (or localhost). Test: `node tests/web_install_test.mjs Open
 jour que `scripts/smk37_install.py` (FLASH-SMK37.bat). `smk37web.js` arme le clavier (cmd 49 / 50 : la taille de
 l'image et le build id) puis passe la main à l'updater de fm1-base.
 
-Pour le publier : copier ce dossier sur le site avec un dossier `firmware/` à côté d'`index.html` (les `.fwsc` et
+Une release le publie toute seule avec ses paquets (`scripts/site-install.py`, dans `build.yml`). À la main : copier ce dossier sur le site avec un dossier `firmware/` à côté d'`index.html` (les `.fwsc` et
 `.build_id` des zips de release, et `firmware.json` comme ci-dessus). Sans lui, la page installe un fichier choisi à la
 main (un zip de release, ou un `.fwsc` avec son `.build_id`). Web MIDI demande HTTPS (ou localhost).
